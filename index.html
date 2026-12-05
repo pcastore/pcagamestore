@@ -4310,6 +4310,24 @@ messagingSenderId: "666629360027",
 appId: "1:666629360027:web:23dcf1dc1f9ebeb86cb93e"
 };
 const app = initializeApp(firebaseConfig);
+const PCA_RECAPTCHA_V3_SITEKEY = ''; // <-- reCAPTCHA v3 SITE key for Firebase App Check (public). Empty = App Check off.
+let pcaAppCheck = null, pcaAcGetToken = null;
+const pcaAcReady = (async () => {
+if (!PCA_RECAPTCHA_V3_SITEKEY) return;
+try {
+const m = await import('https://www.gstatic.com/firebasejs/10.8.0/firebase-app-check.js');
+pcaAppCheck = m.initializeAppCheck(app, { provider: new m.ReCaptchaV3Provider(PCA_RECAPTCHA_V3_SITEKEY), isTokenAutoRefreshEnabled: true });
+pcaAcGetToken = m.getToken;
+} catch (e) { console.warn('App Check init failed', e && e.message); }
+})();
+async function pcaAcHeaders() {
+try {
+await pcaAcReady;
+if (!pcaAppCheck || !pcaAcGetToken) return {};
+const t = await pcaAcGetToken(pcaAppCheck, false);
+return t && t.token ? { 'X-Firebase-AppCheck': t.token } : {};
+} catch (e) { return {}; }
+}
 let db;
 try {
 db = initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) });
@@ -4429,9 +4447,11 @@ try { localStorage.setItem('gz_pca_key', memoryPcaKey); } catch (e) {}
 let pcaKeyRenewal = null;
 function renewPcaKey(u) {
 if (!pcaKeyRenewal) pcaKeyRenewal = (async () => {
+const cfToken = await pcaTsToken('register-user');
+if (PCA_TURNSTILE_SITEKEY && !cfToken) return;
 const res = await fetch(REGISTER_USER_URL, {
-method: 'POST', headers: { 'Content-Type': 'application/json' },
-body: JSON.stringify({ idToken: await u.getIdToken(true) })
+method: 'POST', headers: { 'Content-Type': 'application/json', ...(await pcaAcHeaders()) },
+body: JSON.stringify({ idToken: await u.getIdToken(true), ...(cfToken ? { cfToken } : {}) })
 });
 const d = await res.json().catch(() => ({}));
 if (d && d.ok) savePcaKey(d.pcaKey);
@@ -4468,16 +4488,36 @@ setTimeout(function () { fin(''); }, 25000);
 }
 function pcaShowBanned() {
 if (document.getElementById('pca-banned-ov')) return;
+if (!document.getElementById('pca-banned-css')) {
+const st = document.createElement('style');
+st.id = 'pca-banned-css';
+st.textContent = '@keyframes pcaBanStripe{from{background-position:0 0}to{background-position:56px 0}}'
++ '@keyframes pcaBanShake{0%,100%{transform:translate(0,0) rotate(0)}10%{transform:translate(-5px,2px) rotate(-4deg)}20%{transform:translate(5px,-3px) rotate(4deg)}30%{transform:translate(-6px,-2px) rotate(-3deg)}40%{transform:translate(6px,3px) rotate(3deg)}50%{transform:translate(-4px,4px) rotate(-5deg)}60%{transform:translate(4px,-4px) rotate(5deg)}70%{transform:translate(-5px,1px) rotate(-3deg)}80%{transform:translate(5px,2px) rotate(3deg)}90%{transform:translate(-3px,-3px) rotate(-2deg)}}'
++ '@keyframes pcaBanPulse{0%,100%{filter:drop-shadow(0 0 6px rgba(217,45,32,.6))}50%{filter:drop-shadow(0 0 22px rgba(217,45,32,1))}}'
++ '#pca-banned-ov{position:fixed;inset:0;z-index:2147483647;box-sizing:border-box;padding:20px;'
++ 'background:repeating-linear-gradient(-45deg,#d92d20 0 14px,#fff 14px 28px);background-size:56px 56px;animation:pcaBanStripe .9s linear infinite;'
++ 'touch-action:none;overscroll-behavior:contain;font-family:inherit}'
++ '#pca-banned-ov .pca-ban-in{position:relative;width:100%;height:100%;box-sizing:border-box;background:#150808;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;overflow:hidden}'
++ '#pca-banned-ov .pca-ban-ic{width:150px;height:150px;animation:pcaBanShake .55s linear infinite,pcaBanPulse 1.1s ease-in-out infinite}'
++ '#pca-banned-ov .pca-ban-t{color:#fff;font-weight:800;font-size:24px;margin:22px 0 8px;letter-spacing:.3px}'
++ '#pca-banned-ov .pca-ban-m{color:#ffb4ad;font-size:15px;line-height:1.55;max-width:320px}'
++ '@media (prefers-reduced-motion:reduce){#pca-banned-ov,#pca-banned-ov .pca-ban-ic{animation-duration:3s}}';
+document.head.appendChild(st);
+}
 const ov = document.createElement('div');
 ov.id = 'pca-banned-ov';
-ov.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;padding:24px;font-family:inherit';
-ov.innerHTML = '<div style="background:#fff;color:#111;border-radius:18px;max-width:340px;width:100%;padding:22px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.4)">'
-+ '<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#d92d20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="4.9" y1="4.9" x2="19.1" y2="19.1"/></svg>'
-+ '<div style="font-weight:700;font-size:18px;margin:10px 0 6px">Account restricted</div>'
-+ '<div style="font-size:14px;line-height:1.5;color:#444;margin-bottom:16px">Your account has been restricted. Please contact support for approval.</div>'
-+ '<button type="button" style="width:100%;padding:12px;border:0;border-radius:12px;background:#d92d20;color:#fff;font-weight:700;font-size:15px">Confirm</button></div>';
-ov.querySelector('button').onclick = function () { ov.remove(); setTimeout(pcaShowBanned, 120); };
+ov.setAttribute('role', 'alertdialog');
+ov.setAttribute('aria-live', 'assertive');
+ov.innerHTML = '<div class="pca-ban-in">'
++ '<svg class="pca-ban-ic" viewBox="0 0 24 24" fill="none" stroke="#ff3b30" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="4.9" y1="4.9" x2="19.1" y2="19.1"/></svg>'
++ '<div class="pca-ban-t">Account restricted</div>'
++ '<div class="pca-ban-m">Your account has been restricted. Please contact support for approval.</div></div>';
+['click', 'touchstart', 'touchmove', 'wheel', 'keydown'].forEach(function (ev) { ov.addEventListener(ev, function (e) { e.preventDefault(); e.stopPropagation(); }, { passive: false }); });
 (document.body || document.documentElement).appendChild(ov);
+try { document.documentElement.style.overflow = 'hidden'; } catch (e) {}
+try {
+new MutationObserver(function () { if (!document.getElementById('pca-banned-ov')) setTimeout(pcaShowBanned, 0); }).observe(document.body || document.documentElement, { childList: true });
+} catch (e) {}
 }
 window.pcaShowBanned = pcaShowBanned;
 async function workerCall(path, body, retried) {
@@ -4491,7 +4531,7 @@ try { userId = localStorage.getItem('gz_guest_id') || memoryGuestId || ''; } cat
 try { pcaKey = localStorage.getItem('gz_pca_key') || memoryPcaKey || ''; } catch (e) { pcaKey = memoryPcaKey || ''; }
 const res = await fetch(ORDER_WORKER_URL + path, {
 method: 'POST',
-headers: { 'Content-Type': 'application/json' },
+headers: { 'Content-Type': 'application/json', ...(await pcaAcHeaders()) },
 body: JSON.stringify({ ...body, idToken, userId, pcaKey, ...(cfToken ? { cfToken } : {}) })
 });
 const data = await res.json().catch(() => ({}));
@@ -5613,13 +5653,14 @@ for (let attempt = 0; attempt < 3; attempt++) {
 try {
 const idToken = await user.getIdToken(attempt > 0);
 const cfToken = await pcaTsToken('register-user');
+if (PCA_TURNSTILE_SITEKEY && !cfToken) { const te = new Error('Security check not completed'); te.status = 400; te.noTs = true; throw te; }
 const ctl = new AbortController();
 const tmo = setTimeout(() => ctl.abort(), 15000);
 let res;
 try {
 res = await fetch(REGISTER_USER_URL, {
 method: 'POST',
-headers: { 'Content-Type': 'application/json' },
+headers: { 'Content-Type': 'application/json', ...(await pcaAcHeaders()) },
 body: JSON.stringify({ idToken, ...(cfToken ? { cfToken } : {}) }),
 signal: ctl.signal
 });
@@ -5661,6 +5702,12 @@ customerIdPromise = null;
 window.__pcaRegPending = false;
 if (window.pcaAcctPop) window.pcaAcctPop('hide');
 try { if (window.renderMiniProfile) window.renderMiniProfile(); } catch (e2) {}
+if (e && e.noTs) {
+window.__gpRetry = 99;
+try { if (window.showToast) window.showToast('Security check not completed. Please sign in again.', 'fail'); } catch (e3) {}
+try { await signOut(auth); } catch (e4) {}
+return { id: '', changed: false, error: true, noTs: true };
+}
 if (stored && (!verifiedUid || verifiedUid === user.uid)) return { id: stored, changed: false };
 return { id: '', changed: false, error: true };
 }
