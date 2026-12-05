@@ -3190,14 +3190,13 @@ b,strong{font-weight:600}}
                 // who actually typed a bad ID.
                 let outcome, resolvedName = null;
                 if (selectedGameG2BulkCode) {
-                    const res = await fetch('https://api.g2bulk.com/v1/games/checkPlayerId', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ game: selectedGameG2BulkCode, user_id: playerId, server_id: serverId || undefined })
+                    // Done by the Worker (same check the Telegram bot uses): the customer's phone never talks to
+                    // api.g2bulk.com directly, so no VPN is needed. A thrown error (offline, 503, sign-in) = 'unknown'.
+                    const data = await window.workerCall('/check-player', {
+                        game: selectedGameName, serverRegion: selectedGameServerName || '', playerId, serverId: serverId || ''
                     });
-                    const data = await res.json();
-                    if (!res.ok) outcome = 'unknown';
-                    else if (data.valid === 'valid') { outcome = 'valid'; resolvedName = data.name || null; }
+                    if (!data.supported) outcome = 'unknown';
+                    else if (data.valid) { outcome = 'valid'; resolvedName = data.name || null; }
                     else outcome = 'invalid';
                 } else {
                     outcome = 'unknown';
@@ -3415,18 +3414,14 @@ b,strong{font-weight:600}}
             const sid = g.serverIdRequired !== false ? serverId : '';
             let outcome = 'unknown', name = null, geo = {};
             if (g.g2bulkCode) {
-                const ctl = new AbortController();
-                const to = setTimeout(() => ctl.abort(), 12000);
-                let res, data;
-                try {
-                    res = await fetch('https://api.g2bulk.com/v1/games/checkPlayerId', {
-                        method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctl.signal,
-                        body: JSON.stringify({ game: g.g2bulkCode, user_id: playerId, server_id: sid || undefined })
-                    });
-                    data = await res.json();
-                } finally { clearTimeout(to); }
-                if (!res.ok) outcome = 'unknown';
-                else if (data.valid === 'valid') { outcome = 'valid'; name = data.name || null; geo = ncGeo(data); }
+                // Through the Worker (no VPN needed): see runPlayerIdCheck.
+                let to;
+                const data = await Promise.race([
+                    window.workerCall('/check-player', { game: g.name, serverRegion: g.serverName || '', playerId, serverId: sid || '' }),
+                    new Promise((_, rej) => { to = setTimeout(() => rej(new Error('timeout')), 15000); })
+                ]).finally(() => clearTimeout(to));
+                if (!data.supported) outcome = 'unknown';
+                else if (data.valid) { outcome = 'valid'; name = data.name || null; geo = ncGeo(data.info); }
                 else outcome = 'invalid';
             }
             return { outcome, name, geo };
@@ -4129,7 +4124,7 @@ b,strong{font-weight:600}}
                     g2bulkCategoryCache.set(categoryId, { data: sharedData, ts: Date.now() });
                     return sharedData;
                 }
-                return fetch(`https://api.g2bulk.com/v1/category/${encodeURIComponent(categoryId)}`)
+                return fetch((typeof ORDER_WORKER_URL !== 'undefined' ? ORDER_WORKER_URL : 'https://telegram-order.pca-game-store.workers.dev') + `/g2bulk-category?id=${encodeURIComponent(categoryId)}`) // via the Worker: no VPN needed
                     // Never cache/share an error body (404/429 -> {success:false}) as if it were category data.
                     .then(res => res.json().then(data => {
                         if (!res.ok || !data || data.success === false) throw new Error((data && data.message) || ('G2Bulk category HTTP ' + res.status));
@@ -5577,25 +5572,50 @@ b,strong{font-weight:600}}
         // Every customer write (profile, favorites, push token, orders, top-ups) goes
         // through the Worker, which verifies the Firebase ID token first. The browser
         // never writes users / orders / walletTopups itself any more.
-        async function workerCall(path, body) {
+        function savePcaKey(k) {
+            if (!k) return;
+            memoryPcaKey = String(k);
+            try { localStorage.setItem('gz_pca_key', memoryPcaKey); } catch (e) {}
+        }
+        // Asks the Worker for a new device code (one request even if several calls fail together).
+        let pcaKeyRenewal = null;
+        function renewPcaKey(u) {
+            if (!pcaKeyRenewal) pcaKeyRenewal = (async () => {
+                const res = await fetch(REGISTER_USER_URL, {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ idToken: await u.getIdToken(true) })
+                });
+                const d = await res.json().catch(() => ({}));
+                if (d && d.ok) savePcaKey(d.pcaKey);
+            })().finally(() => { pcaKeyRenewal = null; });
+            return pcaKeyRenewal;
+        }
+        async function workerCall(path, body, retried) {
             const u = auth.currentUser;
             if (!u) throw new Error('Please sign in first.');
             const idToken = await u.getIdToken();
             let userId = '';
+            let pcaKey = '';
             try { userId = localStorage.getItem('gz_guest_id') || memoryGuestId || ''; } catch (e) { userId = memoryGuestId || ''; }
+            try { pcaKey = localStorage.getItem('gz_pca_key') || memoryPcaKey || ''; } catch (e) { pcaKey = memoryPcaKey || ''; }
             const res = await fetch(ORDER_WORKER_URL + path, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ idToken, userId, ...body })
+                body: JSON.stringify({ ...body, idToken, userId, pcaKey })
             });
             const data = await res.json().catch(() => ({}));
+            savePcaKey(data.pcaKey); // the Worker rotates the device code: always keep the newest
             if (!res.ok || !data.ok) {
+                if (!retried && (data.code === 'BAD_KEY' || data.code === 'NEED_LOGIN')) {
+                    await renewPcaKey(u);
+                    return workerCall(path, body, true);
+                }
                 const err = new Error(data.error || ('Request failed (' + res.status + ')'));
                 err.code = data.code || '';
                 throw err;
             }
             // a write just happened (order / top-up / profile): refresh the shared snapshot shortly
-            if (path !== '/my-state' && path !== '/payment-methods') setTimeout(() => { if (window.pcaPoll) window.pcaPoll(true); }, 700);
+            if (path !== '/my-state' && path !== '/payment-methods' && path !== '/check-player' && path !== '/reverse-geocode') setTimeout(() => { if (window.pcaPoll) window.pcaPoll(true); }, 700);
             return data;
         }
         window.workerCall = workerCall;
@@ -5730,6 +5750,26 @@ b,strong{font-weight:600}}
         let walletPreviewUrl = null;
         let selectedWalletPaymentMethod = null;
         let walletTopupCache = []; // most recent snapshot, for the detail modal
+
+        // 64-bit difference hash of the receipt picture (9x8 grey grid). Sent with the order / top-up so the Worker can
+        // FLAG a re-used screenshot. Returns '' on any problem - the hash is optional and never blocks a purchase.
+        async function pcaReceiptHash(file) {
+            try {
+                const bmp = await createImageBitmap(file);
+                const c = document.createElement('canvas'); c.width = 9; c.height = 8;
+                const cx = c.getContext('2d', { willReadFrequently: true });
+                cx.drawImage(bmp, 0, 0, 9, 8);
+                if (bmp.close) bmp.close();
+                const d = cx.getImageData(0, 0, 9, 8).data;
+                const g = (x, y) => { const k = (y * 9 + x) * 4; return d[k] * 0.299 + d[k + 1] * 0.587 + d[k + 2] * 0.114; };
+                let bits = '';
+                for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) bits += g(x, y) > g(x + 1, y) ? '1' : '0';
+                let hex = '';
+                for (let k = 0; k < 64; k += 4) hex += parseInt(bits.slice(k, k + 4), 2).toString(16);
+                return hex;
+            } catch (e) { return ''; }
+        }
+        window.pcaReceiptHash = pcaReceiptHash;
 
         async function uploadWalletReceipt(file) {
             const statusEl = document.getElementById('wallet-receipt-upload-status');
@@ -6318,7 +6358,10 @@ b,strong{font-weight:600}}
             try {
                 const receiptUrl = await uploadWalletReceipt(editingWalletReceiptFile);
                 const savedProfile = window.getSavedProfile ? window.getSavedProfile() : {};
-                await window.workerCall('/create-topup', { topup: { amount: amount, paymentMethod: selectedWalletPaymentMethod.name, receiptUrl: receiptUrl } });
+                const receiptHash = await (window.pcaReceiptHash ? window.pcaReceiptHash(editingWalletReceiptFile) : '');
+                if (!window._pcaTopupReqId) window._pcaTopupReqId = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2)).replace(/[^A-Za-z0-9_-]/g, '');
+                await window.workerCall('/create-topup', { clientRequestId: window._pcaTopupReqId, topup: { amount: amount, paymentMethod: selectedWalletPaymentMethod.name, receiptUrl: receiptUrl, ...(receiptHash ? { receiptHash } : {}) } });
+                window._pcaTopupReqId = null; // success: the next top-up gets a fresh id
                 window.showToast('Top up request sent! We will confirm it shortly.');
                 closeWalletTopupModal();
             } catch (error) {
@@ -6907,6 +6950,7 @@ b,strong{font-weight:600}}
         // `changed` = this device now belongs to a different customer than it remembered,
         // so the page reloads and every listener starts again under the right ID.
         const REGISTER_USER_URL = 'https://telegram-order.pca-game-store.workers.dev/register-user';
+        let memoryPcaKey = '';
         let customerIdPromise = null;
         let customerIdUid = null;
         function ensureCustomerId(user, nameHint) {
@@ -6920,8 +6964,10 @@ b,strong{font-weight:600}}
                     stored = localStorage.getItem('gz_guest_id') || '';
                     verifiedUid = localStorage.getItem('gz_worker_uid') || '';
                 } catch (e) { stored = memoryGuestId || ''; }
-                // Already registered for this exact sign-in on this device: nothing to ask.
-                if (stored && verifiedUid === user.uid) return { id: stored, changed: false };
+                let haveKey = '';
+                try { haveKey = localStorage.getItem('gz_pca_key') || ''; } catch (e) { haveKey = memoryPcaKey || ''; }
+                // Already registered for this exact sign-in on this device (ID + passcode): nothing to ask.
+                if (stored && verifiedUid === user.uid && haveKey) return { id: stored, changed: false };
                 // From here the Worker is asked: hide any old/temporary ID and show the "Account Create" popup (after a short grace).
                 window.__pcaRegPending = true;
                 try { if (window.renderMiniProfile) window.renderMiniProfile(); } catch (e) {}
@@ -6957,6 +7003,7 @@ b,strong{font-weight:600}}
                     if (!data) throw lastErr;
                     const id = String(data.userId);
                     const created = !!data.created;
+                    if (data.pcaKey) { memoryPcaKey = String(data.pcaKey); try { localStorage.setItem('gz_pca_key', memoryPcaKey); } catch (e) {} }
                     const shownName = String(data.name || nameHint || user.displayName || '').trim();
                     const changed = id !== stored;
                     if (changed) resetLocalAccountState(); // a different customer than this device remembered
@@ -7893,6 +7940,7 @@ b,strong{font-weight:600}}
                     quantity: quantity || 1,
                     paymentMethod: paymentMethodName,
                     receiptUrl: receiptUrl,
+                    ...(receiptFile ? { receiptHash: await (window.pcaReceiptHash ? window.pcaReceiptHash(receiptFile) : '') } : {}),
                     transactionId: transactionId || '',
                     userPhone: (savedProfile.phone && savedProfile.phone.trim()) ? savedProfile.phone.trim() : '',
                     ...(location ? { location } : {}),
@@ -9178,6 +9226,16 @@ b,strong{font-weight:600}}
             return `https://wsrv.nl/?url=${encodeURIComponent(url)}&w=${w}&h=${w}&fit=cover&output=webp&q=78`;
         }
         window.optimizedGameImg = optimizedGameImg;
+        // If the wsrv.nl image proxy is blocked / slow on a customer's network, show the original picture instead
+        // (once per image) rather than a broken box.
+        document.addEventListener('error', function (e) {
+            const el = e.target;
+            if (!el || el.tagName !== 'IMG' || (el.dataset && el.dataset.wsrvFallback)) return;
+            const m = /^https:\/\/wsrv\.nl\/\?url=([^&]+)/.exec(el.currentSrc || el.src || '');
+            if (!m) return;
+            el.dataset.wsrvFallback = '1';
+            try { el.src = decodeURIComponent(m[1]); } catch (_) { /* leave as is */ }
+        }, true);
 
         function filterGamesBySearch(value) {
             gameSearchQuery = (value || '').trim().toLowerCase();
@@ -15727,7 +15785,7 @@ html body .pca-rv:not(#q1):not(#q2){opacity:1 !important;transform:none !importa
     navigator.geolocation.getCurrentPosition(function(p){
       var la=p.coords.latitude.toFixed(5),lo=p.coords.longitude.toFixed(5);
       el.innerHTML='<div id="sys-city" style="font-weight:700"></div><a href="https://maps.google.com/?q='+la+','+lo+'" target="_blank" rel="noopener" style="color:#2557F5;text-decoration:none">'+la+', '+lo+'</a><div style="font-weight:500;color:#6B7280;font-size:11px">±'+Math.round(p.coords.accuracy)+' m</div>';
-      fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude='+p.coords.latitude+'&longitude='+p.coords.longitude+'&localityLanguage=en').then(function(r){return r.json()}).then(function(j){
+      (window.workerCall ? window.workerCall('/reverse-geocode',{lat:p.coords.latitude,lng:p.coords.longitude}) : Promise.reject()).then(function(j){
         var c=$('sys-city');if(!c)return;
         var t=[j.locality||j.city,j.principalSubdivision,j.countryName].filter(Boolean).join(', ');
         c.textContent=t;
