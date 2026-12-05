@@ -4438,7 +4438,7 @@ if (d && d.ok) savePcaKey(d.pcaKey);
 })().finally(() => { pcaKeyRenewal = null; });
 return pcaKeyRenewal;
 }
-const PCA_TURNSTILE_SITEKEY = ''; // <-- put your Cloudflare Turnstile SITE key here (public). Empty = widget off.
+const PCA_TURNSTILE_SITEKEY = '0x4AAAAAAGhNniqg9oZxxbM4'; // <-- put your Cloudflare Turnstile SITE key here (public). Empty = widget off.
 const PCA_TS_PATHS = new Set(['/create-order', '/create-topup', '/check-player', '/wallet-order-code']);
 let _pcaTsLoad = null;
 function pcaTsReady() {
