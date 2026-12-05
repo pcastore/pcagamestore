@@ -7264,12 +7264,32 @@ if (mins > 0) return `${mins}m ${secs}s`;
 return `${secs}s`;
 }
 const GAME_CATEGORIES = [
-{ id: 'moba', label: 'MOBA', icon: 'icon-target', color: '#7C3AED' },
-{ id: 'battle_royale', label: 'Battle Royale', icon: 'icon-rocket', color: '#E53935' },
-{ id: 'survival', label: 'Survival', icon: 'icon-compass', color: '#16A34A' },
-{ id: 'fun', label: 'Fun', icon: 'icon-smile', color: '#EC4899' },
-{ id: 'creative', label: 'Creative', icon: 'icon-feather', color: '#0891B2' }
+{ id: 'moba', label: 'MOBA', color: '#7C3AED' },
+{ id: 'battle_royale', label: 'Battle Royale', color: '#E53935' },
+{ id: 'shooter', label: 'Shooter', color: '#EA580C' },
+{ id: 'survival', label: 'Survival', color: '#16A34A' },
+{ id: 'rpg', label: 'RPG', color: '#2563EB' },
+{ id: 'strategy', label: 'Strategy', color: '#B45309' },
+{ id: 'sports', label: 'Sports', color: '#0D9488' },
+{ id: 'creative', label: 'Creative', color: '#0891B2' },
+{ id: 'fun', label: 'Fun', color: '#EC4899' }
 ];
+const CATEGORY_RULES = [
+['moba', /mobile ?legends|\bmlbb\b|magic ?chess(?!.*auto)|honou?r of kings|\bhok\b|wild ?rift|league of legends|arena of valor|\baov\b|pokemon unite|onmyoji arena/i],
+['battle_royale', /pubg|free ?fire|call of duty|\bcodm\b|farlight|blood ?strike|apex legends|fortnite|naraka|delta force/i],
+['shooter', /valorant|arena breakout|point blank|crossfire|counter.?strike|overwatch|standoff/i],
+['survival', /life ?after|undawn|last island|state of survival|whiteout|once human|identity ?v/i],
+['rpg', /genshin|honkai|star rail|zenless|wuthering|ragnarok|diablo|ni no kuni|love and deepspace|solo leveling|seven deadly|dragon nest|black desert|mu origin|punishing/i],
+['strategy', /clash of clans|clash royale|rise of kingdoms|age of empires|lords mobile|evony|teamfight|\btft\b|kingshot/i],
+['sports', /e?football|\bfifa\b|ea (sports )?fc|\bfc mobile|\bnba\b|8 ?ball|\bpes\b/i],
+['creative', /roblox|minecraft/i],
+['fun', /eggy|stumble|sausage man|among us|\bludo\b|hay ?day|brawl stars/i]
+];
+function detectCategory(g) {
+const name = (g && g.name) || '';
+const hit = CATEGORY_RULES.find(r => r[1].test(name));
+return hit ? hit[0] : ((g && g.category) || '');
+}
 function findCategory(id) { return GAME_CATEGORIES.find(c => c.id === id); }
 let gameSearchQuery = '';
 let gameSearchDebounceTimer = null;
@@ -7357,7 +7377,7 @@ return `<span class="game-server-badge" title="${n} servers / regions"><svg clas
 function categoryBadgeHtml(categoryId) {
 const c = findCategory(categoryId);
 if (!c) return '';
-return `<span class="game-cat-badge" style="background:${c.color};"><svg class="ui-icon"><use href="#${c.icon}"></use></svg>${c.label}</span>`;
+return `<span class="game-cat-badge" style="background:${c.color};">${c.label}</span>`;
 }
 let HOME_GAME_GROUPS = [];
 function groupGamesByName(ids) {
@@ -7442,7 +7462,7 @@ return `
                 <div class="game-card popular-card game-card-anim card-pop${isGamePinned(gr.repId) ? ' pinned' : ''}" data-game-id="${gr.repId}" style="--i:${Math.min(i, 8)}" onclick="openGameEntry(${gr.idx})">
                     <div class="game-card-img-wrap">
                         <img loading="lazy" decoding="async" src="${optimizedGameImg(g.image, 200)}" alt="${escapeHtml(g.name)}" loading="lazy" decoding="async">
-                        ${categoryBadgeHtml(g.category)}
+                        ${categoryBadgeHtml(detectCategory(g))}
                         ${serverCountBadgeHtml(gr)}
                         ${pinBadgeHtml()}
                         ${gameBadgesHtml(g)}
@@ -7581,7 +7601,7 @@ const motionCls = wave ? 'card-wave' : 'card-pop';
 const motionVars = wave ? `--r:${wave.r};--c:${wave.c}` : `--i:${Math.min(i, 12)}`;
 return `<div class="game-card game-row game-card-anim ${motionCls}${isGamePinned(gr.repId) ? ' pinned' : ''}" data-game-id="${gr.repId}" style="${motionVars}" onclick="openGameEntry(${gr.idx})">
                 <div class="game-card-img-wrap"><img loading="lazy" decoding="async" src="${optimizedGameImg(g.image, 200)}" alt="${escapeHtml(g.name)}" loading="lazy" decoding="async">${pinBadgeHtml()}${gameBadgesHtml(g)}</div>
-                <div class="game-row-body"><div class="game-card-name">${escapeHtml(g.name)}</div><div class="game-row-meta">${categoryBadgeHtml(g.category)}${serverCountBadgeHtml(gr)}</div></div>
+                <div class="game-row-body"><div class="game-card-name">${escapeHtml(g.name)}</div><div class="game-row-meta">${categoryBadgeHtml(detectCategory(g))}${serverCountBadgeHtml(gr)}</div></div>
                 <svg class="ui-icon game-row-go"><use href="#icon-chevron-right"></use></svg>
             </div>`;
 }
