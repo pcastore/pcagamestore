@@ -2836,18 +2836,23 @@ return out;
 }
 async function ncCheckEntry(g, playerId, serverId) {
 const sid = g.serverIdRequired !== false ? serverId : '';
-let outcome = 'unknown', name = null, geo = {};
+let outcome = 'unknown', name = null, geo = {}, reason = '';
 if (g.g2bulkCode) {
 let to;
 const data = await Promise.race([
 window.workerCall('/check-player', { game: g.name, serverRegion: g.serverName || '', playerId, serverId: sid || '' }),
 new Promise((_, rej) => { to = setTimeout(() => rej(new Error('timeout')), 15000); })
 ]).finally(() => clearTimeout(to));
-if (!data.supported) outcome = 'unknown';
-else if (data.valid) { outcome = 'valid'; name = data.name || null; geo = ncGeo(data.info); }
-else outcome = 'invalid';
+const v = data.valid;
+const isValid = v === true || (typeof v === 'string' && v.toLowerCase() === 'valid');
+const isInvalid = v === false || (typeof v === 'string' && /^(invalid|not_?valid|false)$/i.test(v));
+if (data.supported === false) { outcome = 'unknown'; reason = 'This game is not supported for checking'; }
+else if (isValid) { outcome = 'valid'; name = data.name || null; geo = ncGeo(data.info || data); }
+else if (isInvalid) outcome = 'invalid';
+else { outcome = 'unknown'; reason = data.error || data.message || 'Unexpected response from server'; }
 }
-return { outcome, name, geo };
+else reason = 'Game code missing';
+return { outcome, name, geo, reason };
 }
 let ncShownAt = null;
 let ncShownScrollY = 0;
@@ -2926,7 +2931,7 @@ const serverId = serverEl.value.trim();
 const serverLabel = serverEl.tagName === 'SELECT' ? (serverEl.options[serverEl.selectedIndex]?.text || serverId) : serverId;
 if (!playerId) return;
 const settled = await Promise.all(entries.map(g =>
-ncCheckEntry(g, playerId, serverId).catch(() => ({ outcome: 'unknown' })).then(r => ({ g, r }))
+ncCheckEntry(g, playerId, serverId).catch((e) => { try { console.error('name-check error:', e); } catch (_) {} return { outcome: 'unknown', reason: (e && e.message) ? e.message : String(e) }; }).then(r => ({ g, r }))
 ));
 if (myRun !== ncRunId) return;
 const box = document.getElementById('nc-result');
@@ -2936,7 +2941,12 @@ if (!valid.length) {
 const anyInvalid = settled.some(x => x.r.outcome === 'invalid');
 const card = document.createElement('div');
 if (anyInvalid) { card.className = 'id-fail-card'; card.textContent = t('id_not_found'); }
-else { card.className = 'id-checking-text'; card.textContent = t('nc_unavailable'); }
+else {
+card.className = 'id-checking-text';
+card.textContent = t('nc_unavailable');
+const why = (settled.find(x => x.r && x.r.reason) || { r: {} }).r.reason;
+if (why) { const sm = document.createElement('small'); sm.style.cssText = 'display:block;margin-top:6px;font-size:11px;opacity:.7;word-break:break-word'; sm.textContent = String(why).slice(0, 160); card.appendChild(sm); }
+}
 box.appendChild(card);
 ncFinishResult(box);
 return;
@@ -11142,5 +11152,44 @@ html body nav#bottom-nav.bottom-nav .nav-item-wallet .nav-icon-wrap-wallet{posit
 html body nav#bottom-nav.bottom-nav .nav-item-wallet:active .nav-icon-wrap-wallet{transform:scale(.94) !important}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){html body header#app-header.header,html body nav#bottom-nav.bottom-nav::before,html body :is(#home-tabs.htabs,.pkg-type-tabs,.pay-type-tabs,.detail-form-card,.game-desc-card,.modal-box,.voucher-card,.game-card,.package-card){background:rgba(236,244,255,.96) !important}}
 }</style>
+<style id="pca-card-smaller">
+@layer pcacalm{
+/* grids: still 3 columns, inset a little so every card is narrower */
+html body :is(#home,#voucher,#server-select) :is(.game-list,.cards-grid,#popular-games-scroll,#popular-vouchers-scroll,#favorite-games-scroll):not(#gs1):not(#gs2):not(#gs3):not(#gs4){padding-left:clamp(8px,3.5vw,16px) !important;padding-right:clamp(8px,3.5vw,16px) !important;column-gap:10px !important;row-gap:10px !important}
+html body :is(#home,#voucher,#server-select) .gsk-grid:not(#gs1):not(#gs2):not(#gs3):not(#gs4){padding:0 !important;column-gap:10px !important;row-gap:10px !important}
+/* real cards */
+html body :is(#home,#voucher,#server-select) :is(.voucher-card,.game-card):not(.game-row):not(#gs1):not(#gs2):not(#gs3):not(#gs4){padding:5px !important;gap:0 !important;border-radius:12px !important}
+html body :is(#home,#voucher,#server-select) :is(.voucher-card-stack,.game-card-img-wrap):not(#gs1):not(#gs2):not(#gs3):not(#gs4){width:100% !important;margin:0 !important;border-radius:8px !important}
+html body :is(#home,#voucher,#server-select) :is(.voucher-card-stack,.game-card-img-wrap) img:not(#gs1):not(#gs2):not(#gs3):not(#gs4){border-radius:8px !important}
+html body :is(#home,#voucher,#server-select) :is(.voucher-card,.popular-voucher-card) .voucher-card-name:not(#gs1):not(#gs2):not(#gs3):not(#gs4){margin:4px auto 0 !important;padding:2px 4px !important;height:27px !important;min-height:27px !important;max-height:27px !important;font-size:9px !important;line-height:1.2 !important}
+html body :is(#home,#voucher,#server-select) :is(.game-card,.popular-card) .game-card-name:not(#gs1):not(#gs2):not(#gs3):not(#gs4){margin:4px auto 0 !important;padding:2px 4px !important}
+/* skeletons follow the same sizes */
+html body :is(#home,#voucher,#server-select) :is(.gsk-tile,.gsk-pop,.gsk-vpop):not(#gs1):not(#gs2):not(#gs3):not(#gs4){padding:5px !important;gap:4px !important;border-radius:12px !important}
+html body :is(#home,#voucher,#server-select) :is(.gsk-tile,.gsk-pop,.gsk-vpop) .gsk-img:not(#gs1):not(#gs2):not(#gs3):not(#gs4){border-radius:8px !important;aspect-ratio:1/1 !important}
+html body :is(#home,#voucher,#server-select) :is(.gsk-tile,.gsk-pop,.gsk-vpop) .gsk-line:not(#gs1):not(#gs2):not(#gs3):not(#gs4){height:27px !important;min-height:27px !important;border-radius:8px !important}
+}
+</style>
+<style id="pca-notch-round">
+@layer pcacalm{
+/* notch: rounded (filleted) corners where the cut-out meets the bar's top edge */
+html body nav#bottom-nav.bottom-nav:not(#n1):not(#n2):not(#n3):not(#n4)::before{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 34'%3E%3Cpath d='M0 0H13.19A12 12 0 0 1 24.72 8.69A31.5 31.5 0 0 0 85.28 8.69A12 12 0 0 1 96.81 0H110V34H0Z'/%3E%3C/svg%3E") 50% 0/110px 34px no-repeat,linear-gradient(#000,#000) 0 0/calc(50% - 55px) 100% no-repeat,linear-gradient(#000,#000) 100% 0/calc(50% - 55px) 100% no-repeat,linear-gradient(#000,#000) 0 34px/100% calc(100% - 34px) no-repeat !important;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 34'%3E%3Cpath d='M0 0H13.19A12 12 0 0 1 24.72 8.69A31.5 31.5 0 0 0 85.28 8.69A12 12 0 0 1 96.81 0H110V34H0Z'/%3E%3C/svg%3E") 50% 0/110px 34px no-repeat,linear-gradient(#000,#000) 0 0/calc(50% - 55px) 100% no-repeat,linear-gradient(#000,#000) 100% 0/calc(50% - 55px) 100% no-repeat,linear-gradient(#000,#000) 0 34px/100% calc(100% - 34px) no-repeat !important}
+}
+</style>
+<style id="pca-nav-label-fit">
+@layer pcacalm{
+/* bottom nav: wider bar + tighter labels so long names (Name Check) stay inside the active pill */
+html body nav#bottom-nav.bottom-nav:not(#nf1):not(#nf2):not(#nf3):not(#nf4){width:calc(100% - 16px) !important;max-width:400px !important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 72px minmax(0,1fr) minmax(0,1fr) !important}
+html body nav#bottom-nav .nav-item:not(.nav-item-wallet):not(#nf1):not(#nf2):not(#nf3):not(#nf4){margin:6px 1px !important;padding-left:2px !important;padding-right:2px !important;box-sizing:border-box !important}
+html body nav#bottom-nav .nav-item:not(.nav-item-wallet) .nav-label:not(#nf1):not(#nf2):not(#nf3):not(#nf4){font-size:9.5px !important;letter-spacing:-.1px !important;white-space:nowrap !important}
+}
+</style>
+<style id="pca-no-squares">
+@layer pcacalm{
+/* profile: remove the square backing blocks behind the rounded cards and rows */
+html body .profile-card:not(.pca-look):not(#pq1):not(#pq2):not(#pq3):not(#pq4){background:none !important;background-image:none !important;border:0 !important;box-shadow:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;border-radius:0 !important}
+html body :is(.collapsible-header,.collapsible-header>label):not(#pq1):not(#pq2):not(#pq3):not(#pq4){background:none !important;background-image:none !important;border:0 !important;box-shadow:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;border-radius:0 !important}
+html body :is(.profile-card,.collapsible-header):not(#pq1):not(#pq2):not(#pq3):not(#pq4)::before,html body :is(.profile-card,.collapsible-header):not(#pq1):not(#pq2):not(#pq3):not(#pq4)::after{background:none !important;box-shadow:none !important;border:0 !important}
+}
+</style>
 </body>
 </html>
