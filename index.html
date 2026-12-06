@@ -21,7 +21,7 @@ this.takeRecords=function(){var r=q.concat(real.takeRecords());q=[];return r};
 W.__pca=1;window.MutationObserver=W;
 })();
 </script>
-<style>@layer pcasolid;</style>
+<style>@layer pcacalm,pcasolid;</style>
 <style id="pca-layer-order">@layer pcatabs,pcadarkfix,pcadarkclean,pcapolish,pcamine,pcaglass,pcafix,legacy,tokens,base,layout,motion,components,pages,utilities;</style>
 <script id="pca-check-js">
 window.PCA_CK='<svg class="pca-ck" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M6.4 12.8l3.7 3.7 7.5-8.2"/></svg>';
@@ -150,10 +150,8 @@ document.documentElement.classList.add('logged-out');
 </script>
     <script>
 (function () {
-window.addEventListener('pageshow', function (e) {
-if (e.persisted) location.reload();
-});
-var HIDDEN_RELOAD_MS = 3 * 60 * 1000;
+// auto-reload on return / bfcache restore removed: leaving and coming back keeps the page exactly as it was.
+var HIDDEN_RELOAD_MS = Infinity;
 var hiddenAt = null;
 function isCheckoutBusy() {
 var active = document.querySelector('.page-section.active');
@@ -164,10 +162,7 @@ return !!document.querySelector('.modal-overlay.show, .success-overlay.show');
 document.addEventListener('visibilitychange', function () {
 if (document.hidden) {
 hiddenAt = Date.now();
-} else if (hiddenAt && (Date.now() - hiddenAt) > HIDDEN_RELOAD_MS) {
-if (isCheckoutBusy()) { hiddenAt = null; return; }
-location.reload();
-}
+} else { hiddenAt = null; }
 });
 })();
 </script>
@@ -1498,18 +1493,36 @@ var s=document.createElement('style');s.id='pca-cls-style';s.textContent=c;docum
              game needs one) and the store looks up the in-game name plus its region,
              using the same ID-check providers as the checkout page. -->
         <div id="name-check" class="page-section">
-            <h2 class="title-header section-title-spaced"><span data-i18n="nc_title">Name Check</span></h2>
-            <div class="detail-form-card" id="name-check-card">
-                <label style="margin-top:0;" data-i18n="nc_title">Name Check</label>
-                <select id="nc-game" onchange="ncOnGameChange()"><option value="">Select game</option></select>
+            <section class="mlr-hero" aria-label="MLBB Region Check">
+                <span class="mlr-hero-ic"><svg class="ui-icon"><use href="#icon-gamepad"></use></svg></span>
+                <div class="mlr-hero-tx">
+                    <h2 class="mlr-title">Region Check</h2>
+                    <p class="mlr-sub">Mobile Legends account ရဲ့ နာမည်နဲ့ Region ကို စစ်ပါ</p>
+                </div>
+                <span class="mlr-chip">MLBB</span>
+            </section>
+            <div class="mlr-panel" id="name-check-card">
+                <p class="mlr-empty">MLBB game မတွေ့သေးပါ။ ခဏနေမှ ပြန်စမ်းကြည့်ပါ။</p>
+                <div class="mlr-game-row">
+                    <label class="mlr-label" for="nc-game">Game</label>
+                    <select id="nc-game" onchange="ncOnGameChange()"><option value="">Select game</option></select>
+                </div>
                 <div id="nc-fields" style="display:none;">
-                    <input type="text" id="nc-player-id" placeholder="Player ID" data-i18n-ph="nc_player_id_ph" autocomplete="off" oninput="sanitizeIdDigitsInput(this); ncOnFieldChange()">
-                    <div id="nc-server-wrap" style="display:none;">
-                        <input type="text" id="nc-server-id" placeholder="Server ID" data-i18n-ph="nc_server_ph" autocomplete="off" oninput="sanitizeIdDigitsInput(this); ncOnFieldChange()">
+                    <div class="mlr-field mlr-id">
+                        <label class="mlr-label" for="nc-player-id">Player ID</label>
+                        <input type="text" id="nc-player-id" inputmode="numeric" placeholder="123456789" autocomplete="off" oninput="sanitizeIdDigitsInput(this); ncOnFieldChange()">
                     </div>
+                    <div class="mlr-field mlr-zone" id="nc-server-wrap" style="display:none;">
+                        <label class="mlr-label" for="nc-server-id">Zone ID</label>
+                        <input type="text" id="nc-server-id" inputmode="numeric" placeholder="1234" autocomplete="off" oninput="sanitizeIdDigitsInput(this); ncOnFieldChange()">
+                    </div>
+                    <button type="button" class="mlr-btn" id="nc-check-btn" onclick="ncCheckNow()">
+                        <span class="mlr-btn-ic"><svg class="ui-icon"><use href="#icon-search"></use></svg></span><span>Check Region</span>
+                    </button>
                 </div>
                 <div id="nc-result" style="display:none;"></div>
             </div>
+            <p class="mlr-note">ID ရိုက်ပြီးရင် အလိုအလျောက် စစ်ပေးပါတယ်။</p>
         </div>
 
         <!-- TERMS AND POLICY PAGE -->
@@ -1830,7 +1843,7 @@ var s=document.createElement('style');s.id='pca-cls-style';s.textContent=c;docum
 
     <!-- Main tab bar (sits just under the header): Top Up / Voucher / Wallet / History. showPage() toggles .active on #btn-<page>
          and hides the bar on sub-pages (see MAIN_TAB_PAGES). Everything else is in the drawer. -->
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="pcaNavG" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" style="stop-color:var(--pca-lt,#6cc3ff)"/><stop offset=".55" style="stop-color:var(--pca-acc,#2f7bff)"/><stop offset="1" style="stop-color:#8F6BFF"/></linearGradient><symbol id="nav-home" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M11.2 2.8a1.2 1.2 0 0 1 1.6 0l8.6 7.6a1 1 0 0 1-.7 1.7H19V20a1.2 1.2 0 0 1-1.2 1.2H15v-5.7a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5.7H6.2A1.2 1.2 0 0 1 5 20v-7.9H3.3a1 1 0 0 1-.7-1.7z"/></symbol><symbol id="nav-history" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M6.5 3h11A1.5 1.5 0 0 1 19 4.5v16.3a.6.6 0 0 1-.9.5L16 20l-2 1.3a.6.6 0 0 1-.6 0L12 20l-1.4 1.3a.6.6 0 0 1-.6 0L8 20l-2.1 1.3a.6.6 0 0 1-.9-.5V4.5A1.5 1.5 0 0 1 6.5 3zM8.5 8a.9.9 0 0 0 0 1.8h7a.9.9 0 0 0 0-1.8zm0 4.2a.9.9 0 0 0 0 1.8h7a.9.9 0 0 0 0-1.8z"/></symbol><symbol id="nav-wallet" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M5.5 4.5H17a1.3 1.3 0 0 1 1.3 1.3V7H20a1.5 1.5 0 0 1 1.5 1.5v9.5A2.5 2.5 0 0 1 19 20.5H6A3.5 3.5 0 0 1 2.5 17V7.5A3 3 0 0 1 5.5 4.5zM6 6.8a.9.9 0 0 0 0 1.8h12.3V6.8zm11.2 7.4a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></symbol><symbol id="nav-search" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.3" fill="none" stroke="currentColor" stroke-width="2.8"/><path d="M15.4 15.4 20.5 20.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol><symbol id="nav-user" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle fill="currentColor" stroke="none" cx="12" cy="7.6" r="4.4"/><path fill="currentColor" stroke="none" d="M4 20.2c0-3.8 3.6-6.2 8-6.2s8 2.4 8 6.2a.9.9 0 0 1-.9.9H4.9a.9.9 0 0 1-.9-.9z"/></symbol><symbol id="nav-close" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="3"/></symbol></defs></svg>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="pcaNavG" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" style="stop-color:var(--pca-lt,#6cc3ff)"/><stop offset=".55" style="stop-color:var(--pca-acc,#2f7bff)"/><stop offset="1" style="stop-color:#8F6BFF"/></linearGradient><symbol id="nav-home" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M11.2 2.8a1.2 1.2 0 0 1 1.6 0l8.6 7.6a1 1 0 0 1-.7 1.7H19V20a1.2 1.2 0 0 1-1.2 1.2H15v-5.7a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5.7H6.2A1.2 1.2 0 0 1 5 20v-7.9H3.3a1 1 0 0 1-.7-1.7z"/></symbol><symbol id="nav-history" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M6.5 3h11A1.5 1.5 0 0 1 19 4.5v16.3a.6.6 0 0 1-.9.5L16 20l-2 1.3a.6.6 0 0 1-.6 0L12 20l-1.4 1.3a.6.6 0 0 1-.6 0L8 20l-2.1 1.3a.6.6 0 0 1-.9-.5V4.5A1.5 1.5 0 0 1 6.5 3zM8.5 8a.9.9 0 0 0 0 1.8h7a.9.9 0 0 0 0-1.8zm0 4.2a.9.9 0 0 0 0 1.8h7a.9.9 0 0 0 0-1.8z"/></symbol><symbol id="nav-wallet" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M5.5 4.5H17a1.3 1.3 0 0 1 1.3 1.3V7H20a1.5 1.5 0 0 1 1.5 1.5v9.5A2.5 2.5 0 0 1 19 20.5H6A3.5 3.5 0 0 1 2.5 17V7.5A3 3 0 0 1 5.5 4.5zM6 6.8a.9.9 0 0 0 0 1.8h12.3V6.8zm11.2 7.4a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></symbol><symbol id="nav-namecheck" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="5" width="18.4" height="14" rx="3.4" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="8.6" cy="10.6" r="2" fill="currentColor" stroke="none"/><path d="M5.6 16.2c.7-1.7 1.8-2.4 3-2.4s2.3.7 3 2.4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M14.4 10h4M14.4 13.6h3" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol><symbol id="nav-search" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.3" fill="none" stroke="currentColor" stroke-width="2.8"/><path d="M15.4 15.4 20.5 20.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol><symbol id="nav-user" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle fill="currentColor" stroke="none" cx="12" cy="7.6" r="4.4"/><path fill="currentColor" stroke="none" d="M4 20.2c0-3.8 3.6-6.2 8-6.2s8 2.4 8 6.2a.9.9 0 0 1-.9.9H4.9a.9.9 0 0 1-.9-.9z"/></symbol><symbol id="nav-close" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="3"/></symbol></defs></svg>
     <nav class="bottom-nav" id="bottom-nav" aria-label="Main navigation">
         <div class="nav-item active" id="btn-home" onclick="showPage('home')" role="button">
             <div class="nav-icon-wrap"><svg class="ui-icon"><use href="#nav-home"></use></svg></div>
@@ -1845,9 +1858,9 @@ var s=document.createElement('style');s.id='pca-cls-style';s.textContent=c;docum
             <div class="nav-icon-wrap nav-icon-wrap-wallet"><svg class="ui-icon"><use href="#nav-wallet"></use></svg></div>
             <span class="nav-label">Wallet</span>
         </div>
-        <div class="nav-item" id="btn-search" onclick="openNavSearch()" role="button">
-            <div class="nav-icon-wrap"><svg class="ui-icon"><use href="#nav-search"></use></svg></div>
-            <span class="nav-label">Search</span>
+        <div class="nav-item" id="btn-name-check" onclick="showPage('name-check')" role="button">
+            <div class="nav-icon-wrap"><svg class="ui-icon"><use href="#nav-namecheck"></use></svg></div>
+            <span class="nav-label">Name Check</span>
         </div>
         <div class="nav-item" id="btn-profile" onclick="showPage('profile')" role="button">
             <div class="nav-icon-wrap"><svg class="ui-icon"><use href="#nav-user"></use></svg></div>
@@ -2722,6 +2735,9 @@ sel.innerHTML = `<option value="">${ncEsc(t('nc_select_game'))}</option>`
 + keys.map(k => `<option value="${ncEsc(k)}">${ncEsc(groups[k][0].name)}</option>`).join('');
 if (prev && groups[prev]) sel.value = prev;
 sel.classList.toggle('has-value', !!sel.value);
+const ncPage = document.getElementById('name-check');
+if (ncPage) { ncPage.classList.toggle('nc-single', keys.length <= 1); ncPage.classList.toggle('nc-multi', keys.length > 1); ncPage.classList.toggle('nc-none', keys.length === 0); }
+if (keys.length === 1 && !sel.value) { sel.value = keys[0]; sel.classList.add('has-value'); ncOnGameChange(); }
 }
 window.ncRenderGameOptions = ncRenderGameOptions;
 function ncRenderServerField(entries) {
@@ -2793,6 +2809,13 @@ result.style.display = 'flex';
 ncTimer = setTimeout(ncRunCheck, 700);
 }
 window.ncOnFieldChange = ncOnFieldChange;
+function ncCheckNow() {
+ncOnFieldChange();
+const r = document.getElementById('nc-result');
+if (r && r.style.display === 'flex') { clearTimeout(ncTimer); ncRunCheck(); }
+else if (window.showToast) window.showToast('Player ID နဲ့ Zone ID ထည့်ပါ', 'warning');
+}
+window.ncCheckNow = ncCheckNow;
 function ncGeo(d) {
 const out = { region: '', country: '' };
 if (!d || typeof d !== 'object') return out;
@@ -3338,7 +3361,7 @@ const stockChanged = JSON.stringify(map) !== JSON.stringify(voucherStockMap);
 voucherStockMap = map;
 if (typeof updateQtyBox === 'function') updateQtyBox();
 if (!stockChanged) return;
-const wait = Math.max(0, 1400 - (Date.now() - pkgZoomStartedAt));
+const wait = 0;
 setTimeout(() => {
 if (window.currentStorePage === 'game-detail') renderDetailPackageList();
 }, wait);
@@ -3404,6 +3427,7 @@ return `
                 </div>`;
 }).join('');
 revealCardsIn(list);
+if (selectedPackage) { const si = (window.currentGamePackages || []).indexOf(selectedPackage); const se = si > -1 ? list.querySelector('.package-card[data-index="' + si + '"]') : null; if (se) se.classList.add('selected'); }
 }
 function selectPackageOption(index) {
 if (window.isSignedOut && window.isSignedOut()) { if (window.showToast) window.showToast('Login ဝင်ပြီးမှ ဝယ်ယူနိုင်ပါမည်', 'warning'); return; }
@@ -4459,7 +4483,8 @@ if (d && d.ok) savePcaKey(d.pcaKey);
 return pcaKeyRenewal;
 }
 const PCA_TURNSTILE_SITEKEY = '0x4AAAAAAGhNniqg9oZxxbM4'; // <-- put your Cloudflare Turnstile SITE key here (public). Empty = widget off.
-const PCA_TS_PATHS = new Set(['/create-order', '/create-topup', '/check-player', '/wallet-order-code']);
+// Cloudflare check now only runs on login/register (register-user), never on ID check / orders / top-ups.
+const PCA_TS_PATHS = new Set([]);
 let _pcaTsLoad = null;
 function pcaTsReady() {
 if (!PCA_TURNSTILE_SITEKEY) return Promise.resolve(false);
@@ -4842,12 +4867,9 @@ section.style.display = 'block';
 scroll.innerHTML = ids.map((id, i) => {
 const g = window.GAMES[id];
 return `
-                    <div class="game-card popular-card game-card-anim card-pop pinned" data-game-id="${id}" style="--i:${Math.min(i, 8)}" onclick="openGameDetail('${id}')">
-                        <div class="game-card-img-wrap">
-                            <img loading="lazy" decoding="async" src="${optimizedGameImg(g.image, 200)}" alt="${escapeHtml(g.name)}" loading="lazy" decoding="async">
-                            ${pinBadgeHtml()}
-                        </div>
-                        <div class="game-card-name">${escapeHtml(g.serverName || g.name)}</div>
+                    <div class="voucher-card popular-voucher-card topup-card game-card-anim card-pop pinned" data-game-id="${id}" style="--i:${Math.min(i, 8)}" onclick="openGameDetail('${id}')">
+                        <div class="voucher-card-stack"><img loading="lazy" decoding="async" src="${optimizedGameImg(g.image, 200)}" alt="${escapeHtml(g.name)}">${pinBadgeHtml()}</div>
+                        <div class="voucher-card-name">${escapeHtml(g.serverName || g.name)}</div>
                     </div>
                 `;
 }).join('');
@@ -4938,7 +4960,7 @@ if (e.type === 'mousedown' && Date.now() - (window.__lastTouchTs || 0) < 900) re
 if (e.type === 'touchstart') window.__lastTouchTs = Date.now();
 window.__suppressNextCardClick = false;
 if (pressTimer || pressCard) clearPress();
-const card = e.target.closest && e.target.closest('.game-card[data-game-id]');
+const card = e.target.closest && e.target.closest('.game-card[data-game-id], .topup-card[data-game-id]');
 if (!card) return;
 const t = e.touches ? e.touches[0] : e;
 startX = t.clientX; startY = t.clientY;
@@ -7416,11 +7438,9 @@ grid.innerHTML = group.ids.map((id, i) => {
 const g = GAMES[id];
 const label = g.serverName || g.name;
 return `
-                    <div class="game-card game-card-anim card-pop" style="--i:${Math.min(i, 8)}" onclick="openGameDetail('${id}')">
-                        <div class="game-card-img-wrap">
-                            <img loading="lazy" decoding="async" src="${optimizedGameImg(g.image, 200)}" alt="${escapeHtml(label)}" loading="lazy" decoding="async">
-                        </div>
-                        <div class="game-card-name">${escapeHtml(label)}</div>
+                    <div class="voucher-card topup-card game-card-anim card-pop" style="--i:${Math.min(i, 8)}" onclick="openGameDetail('${id}')">
+                        <div class="voucher-card-stack"><img loading="lazy" decoding="async" src="${optimizedGameImg(g.image, 200)}" alt="${escapeHtml(label)}"></div>
+                        <div class="voucher-card-name">${escapeHtml(label)}</div>
                     </div>
                 `;
 }).join('');
@@ -7459,15 +7479,9 @@ return;
 function popularGameCardHtml(gr, i) {
 const g = GAMES[gr.repId];
 return `
-                <div class="game-card popular-card game-card-anim card-pop${isGamePinned(gr.repId) ? ' pinned' : ''}" data-game-id="${gr.repId}" style="--i:${Math.min(i, 8)}" onclick="openGameEntry(${gr.idx})">
-                    <div class="game-card-img-wrap">
-                        <img loading="lazy" decoding="async" src="${optimizedGameImg(g.image, 200)}" alt="${escapeHtml(g.name)}" loading="lazy" decoding="async">
-                        ${categoryBadgeHtml(detectCategory(g))}
-                        ${serverCountBadgeHtml(gr)}
-                        ${pinBadgeHtml()}
-                        ${gameBadgesHtml(g)}
-                    </div>
-                    <div class="game-card-name">${escapeHtml(g.name)}</div>
+                <div class="voucher-card popular-voucher-card topup-card game-card-anim card-pop${isGamePinned(gr.repId) ? ' pinned' : ''}" data-game-id="${gr.repId}" style="--i:${Math.min(i, 8)}" onclick="openGameEntry(${gr.idx})">
+                    <div class="voucher-card-stack"><img loading="lazy" decoding="async" src="${optimizedGameImg(g.image, 200)}" alt="${escapeHtml(g.name)}">${pinBadgeHtml()}${gameBadgesHtml(g)}</div>
+                    <div class="voucher-card-name">${escapeHtml(g.name)}</div>
                 </div>
             `;
 }
@@ -7599,10 +7613,9 @@ function homeGameCardHTML(gr, i, wave) {
 const g = GAMES[gr.repId];
 const motionCls = wave ? 'card-wave' : 'card-pop';
 const motionVars = wave ? `--r:${wave.r};--c:${wave.c}` : `--i:${Math.min(i, 12)}`;
-return `<div class="game-card game-row game-card-anim ${motionCls}${isGamePinned(gr.repId) ? ' pinned' : ''}" data-game-id="${gr.repId}" style="${motionVars}" onclick="openGameEntry(${gr.idx})">
-                <div class="game-card-img-wrap"><img loading="lazy" decoding="async" src="${optimizedGameImg(g.image, 200)}" alt="${escapeHtml(g.name)}" loading="lazy" decoding="async">${pinBadgeHtml()}${gameBadgesHtml(g)}</div>
-                <div class="game-row-body"><div class="game-card-name">${escapeHtml(g.name)}</div><div class="game-row-meta">${categoryBadgeHtml(detectCategory(g))}${serverCountBadgeHtml(gr)}</div></div>
-                <svg class="ui-icon game-row-go"><use href="#icon-chevron-right"></use></svg>
+return `<div class="voucher-card topup-card game-card-anim ${motionCls}${isGamePinned(gr.repId) ? ' pinned' : ''}" data-game-id="${gr.repId}" style="${motionVars}" onclick="openGameEntry(${gr.idx})">
+                <div class="voucher-card-stack"><img loading="lazy" decoding="async" src="${optimizedGameImg(g.image, 200)}" alt="${escapeHtml(g.name)}">${pinBadgeHtml()}${gameBadgesHtml(g)}</div>
+                <div class="voucher-card-name">${escapeHtml(g.name)}</div>
             </div>`;
 }
 let homeMoreObserver = null;
@@ -11005,5 +11018,129 @@ window.pcaGlideTo(el, { offset: kind === 'info' ? 14 : 18 });
 };
 })();
 </script>
+
+<style id="pca-calm">@layer pcacalm{
+/* ===== 1. No flash / double fade when a page or game opens ===== */
+html body .page-section,html body .page-section.active,html body .page-section.pca-enter,html body .page-section.pcaux-in,html body .page-section.htab-swap,
+html body .page-section>*,html body .page-section.pca-enter>*,html body .page-section.pcaux-in>*,html body #home.htab-swap>*,
+html body .game-card-anim,html body .card-pop,html body .card-wave,html body .card-zoom,html body .package-card,html body .voucher-card,html body .game-card,
+html body .page-section.pca-enter :is(.game-card,.popular-card,.voucher-card,.package-card,.history-card,.wtx-row,.wallet-topup-row,.notif-item){
+animation:none !important;animation-delay:0s !important;opacity:1 !important;transform:none !important}
+html body .page-section.swipe-left,html body .page-section.swipe-right{animation:none !important;transform:none !important}
+html,body{overflow-anchor:none}
+html{scrollbar-gutter:stable}
+/* ===== 2. Top Up cards = Voucher card design, fixed size so nothing jumps ===== */
+html body :is(#home,#voucher,#server-select,.content-area) :is(.voucher-card,.game-card){aspect-ratio:auto !important;min-height:0 !important;align-self:start !important}
+html body :is(#home,#voucher,#server-select,.content-area) :is(.voucher-card,.popular-voucher-card) .voucher-card-name{height:31px !important;min-height:31px !important;max-height:31px !important;display:-webkit-box !important;-webkit-line-clamp:2 !important;line-clamp:2 !important;align-content:center}
+html body :is(.voucher-card-stack,.game-card-img-wrap){background:#EAF0FF !important;aspect-ratio:1/1 !important}
+html body :is(.voucher-card-stack,.game-card-img-wrap) img{transition:none !important}
+html body .gsk-line{height:31px !important}
+html body .dhero{aspect-ratio:16/9;overflow:hidden;background:#EAF0FF}
+html body .dhero img{width:100%;height:100%;object-fit:cover}
+html body #detail-package-list{min-height:120px;align-content:start}
+html body .package-card{content-visibility:visible !important}
+/* ===== 3. Glass theme: light-blue/white gradient, blue-white glass, blur, thin white border, soft blue shadow, inner shine, glossy blue buttons, white glass icon circles ===== */
+:root{--gl-bg:linear-gradient(145deg,rgba(255,255,255,.74),rgba(206,226,255,.50));--gl-bg-strong:linear-gradient(145deg,rgba(255,255,255,.88),rgba(222,236,255,.70));--gl-bd:1px solid rgba(255,255,255,.92);--gl-sh:0 10px 28px -12px rgba(37,87,245,.32),0 2px 6px -2px rgba(37,87,245,.10);--gl-in:inset 0 1.5px 0 rgba(255,255,255,.98),inset 0 -1px 8px rgba(255,255,255,.45),inset 0 0 20px rgba(255,255,255,.30);--gl-blur:blur(18px) saturate(1.7);--gl-blue:linear-gradient(180deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 52%),linear-gradient(145deg,#68A5FF 0%,#2F6BFF 55%,#1E4FE0 100%)}
+html{background:radial-gradient(520px 420px at 8% -4%,rgba(255,255,255,.95),transparent 70%),radial-gradient(560px 460px at 100% 18%,rgba(150,196,255,.55),transparent 70%),linear-gradient(165deg,#F4F9FF 0%,#DCEBFF 42%,#C9E0FF 70%,#F2F8FF 100%) !important;background-color:#DCEBFF !important;min-height:100%}
+html body{background:transparent !important}
+html body::before{background:none !important;animation:none !important}
+html body :is(#home-tabs.htabs,header#app-header .header-brand,.pkg-type-tabs,.pay-type-tabs,.wtabs,.history-status-tabs){background:var(--gl-bg) !important;-webkit-backdrop-filter:var(--gl-blur) !important;backdrop-filter:var(--gl-blur) !important;border:var(--gl-bd) !important;box-shadow:var(--gl-sh),var(--gl-in) !important}
+html body :is(.detail-form-card,.game-desc-card,.wallet-balance-card,.auth-gate,.collapsible-header,.profile-card,.history-card,.wallet-pay-info-card,.google-account-card,.wallet-topup-row,.wtx-row,.notif-item,.empty-state,.pc-top,.pc-stat,.prefs-tile,.payment-option,.wallet-topup-amount-input,.detail-input,.game-search-input){background:var(--gl-bg) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;border:var(--gl-bd) !important;box-shadow:var(--gl-sh),var(--gl-in) !important}
+html body :is(.voucher-card,.game-card,.package-card){background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(222,236,255,.78)) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;border:var(--gl-bd) !important;box-shadow:var(--gl-sh),var(--gl-in) !important}
+html body .package-card.selected{border-color:#fff !important;box-shadow:0 0 0 2px rgba(47,107,255,.65),0 12px 28px -10px rgba(37,87,245,.55),var(--gl-in) !important}
+html body :is(.modal-box,.success-box){background:var(--gl-bg-strong) !important;-webkit-backdrop-filter:blur(28px) saturate(1.8) !important;backdrop-filter:blur(28px) saturate(1.8) !important;border:var(--gl-bd) !important;box-shadow:0 30px 70px -24px rgba(37,87,245,.45),var(--gl-in) !important}
+html body .modal-overlay{background:rgba(190,215,255,.38) !important;-webkit-backdrop-filter:blur(8px) !important;backdrop-filter:blur(8px) !important}
+html body :is(.btn-primary,.btn:not(.btn-secondary):not(.btn-ghost),.confirm-id-btn,.wallet-topup-btn,.pc-topup-btn,#pca-pill button,.load-more-games-btn,.empty-clear-btn,.game-desc-redeem-btn,.game-open-app-btn,.mlr-btn):not(:disabled){background:var(--gl-blue) !important;color:#fff !important;border:1px solid rgba(255,255,255,.75) !important;box-shadow:0 12px 24px -8px rgba(37,87,245,.55),inset 0 1.5px 0 rgba(255,255,255,.85),inset 0 -2px 6px rgba(20,60,200,.35) !important;text-shadow:0 1px 2px rgba(10,40,160,.35)}
+html body :is(.btn-primary,.btn:not(.btn-secondary):not(.btn-ghost),.confirm-id-btn,.wallet-topup-btn,.pc-topup-btn,#pca-pill button,.load-more-games-btn,.empty-clear-btn,.game-desc-redeem-btn,.game-open-app-btn):disabled{background:var(--gl-blue) !important;color:#fff !important;opacity:.5 !important;border:1px solid rgba(255,255,255,.7) !important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.7) !important}
+html body :is(.pkg-type-tab.active,.pay-type-tab.active,.wtab.active,.history-status-tab.active,.wallet-preset-chip.active,.htab.active){background:var(--gl-blue) !important;color:#fff !important;border:1px solid rgba(255,255,255,.75) !important;box-shadow:0 8px 18px -8px rgba(37,87,245,.6),inset 0 1.5px 0 rgba(255,255,255,.85) !important}
+html body :is(.pkg-type-tab.active,.pay-type-tab.active,.wtab.active,.history-status-tab.active,.wallet-preset-chip.active,.htab.active) :is(.htab-t,span){color:#fff !important}
+html body :is(.pt-ic,.wf-act-ic,.auth-gate-icon,.social-link-icon,.payment-option-icon,.upload-shot-icon,.empty-state-icon,.game-desc-head-icon,.rdm-ic,.notif-order-ic,.wbc2-ic,.wallet-balance-icon,.wallet-topup-row-icon,.modal-close,.pm-copy-btn,.tab-back-btn,.guide-card-close,.wallet-topup-btn-icon,.hdr-dep,.qa-ic,.htab-ic,.dh-ic,.header-profile-avatar){border-radius:50% !important;background:radial-gradient(circle at 30% 22%,#fff 0%,rgba(255,255,255,.9) 42%,rgba(205,224,255,.8) 100%) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;border:1px solid #fff !important;box-shadow:0 6px 14px -6px rgba(37,87,245,.40),inset 0 1.5px 0 #fff,inset 0 -2px 5px rgba(150,190,255,.45) !important;display:inline-flex;align-items:center;justify-content:center;aspect-ratio:1/1}
+html body :is(.pt-ic,.wf-act-ic,.auth-gate-icon,.social-link-icon,.payment-option-icon,.upload-shot-icon,.empty-state-icon,.game-desc-head-icon,.rdm-ic,.notif-order-ic,.wbc2-ic,.wallet-balance-icon,.wallet-topup-row-icon,.modal-close,.pm-copy-btn,.tab-back-btn,.guide-card-close,.wallet-topup-btn-icon,.hdr-dep,.qa-ic,.htab-ic,.dh-ic,.header-profile-avatar) :is(svg,.ui-icon,.svg-icon){stroke:#2557F5 !important;color:#2557F5 !important;filter:none !important}
+html body :is(.btn-primary,.btn:not(.btn-secondary):not(.btn-ghost),.confirm-id-btn,.wallet-topup-btn,.pc-topup-btn,#pca-pill button,.load-more-games-btn,.empty-clear-btn,.game-desc-redeem-btn,.game-open-app-btn) .wallet-topup-btn-icon :is(svg,.ui-icon){stroke:#2557F5 !important}
+
+/* ===== Name Check (MLBB Region) page: clean version ===== */
+html body #name-check .mlr-hero{display:flex !important;align-items:center !important;gap:12px !important;padding:14px !important;margin:14px 0 14px !important;border-radius:22px !important;position:relative}
+html body #name-check .mlr-hero-ic{flex:none !important;width:46px !important;height:46px !important;min-width:46px !important;border-radius:50% !important;display:flex !important;align-items:center !important;justify-content:center !important;margin:0 !important;padding:0 !important;background:radial-gradient(circle at 30% 22%,#fff,rgba(255,255,255,.9) 45%,rgba(205,224,255,.85)) !important;border:1.5px solid #fff !important;box-shadow:0 8px 16px -8px rgba(37,87,245,.5),inset 0 1.5px 0 #fff !important}
+html body #name-check .mlr-hero-ic .ui-icon{width:22px !important;height:22px !important;stroke:#2557F5 !important;color:#2557F5 !important}
+html body #name-check .mlr-hero-tx{flex:1 !important;min-width:0 !important}
+html body #name-check .mlr-title{margin:0 !important;padding:0 !important;font-size:19px !important;font-weight:700 !important;letter-spacing:-.2px;line-height:1.2 !important;color:#12214D !important}
+html body #name-check .mlr-sub{margin:3px 0 0 !important;padding:0 !important;font-size:12px !important;line-height:1.5 !important;color:#5A6C99 !important}
+html body #name-check .mlr-chip{flex:none !important;font-size:10.5px !important;font-weight:700 !important;letter-spacing:.8px;padding:4px 10px !important;border-radius:999px !important;color:#2557F5 !important;background:rgba(47,107,255,.12) !important;border:1px solid rgba(47,107,255,.28) !important}
+html body #name-check .mlr-panel{display:flex !important;flex-direction:column !important;gap:14px !important;padding:16px !important;margin:0 !important;border-radius:24px !important}
+html body #name-check .mlr-label{display:block !important;margin:0 0 6px 4px !important;font-size:11.5px !important;font-weight:600 !important;letter-spacing:.4px;color:#4B6199 !important;text-transform:uppercase}
+html body #name-check .mlr-panel :is(input,select){display:block !important;width:100% !important;height:52px !important;box-sizing:border-box !important;margin:0 !important;padding:0 16px !important;border-radius:16px !important;font-size:17px !important;font-weight:600 !important;color:#12214D !important;background:rgba(255,255,255,.92) !important;border:1px solid rgba(37,87,245,.14) !important;box-shadow:inset 0 2px 5px rgba(37,87,245,.06) !important;outline:none !important}
+html body #name-check .mlr-panel :is(input,select)::placeholder{color:#9AA8CC;font-weight:500}
+html body #name-check .mlr-panel :is(input,select):focus{border-color:#2F6BFF !important;box-shadow:0 0 0 3px rgba(47,107,255,.18) !important}
+html body #name-check #nc-fields{display:grid !important;grid-template-columns:minmax(0,1fr) 116px !important;gap:12px !important;align-items:end !important}
+html body #name-check #nc-fields .mlr-field{margin:0 !important;min-width:0 !important}
+html body #name-check #nc-server-wrap{display:block !important}
+html body #name-check #nc-fields .mlr-btn{grid-column:1/-1 !important}
+html body #name-check .mlr-btn{display:flex !important;align-items:center !important;justify-content:center !important;gap:10px !important;width:100% !important;height:52px !important;border-radius:18px !important;font-size:15px !important;font-weight:700 !important;letter-spacing:.2px;cursor:pointer}
+html body #name-check .mlr-btn-ic{width:28px !important;height:28px !important;border-radius:50% !important;display:flex !important;align-items:center !important;justify-content:center !important;background:radial-gradient(circle at 30% 22%,#fff,rgba(255,255,255,.88) 50%,rgba(200,222,255,.7)) !important;box-shadow:inset 0 1.5px 0 #fff,0 4px 10px -4px rgba(10,30,150,.5) !important}
+html body #name-check .mlr-btn-ic .ui-icon{width:15px !important;height:15px !important;stroke:#2557F5 !important;color:#2557F5 !important}
+html body #name-check .mlr-game-row{display:none !important}
+html body #name-check.nc-multi .mlr-game-row{display:block !important}
+html body #name-check .mlr-empty{display:none !important;margin:0 !important;text-align:center;font-size:13px;color:#4B6199}
+html body #name-check.nc-none .mlr-empty{display:block !important}
+html body #name-check.nc-none #nc-fields{display:none !important}
+html body #name-check .mlr-note{margin:14px 12px 0 !important;font-size:11.5px !important;line-height:1.6 !important;color:#6B7DAA !important;text-align:center}
+html body #name-check #nc-result{flex-direction:column;gap:10px}
+html body #name-check #nc-result .id-result-card{display:flex !important;align-items:center !important;gap:12px !important;padding:14px !important;border-radius:20px !important;background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(222,236,255,.75)) !important;border:1px solid #fff !important;box-shadow:0 12px 26px -14px rgba(37,87,245,.4),inset 0 1.5px 0 #fff !important}
+html body #name-check #nc-result .id-result-avatar{width:48px !important;height:48px !important;flex:none !important;border-radius:50% !important;display:flex !important;align-items:center !important;justify-content:center !important;font-size:19px !important;font-weight:700 !important;color:#fff !important;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 55%),linear-gradient(145deg,#68A5FF,#2557F5) !important;border:2px solid #fff !important;box-shadow:0 8px 16px -6px rgba(37,87,245,.6) !important}
+html body #name-check #nc-result .nc-name-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:16px;font-weight:700;color:#12214D}
+html body #name-check #nc-result .nc-region{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:700;color:#1E4FE0;background:rgba(47,107,255,.12);border:1px solid rgba(47,107,255,.3)}
+html body #name-check #nc-result .nc-server{margin-top:4px;font-size:12px;color:#5A6C99}
+html body #name-check #nc-result .nc-clear-row{display:flex;justify-content:flex-end}
+html body #name-check #nc-result .nc-clear-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:600;color:#2557F5;background:rgba(255,255,255,.9);border:1px solid #fff;box-shadow:0 4px 10px -4px rgba(37,87,245,.3)}
+html body #name-check #nc-result .nc-clear-btn .ui-icon{width:12px;height:12px;stroke:#2557F5 !important}
+html body #name-check #nc-result .id-fail-card{padding:14px;border-radius:18px;text-align:center;font-weight:600;color:#C0392B;background:rgba(255,255,255,.9);border:1px solid #fff}
+/* ===== 4. Remove every square frame / layer behind header, tab bar and card grids ===== */
+html body header#app-header,html body header#app-header .header-row,html body header#app-header .header-icons-group,
+html body .htabs-wrap,html body .content-area,html body .page-section,
+html body :is(#home,#voucher) :is(.games-grid-scroll,.popular-scroll-wrap),html body :is(#popular-games-section,#popular-vouchers-section,#favorite-games-section,#all-games-title-row){
+background:none !important;background-image:none !important;border:0 !important;box-shadow:none !important;outline:0 !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;filter:none !important}
+html body header#app-header,html body header#app-header .header-row{border-radius:0 !important}
+html body header#app-header::before,html body header#app-header::after,html body header#app-header .header-row::before,html body header#app-header .header-row::after,
+html body .htabs-wrap::before,html body .htabs-wrap::after,html body :is(.games-grid-scroll,.popular-scroll-wrap)::after{display:none !important;content:none !important}
+html body :is(#home,#voucher) :is(.games-grid-scroll,.popular-scroll-wrap){padding:0 !important;border-radius:0 !important;overflow:visible !important;margin-left:0 !important;margin-right:0 !important}
+/* ===== 5. Header icons: white circular glass container ===== */
+html body header#app-header .header-icons-group{display:flex !important;align-items:center !important;gap:10px !important;padding:0 !important}
+html body header#app-header .header-icon{position:relative;width:44px !important;height:44px !important;min-width:44px;border-radius:50% !important;display:flex !important;align-items:center;justify-content:center;margin:0 !important;cursor:pointer;
+background:radial-gradient(circle at 30% 20%,#fff 0%,rgba(255,255,255,.92) 45%,rgba(205,224,255,.85) 100%) !important;border:1.5px solid #fff !important;
+box-shadow:0 10px 20px -8px rgba(37,87,245,.45),0 2px 4px rgba(37,87,245,.12),inset 0 1.5px 0 #fff,inset 0 -3px 6px rgba(150,190,255,.45) !important;transition:transform .18s ease}
+html body header#app-header .header-icon:active{transform:scale(.92)}
+html body header#app-header .header-icon::before,html body header#app-header .header-icon::after{display:none !important}
+html body header#app-header .header-icon :is(svg,.ui-icon){width:21px !important;height:21px !important;stroke:#2557F5 !important;color:#2557F5 !important;filter:none !important}
+html body header#app-header .header-icon svg :is(rect,path,circle,line,polyline){stroke:#2557F5 !important}
+html body header#app-header .header-icon #sys-hdr-fill{fill:#2557F5 !important;stroke:none !important}
+html body header#app-header .header-icon .notif-badge{position:absolute !important;top:-3px !important;right:-3px !important;z-index:2}
+html body nav#bottom-nav.bottom-nav{background:transparent !important;border:0 !important;box-shadow:none !important;filter:drop-shadow(0 12px 22px rgba(37,87,245,.28))}
+html body nav#bottom-nav.bottom-nav::before{background:var(--gl-bg-strong) !important;-webkit-backdrop-filter:blur(24px) saturate(1.8) !important;backdrop-filter:blur(24px) saturate(1.8) !important;border:var(--gl-bd) !important;box-shadow:var(--gl-in) !important}
+html body nav#bottom-nav.bottom-nav::after{background:var(--gl-bg-strong) !important;border:var(--gl-bd) !important;box-shadow:var(--gl-sh),var(--gl-in) !important}
+/* ===== 7. Coverage for the remaining pages ===== */
+html body :is(.pv-card,.pv-res-card,.pcw-card,.wl-card,.acp-card,.qty-box,.wallet-pay-box,.pmx-qrcard,.pmx-qrpanel,.pmx-row,.upload-shot-box,.avatar-upload-box,.bk-hero,.pcw-hero,.social-link-btn,.google-login-btn,.recent-id-chip,.wallet-preset-chip:not(.active),.history-date-chip:not(.active),.btn-outline,.lang-toggle-btn,.google-signout-btn,.game-search-wrap,.wallet-amount-input-wrap,.vch-row,.od-rows,.pcw-row){background:var(--gl-bg) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;border:var(--gl-bd) !important;box-shadow:var(--gl-sh),var(--gl-in) !important;color:#1B2C5E}
+html body :is(.onboarding-card,.order-ok-box){background:var(--gl-bg-strong) !important;-webkit-backdrop-filter:blur(24px) saturate(1.7) !important;backdrop-filter:blur(24px) saturate(1.7) !important;border:var(--gl-bd) !important;box-shadow:0 26px 60px -22px rgba(37,87,245,.42),var(--gl-in) !important}
+html body :is(.pv-btn,.wl-btn,.psb-btn,.profile-hero-edit-btn):not(:disabled){background:var(--gl-blue) !important;color:#fff !important;border:1px solid rgba(255,255,255,.75) !important;box-shadow:0 10px 20px -8px rgba(37,87,245,.55),inset 0 1.5px 0 rgba(255,255,255,.85),inset 0 -2px 6px rgba(20,60,200,.3) !important;text-shadow:0 1px 2px rgba(10,40,160,.35)}
+html body :is(.wl-ic,.pv-ic,.ptab-ic,.bk-ic,.osk-ic,.pa-ic,.tg-p-ic,.wtx-ic,.pv-res-ic,.pca-ban-ic,.pc-tag-icon,.dh-btn,.header-menu-btn,.favorite-game-btn){border-radius:50% !important;background:radial-gradient(circle at 30% 22%,#fff 0%,rgba(255,255,255,.9) 42%,rgba(205,224,255,.8) 100%) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;border:1px solid #fff !important;box-shadow:0 6px 14px -6px rgba(37,87,245,.40),inset 0 1.5px 0 #fff,inset 0 -2px 5px rgba(150,190,255,.45) !important;display:inline-flex;align-items:center;justify-content:center;aspect-ratio:1/1}
+html body :is(.wl-ic,.pv-ic,.ptab-ic,.bk-ic,.osk-ic,.pa-ic,.tg-p-ic,.wtx-ic,.pv-res-ic,.pca-ban-ic,.pc-tag-icon,.dh-btn,.header-menu-btn,.favorite-game-btn) :is(svg,.ui-icon){stroke:#2557F5 !important;color:#2557F5 !important;filter:none !important}
+html body :is(.modal-header,.modal-body){background:transparent !important}
+
+/* ===== 8. Nav bar: tidy, even columns, every label on one baseline ===== */
+html body nav#bottom-nav.bottom-nav{width:calc(100% - 24px) !important;max-width:384px !important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 76px minmax(0,1fr) minmax(0,1fr) !important;padding:0 6px !important;column-gap:0 !important}
+html body nav#bottom-nav .nav-item,html body nav#bottom-nav .nav-item.nav-item-wallet{display:flex !important;flex-direction:column !important;align-items:center !important;justify-content:flex-end !important;gap:3px !important;height:auto !important;margin:6px 2px !important;padding:0 0 7px !important;min-width:0 !important;text-align:center !important}
+html body nav#bottom-nav .nav-item-wallet::before,html body nav#bottom-nav .nav-item-wallet::after{display:none !important;content:none !important}
+html body nav#bottom-nav .nav-item:not(.nav-item-wallet) .nav-icon-wrap{display:flex !important;align-items:center !important;justify-content:center !important;width:auto !important;height:24px !important;margin:0 !important;padding:0 !important}
+html body nav#bottom-nav .nav-item:not(.nav-item-wallet) .ui-icon{width:23px !important;height:23px !important;display:block !important;margin:0 auto !important}
+html body nav#bottom-nav .nav-item .nav-label,html body nav#bottom-nav .nav-item-wallet .nav-label{display:block !important;position:static !important;width:100% !important;margin:0 !important;padding:0 !important;font-size:10px !important;font-weight:600 !important;line-height:12px !important;height:12px !important;letter-spacing:0 !important;text-align:center !important;white-space:nowrap !important;overflow:visible !important;text-overflow:clip !important;transform:none !important}
+html body nav#bottom-nav .nav-item.active:not(.nav-item-wallet){border-radius:22px !important}
+html body .topup-card:not(.pinned) .game-card-pin-badge{display:none !important}
+
+/* ===== 9. Wallet bubble and nav notch share one centre point ===== */
+html body nav#bottom-nav.bottom-nav::before,html body nav#bottom-nav.bottom-nav::after{-webkit-mask:radial-gradient(circle 32px at 50% 0px,transparent 31px,#000 31.6px) !important;mask:radial-gradient(circle 32px at 50% 0px,transparent 31px,#000 31.6px) !important}
+html body nav#bottom-nav.bottom-nav .nav-item.nav-item-wallet{margin:0 !important;padding:0 0 13px !important;position:relative !important}
+html body nav#bottom-nav.bottom-nav .nav-item-wallet .nav-icon-wrap-wallet{position:absolute !important;left:50% !important;top:-23px !important;width:46px !important;height:46px !important;margin:0 0 0 -23px !important;transform:none !important;display:flex !important;align-items:center !important;justify-content:center !important}
+html body nav#bottom-nav.bottom-nav .nav-item-wallet:active .nav-icon-wrap-wallet{transform:scale(.94) !important}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){html body header#app-header.header,html body nav#bottom-nav.bottom-nav::before,html body :is(#home-tabs.htabs,.pkg-type-tabs,.pay-type-tabs,.detail-form-card,.game-desc-card,.modal-box,.voucher-card,.game-card,.package-card){background:rgba(236,244,255,.96) !important}}
+}</style>
 </body>
 </html>
