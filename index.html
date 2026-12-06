@@ -1138,7 +1138,7 @@ var s=document.createElement('style');s.id='pca-cls-style';s.textContent=c;docum
                         Enter Amount
                     </h3>
                     <div class="wallet-amount-input-wrap">
-                        <input type="text" id="wallet-topup-amount" class="wallet-topup-amount-input" placeholder="0" inputmode="numeric" maxlength="8" oninput="sanitizeWalletTopupAmountInput(this)" onblur="finalizeWalletTopupAmountInput(this)">
+                        <input type="text" id="wallet-topup-amount" class="wallet-topup-amount-input" placeholder="0" inputmode="numeric" maxlength="7" oninput="sanitizeWalletTopupAmountInput(this)" onblur="finalizeWalletTopupAmountInput(this)">
                         <span class="wallet-amount-currency">MMK</span>
                     </div>
                     <div class="wallet-amount-presets" id="wallet-amount-presets"></div>
@@ -2816,6 +2816,8 @@ if (r && r.style.display === 'flex') { clearTimeout(ncTimer); ncRunCheck(); }
 else if (window.showToast) window.showToast('Player ID နဲ့ Zone ID ထည့်ပါ', 'warning');
 }
 window.ncCheckNow = ncCheckNow;
+const NC_CC = { MM:'Myanmar', ID:'Indonesia', MY:'Malaysia', SG:'Singapore', PH:'Philippines', TH:'Thailand', VN:'Vietnam', KH:'Cambodia', LA:'Laos', BN:'Brunei', IN:'India', PK:'Pakistan', BD:'Bangladesh', CN:'China', TW:'Taiwan', HK:'Hong Kong', JP:'Japan', KR:'Korea', US:'United States', BR:'Brazil', RU:'Russia', TR:'Turkey', SA:'Saudi Arabia', AE:'UAE', EG:'Egypt', NG:'Nigeria', GB:'United Kingdom' };
+function ncCountryName(v) { const k = String(v || '').trim(); return /^[A-Za-z]{2}$/.test(k) ? (NC_CC[k.toUpperCase()] || k.toUpperCase()) : k; }
 function ncGeo(d) {
 const out = { region: '', country: '' };
 if (!d || typeof d !== 'object') return out;
@@ -2826,8 +2828,8 @@ seen.push(o);
 Object.keys(o).forEach(k => {
 const v = o[k], lk = k.toLowerCase();
 if (typeof v === 'string' && v.trim()) {
-if (!out.country && /^(country|country_name|countryname|nation)$/.test(lk)) out.country = v.trim();
-else if (!out.region && /^(region|region_name|regionname|server_name|servername|zone|area)$/.test(lk)) out.region = v.trim();
+if (!out.country && /^(country|country_name|countryname|nation|country_code|countrycode|ctry|cc)$/.test(lk)) out.country = ncCountryName(v.trim());
+else if (!out.region && /^(region|region_name|regionname|region_code|regioncode|server_name|servername|zone|area|location)$/.test(lk)) out.region = ncCountryName(v.trim());
 } else if (v && typeof v === 'object') walk(v, depth + 1);
 });
 };
@@ -2953,7 +2955,7 @@ return;
 }
 const seen = new Set();
 valid.forEach(({ g, r }) => {
-const region = r.geo.region || g.serverName || t('nc_global');
+const region = r.geo.region || r.geo.country || g.serverName || t('nc_global');
 const dedupe = r.name + '|' + region;
 if (seen.has(dedupe)) return;
 seen.add(dedupe);
@@ -5057,8 +5059,8 @@ const WALLET_TOPUP_MIN = 5000;
 function walletMinText() {
 const n = WALLET_TOPUP_MIN.toLocaleString();
 return (typeof currentLang !== 'undefined' && currentLang === 'en')
-? `Minimum top up is ${n} MMK`
-: `Top Up ကို အနည်းဆုံး ${n} MMK မှ ထည့်နိုင်ပါသည်`;
+? `Min ${n} MMK, max ${WALLET_TOPUP_MAX.toLocaleString()} MMK per top up`
+: `တစ်ကြိမ်လျှင် ${n} မှ ${WALLET_TOPUP_MAX.toLocaleString()} MMK အထိ ဖြည့်နိုင်ပါသည်`;
 }
 function walletMinToast() {
 const n = WALLET_TOPUP_MIN.toLocaleString();
@@ -5066,9 +5068,10 @@ return (typeof currentLang !== 'undefined' && currentLang === 'en')
 ? `Minimum top up amount is ${n} MMK.`
 : `အနည်းဆုံး ${n} MMK မှသာ တင်နိုင်ပါသည်။`;
 }
-const WALLET_TOPUP_MAX = 10000000;
+const WALLET_TOPUP_MAX = 1000000;
+const WALLET_BALANCE_CAP = 10000000;
 function sanitizeWalletTopupAmountInput(el) {
-let digits = el.value.replace(/\D/g, '').slice(0, 8);
+let digits = el.value.replace(/\D/g, '').slice(0, 7);
 if (Number(digits) > WALLET_TOPUP_MAX) digits = String(WALLET_TOPUP_MAX);
 if (digits !== el.value) el.value = digits;
 renderWalletTopupPresets();
@@ -5084,6 +5087,7 @@ renderWalletTopupPresets();
 }
 window.finalizeWalletTopupAmountInput = finalizeWalletTopupAmountInput;
 const WALLET_AMOUNT_PRESETS = [5000, 10000, 20000, 50000, 100000, 200000];
+const WALLET_AMOUNT_PRESETS_HIGH = [200000, 300000, 400000, 500000, 600000, 700000, 800000, 900000, 1000000];
 function renderWalletTopupPresets() {
 const wrap = document.getElementById('wallet-amount-presets');
 const currentVal = Number(document.getElementById('wallet-topup-amount').value) || 0;
@@ -5091,7 +5095,7 @@ const minNote = document.getElementById('wallet-min-note');
 if (minNote) { minNote.textContent = walletMinText(); minNote.classList.toggle('warn', currentVal > 0 && currentVal < WALLET_TOPUP_MIN); }
 const minHint = document.getElementById('wallet-min-hint');
 if (minHint) minHint.textContent = walletMinText();
-wrap.innerHTML = WALLET_AMOUNT_PRESETS.map(v => `
+wrap.innerHTML = (currentVal >= 200000 ? WALLET_AMOUNT_PRESETS_HIGH : WALLET_AMOUNT_PRESETS).map(v => `
                 <div class="wallet-preset-chip ${v === currentVal ? 'active' : ''}" onclick="pickWalletAmountPreset(${v})">${v.toLocaleString()}</div>
             `).join('');
 }
@@ -5175,7 +5179,8 @@ if (!requireLogin()) { if (window.resetWalletSlideConfirmThumb) window.resetWall
 const amount = Number(document.getElementById('wallet-topup-amount').value);
 if (!amount || amount <= 0) { window.showToast('Please enter a valid amount.', 'fail'); if (window.resetWalletSlideConfirmThumb) window.resetWalletSlideConfirmThumb(); return; }
 if (amount < WALLET_TOPUP_MIN) { window.showToast(walletMinToast(), 'fail'); if (window.resetWalletSlideConfirmThumb) window.resetWalletSlideConfirmThumb(); return; }
-if (amount > WALLET_TOPUP_MAX) { window.showToast(`Maximum top up amount is ${WALLET_TOPUP_MAX.toLocaleString()} MMK.`, 'fail'); if (window.resetWalletSlideConfirmThumb) window.resetWalletSlideConfirmThumb(); return; }
+if (amount > WALLET_TOPUP_MAX) { window.showToast((typeof currentLang !== 'undefined' && currentLang === 'en') ? `Maximum ${WALLET_TOPUP_MAX.toLocaleString()} MMK per top up. Please top up twice.` : `တစ်ကြိမ်လျှင် ${WALLET_TOPUP_MAX.toLocaleString()} MMK အထိသာ ဖြည့်နိုင်ပါသည်။ နှစ်ကြိမ်ခွဲဖြည့်ပါ။`, 'fail'); if (window.resetWalletSlideConfirmThumb) window.resetWalletSlideConfirmThumb(); return; }
+if (Number(currentWalletBalance) + amount > WALLET_BALANCE_CAP) { window.showToast((typeof currentLang !== 'undefined' && currentLang === 'en') ? `Wallet holds up to ${WALLET_BALANCE_CAP.toLocaleString()} MMK. Max you can add now: ${Math.max(0, WALLET_BALANCE_CAP - Number(currentWalletBalance)).toLocaleString()} MMK.` : `Wallet တွင် ${WALLET_BALANCE_CAP.toLocaleString()} MMK အထိသာ ဆံ့ပါသည်။ ယခု ထပ်ဖြည့်နိုင်သည့် ပမာဏ ${Math.max(0, WALLET_BALANCE_CAP - Number(currentWalletBalance)).toLocaleString()} MMK။`, 'fail'); if (window.resetWalletSlideConfirmThumb) window.resetWalletSlideConfirmThumb(); return; }
 if (!selectedWalletPaymentMethod) { window.showToast('Please select a payment method.', 'fail'); if (window.resetWalletSlideConfirmThumb) window.resetWalletSlideConfirmThumb(); return; }
 if (!editingWalletReceiptFile) { window.showToast('Please upload your payment receipt.', 'fail'); if (window.resetWalletSlideConfirmThumb) window.resetWalletSlideConfirmThumb(); return; }
 const guestId = window.getGuestId ? window.getGuestId() : null;
@@ -9535,6 +9540,7 @@ var __cx=e.clientX,__cy=e.clientY;
 requestAnimationFrame(function(){setTimeout(function(){if(t.isConnected)__rip(t,__cx,__cy)},0)});
 },{passive:true});
 function __rip(t,__cx,__cy){
+return;
 var __card=t.classList&&t.classList.contains('collapsible-header')?t.closest('.detail-form-card'):null;
 if(__card)t=__card;
 var r=t.getBoundingClientRect();if(!r.width||!r.height||(!__card&&r.width*r.height>innerWidth*innerHeight*.5))return;
@@ -10951,7 +10957,7 @@ tick();
 
 <style id="pca-voucher-name-chip">@layer pcatabs{html body :is(#home,#voucher,#server-select,.page-section,.content-area) :is(.voucher-card,.popular-voucher-card) .voucher-card-name{position:relative !important;display:-webkit-box !important;-webkit-box-orient:vertical !important;-webkit-line-clamp:2 !important;overflow:hidden !important;text-overflow:ellipsis !important;white-space:normal !important;word-break:break-word !important;box-sizing:border-box !important;width:calc(100% - 6px) !important;height:auto !important;min-height:0 !important;max-height:none !important;line-height:1.2 !important;margin:5px auto 0 !important;padding:3px 5px 4px !important;font-size:9px !important;font-weight:600 !important;letter-spacing:.1px !important;text-align:center !important;color:#1E4BC4 !important;background:linear-gradient(180deg,#F6FAFF 0%,#E0EDFF 52%,#CFE2FF 100%) !important;border:1px solid rgba(110,165,255,.50) !important;border-radius:9px !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.98),inset 0 -2px 4px rgba(80,135,255,.16),0 3px 7px -3px rgba(60,115,245,.40) !important;text-shadow:0 1px 0 rgba(255,255,255,.7) !important}html body :is(#home,#voucher,#server-select,.page-section,.content-area) :is(.voucher-card,.popular-voucher-card) .voucher-card-name::before{content:"" !important;position:absolute !important;left:2px;right:2px;top:1px;height:46%;border-radius:8px 8px 14px 14px;background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.08)) !important;pointer-events:none;display:block !important}html body :is(#home,#voucher,#server-select,.page-section,.content-area) :is(.voucher-card,.popular-voucher-card){padding-bottom:6px !important;min-height:0 !important;height:auto !important}html body :is(#popular-vouchers-scroll,#voucher .cards-grid,#voucher .games-grid){align-items:start !important;row-gap:10px !important}}</style>
 <style id="pca-frost-solid">@layer pcasolid{html body nav#bottom-nav.bottom-nav{filter:none !important}html body #home-tabs.htabs, html body header#app-header .header-brand, html body header#app-header .header-icons-group{-webkit-backdrop-filter:none !important}html body nav#bottom-nav.bottom-nav::before{-webkit-backdrop-filter:none !important}html body .modal-box{background:rgba(255,255,255,.97) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}html body .modal-overlay{background:rgba(40,55,100,.45) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){html body #home-tabs.htabs, html body header#app-header .header-brand, html body header#app-header .header-icons-group, html body nav#bottom-nav.bottom-nav::before, html body .modal-box{background:rgba(246,249,255,.96) !important}}}@layer pcasolid{html body #home-tabs .htab:not(.active) .htab-t{color:#26324a !important}}</style>
-<style id="pca-switch">@layer pcasolid{html body #profile .prefs-tile span.pca-chk, html body .prefs-tile span.pca-chk{width:50px !important;height:29px !important;min-width:50px !important;min-height:0 !important;padding:0 !important;border:0 !important;border-radius:9px !important;background:#AEBDF4 !important;box-shadow:none !important;transition:background-color .2s ease !important}html body #profile .prefs-tile span.pca-chk.on, html body .prefs-tile span.pca-chk.on{background:#265CF0 !important}html body #profile .prefs-tile span.pca-chk::after, html body .prefs-tile span.pca-chk::after{content:"" !important;display:block !important;position:absolute !important;top:4px !important;left:4px !important;right:auto !important;bottom:auto !important;width:21px !important;height:21px !important;margin:0 !important;border:0 !important;border-radius:6px !important;background:#F6F7F9 !important;box-shadow:0 1px 3px rgba(20,35,90,.35) !important;opacity:1 !important;transform:translateX(0) !important;transition:transform .22s cubic-bezier(.34,1.3,.64,1) !important;z-index:2 !important}html body #profile .prefs-tile span.pca-chk.on::after, html body .prefs-tile span.pca-chk.on::after{transform:translateX(21px) !important}html body #profile .prefs-tile span.pca-chk::before, html body .prefs-tile span.pca-chk::before{content:"" !important;display:block !important;position:absolute !important;top:9px !important;left:31px !important;right:auto !important;bottom:auto !important;width:11px !important;height:11px !important;margin:0 !important;padding:0 !important;box-sizing:border-box !important;border:2px solid #fff !important;border-radius:50% !important;background:transparent !important;box-shadow:none !important;opacity:1 !important;transform:none !important;z-index:1 !important}html body #profile .prefs-tile span.pca-chk.on::before, html body .prefs-tile span.pca-chk.on::before{top:8px !important;left:13.5px !important;width:2.5px !important;height:13px !important;border:0 !important;border-radius:2px !important;background:#fff !important}html body #profile .prefs-tile span.pca-chk svg, html body .prefs-tile span.pca-chk svg{display:none !important}html body #profile .prefs-tile span.pca-chk, html body .prefs-tile span.pca-chk{display:block !important;position:relative !important;flex:none !important;margin-left:auto !important}}</style>
+<style id="pca-switch">@layer pcasolid{html body #profile .prefs-tile span.pca-chk, html body .prefs-tile span.pca-chk{width:42px !important;height:24px !important;min-width:42px !important;min-height:0 !important;padding:0 !important;border:0 !important;border-radius:8px !important;background:#AEBDF4 !important;box-shadow:none !important;transition:background-color .2s ease !important}html body #profile .prefs-tile span.pca-chk.on, html body .prefs-tile span.pca-chk.on{background:#265CF0 !important}html body #profile .prefs-tile span.pca-chk::after, html body .prefs-tile span.pca-chk::after{content:"" !important;display:block !important;position:absolute !important;top:3px !important;left:3px !important;right:auto !important;bottom:auto !important;width:18px !important;height:18px !important;margin:0 !important;border:0 !important;border-radius:5px !important;background:#F6F7F9 !important;box-shadow:0 1px 3px rgba(20,35,90,.35) !important;opacity:1 !important;transform:translateX(0) !important;transition:transform .22s cubic-bezier(.34,1.3,.64,1) !important;z-index:2 !important}html body #profile .prefs-tile span.pca-chk.on::after, html body .prefs-tile span.pca-chk.on::after{transform:translateX(18px) !important}html body #profile .prefs-tile span.pca-chk::before, html body .prefs-tile span.pca-chk::before{content:"" !important;display:block !important;position:absolute !important;top:7.5px !important;left:27px !important;right:auto !important;bottom:auto !important;width:9px !important;height:9px !important;margin:0 !important;padding:0 !important;box-sizing:border-box !important;border:2px solid #fff !important;border-radius:50% !important;background:transparent !important;box-shadow:none !important;opacity:1 !important;transform:none !important;z-index:1 !important}html body #profile .prefs-tile span.pca-chk.on::before, html body .prefs-tile span.pca-chk.on::before{top:7px !important;left:9.5px !important;width:2px !important;height:10px !important;border:0 !important;border-radius:2px !important;background:#fff !important}html body #profile .prefs-tile span.pca-chk svg, html body .prefs-tile span.pca-chk svg{display:none !important}html body #profile .prefs-tile span.pca-chk, html body .prefs-tile span.pca-chk{display:block !important;position:relative !important;flex:none !important;margin-left:auto !important}}</style>
 <style id="pca-nav-smooth">@layer pcasolid{html body header#app-header.header, html body nav#bottom-nav.bottom-nav{transition:transform .46s cubic-bezier(.32,.72,0,1) !important;opacity:1 !important;will-change:transform !important}html body header#app-header.header.header-hidden, html body header#app-header.header.pca-hide{transform:translate3d(0,calc(-100% - 40px - env(safe-area-inset-top,0px)),0) !important;pointer-events:none !important}html body nav#bottom-nav.bottom-nav.nav-hidden, html body nav#bottom-nav.bottom-nav.nav-tuck{transform:translate3d(0,calc(100% + 60px + env(safe-area-inset-bottom,0px)),0) !important;pointer-events:none !important}html body header#app-header.header.hn-warm, html body nav#bottom-nav.bottom-nav.hn-warm{transition:none !important}}</style>
 <style id="pca-compact-tabs">@layer pcasolid{html body #home-tabs.htabs{height:auto !important;min-height:0 !important;padding:3px !important}html body #home-tabs.htabs .htab{height:46px !important;min-height:46px !important;padding:3px 2px !important;gap:2px !important}html body #home-tabs.htabs .htab .htab-ic{width:23px !important;height:23px !important;min-width:0 !important;min-height:0 !important}html body #home-tabs.htabs .htab .htab-ic svg{width:13px !important;height:13px !important}html body #home-tabs.htabs .htab .htab-t{font-size:10px !important;line-height:1.25 !important}html body :is(.pkg-type-tab,.pay-type-tab,.history-status-tab){min-height:32px !important;height:auto !important;padding:5px 10px !important;font-size:11.5px !important;line-height:1.3 !important}html body :is(.pkg-type-tabs,.pay-type-tabs){padding:3px !important;min-height:0 !important}html body .history-date-chip{min-height:29px !important;height:auto !important;padding:4px 11px !important;font-size:11px !important}}</style>
 <style id="pca-soft-glass-v2">@layer pcasolid{html body #home-tabs.htabs, html body header#app-header .header-brand, html body header#app-header .header-icons-group{background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(246,249,255,.84)) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;border:1px solid rgba(255,255,255,.28) !important;box-shadow:0 8px 24px -10px rgba(10,25,70,.22),0 2px 6px rgba(10,25,70,.06),0 0 0 .5px rgba(10,25,70,.07),inset 2px 2px 1px -1.5px rgba(255,255,255,.95),inset -2px -2px 1px -1.5px rgba(255,255,255,.75),inset 0 0 0 1px rgba(255,255,255,.14),inset 0 0 20px rgba(255,255,255,.24) !important}html body nav#bottom-nav.bottom-nav::before{background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(246,249,255,.84)) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}html body #home-tabs .htab .htab-t, html body nav#bottom-nav .nav-item{text-shadow:none !important}@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){html body #home-tabs.htabs,html body header#app-header .header-brand,html body header#app-header .header-icons-group,html body nav#bottom-nav.bottom-nav::before{background:rgba(248,251,255,.95) !important}}@keyframes pcaSoftIn{from{opacity:0}}html body .page-section.active:not(.swipe-left):not(.swipe-right){animation:pcaSoftIn .26s ease-out both !important}html body header#app-header.header:not(.hn-warm), html body nav#bottom-nav.bottom-nav:not(.hn-warm){transition:transform .55s cubic-bezier(.35,0,.25,1) !important}html body #pca-pill:not(.hn-warm), html body .htabs-wrap.tabs-up{transition:transform .55s cubic-bezier(.35,0,.25,1) !important}html body header#app-header.header.header-hidden:not(.hn-warm), html body header#app-header.header.pca-hide:not(.hn-warm){transform:translate3d(0,calc(-100% - 36px - env(safe-area-inset-top,0px)),0) !important;opacity:1 !important;pointer-events:none !important;transition:transform .55s cubic-bezier(.35,0,.25,1) !important}html body nav#bottom-nav.bottom-nav.nav-hidden:not(.hn-warm), html body nav#bottom-nav.bottom-nav.nav-tuck:not(.hn-warm){transform:translate3d(0,calc(100% + 44px + env(safe-area-inset-bottom,0px)),0) !important;opacity:1 !important;pointer-events:none !important;transition:transform .55s cubic-bezier(.35,0,.25,1) !important}html body header#app-header, html body nav#bottom-nav{will-change:transform}html body #pca-intro .pi-over{display:none !important}html body #pca-intro .hb-logo{transform:none !important;opacity:1 !important;transition:opacity 1.2s ease !important}html:not(.pca-intro-done) body #pca-intro[data-ph="pre"] .hb-logo{opacity:0 !important}html.pca-gliding,html.pca-gliding body{overflow-anchor:none !important}}</style>
@@ -11191,5 +11197,41 @@ html body :is(.collapsible-header,.collapsible-header>label):not(#pq1):not(#pq2)
 html body :is(.profile-card,.collapsible-header):not(#pq1):not(#pq2):not(#pq3):not(#pq4)::before,html body :is(.profile-card,.collapsible-header):not(#pq1):not(#pq2):not(#pq3):not(#pq4)::after{background:none !important;box-shadow:none !important;border:0 !important}
 }
 </style>
+<style id="pca-glass-fix">@layer pcacalm{
+html body :is(#toast,#order-tracker):not(#gf1):not(#gf2){background:linear-gradient(145deg,rgba(255,255,255,.90),rgba(226,238,255,.84)) !important;-webkit-backdrop-filter:blur(22px) saturate(1.8) !important;backdrop-filter:blur(22px) saturate(1.8) !important;border:1px solid rgba(255,255,255,.95) !important;box-shadow:0 12px 30px -12px rgba(37,87,245,.38),inset 0 1.5px 0 rgba(255,255,255,.98) !important}
+html body :is(#home-tabs.htabs,header#app-header .header-brand):not(#gf1):not(#gf2){background:var(--gl-bg-strong) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+html body header#app-header .header-icons-group:not(#gf1):not(#gf2){-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+html body nav#bottom-nav.bottom-nav:not(#gf1):not(#gf2)::before{background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(226,238,255,.90)) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+html body #profile .prefs-tile:not(#gf1):not(#gf2){background:none !important;box-shadow:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;border:0 !important;border-radius:0 !important}
+html body #profile .prefs-tile+.prefs-tile:not(#gf1):not(#gf2){border-top:1px solid rgba(120,130,150,.16) !important}
+}</style>
+<style id="pca-final-1206">
+html body .pca-rip-wrap,html body .pca-rip{display:none !important}
+html body .pc-balance,html body .profile-card .pc-balance{font-size:19px !important;font-weight:700 !important;letter-spacing:-.2px !important}
+html body #wallet .wallet-balance-amount,html body .wbc2 .wallet-balance-amount{font-size:22px !important}
+html body .profile-hero-edit-btn,html body .profile-card .pc-top .profile-hero-edit-btn{background:#2557F5 !important;background-image:none !important;color:#fff !important;border:0 !important;box-shadow:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;opacity:1 !important}
+html body .profile-hero-edit-btn span,html body .profile-hero-edit-btn .ui-icon,html body .profile-hero-edit-btn svg{color:#fff !important;stroke:#fff !important;filter:none !important;opacity:1 !important}
+html body #wallet-topup-overlay .wallet-amount-currency{background:transparent !important;border:0 !important;box-shadow:none !important;padding:0 !important;font-size:13px !important}
+html body #wallet-topup-overlay .wallet-topup-amount-input{padding-right:56px !important}
+</style>
+<style id="pca-frost-final">@layer pcacalm{
+html body header#app-header:not(#fz1):not(#fz2):not(#fz3):not(#fz4):not(#fz5):not(#fz6){background:transparent !important;border:0 !important;box-shadow:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+html body header#app-header:not(#fz1):not(#fz2):not(#fz3):not(#fz4):not(#fz5):not(#fz6)::before,html body header#app-header:not(#fz1):not(#fz2):not(#fz3):not(#fz4):not(#fz5):not(#fz6)::after{display:none !important}
+html body header#app-header .header-row:not(#fz1):not(#fz2):not(#fz3):not(#fz4):not(#fz5):not(#fz6){display:flex !important;align-items:center !important;justify-content:space-between !important;gap:12px !important;background:transparent !important;border:0 !important;box-shadow:none !important}
+html body header#app-header .header-brand:not(#fz1):not(#fz2):not(#fz3):not(#fz4):not(#fz5):not(#fz6){flex:1 1 auto !important;min-width:0 !important;background:rgba(255,255,255,.72) !important;-webkit-backdrop-filter:blur(18px) saturate(1.6) !important;backdrop-filter:blur(18px) saturate(1.6) !important;border:1px solid rgba(255,255,255,.9) !important;border-radius:999px !important;box-shadow:0 10px 24px -12px rgba(60,70,160,.35) !important}
+html body header#app-header .header-icons-group:not(#fz1):not(#fz2):not(#fz3):not(#fz4):not(#fz5):not(#fz6){flex:none !important;display:flex !important;align-items:center !important;gap:6px !important;padding:5px 8px !important;background:rgba(255,255,255,.72) !important;-webkit-backdrop-filter:blur(18px) saturate(1.6) !important;backdrop-filter:blur(18px) saturate(1.6) !important;border:1px solid rgba(255,255,255,.9) !important;border-radius:999px !important;box-shadow:0 10px 24px -12px rgba(60,70,160,.35) !important}
+html body header#app-header .header-icons-group .header-icon:not(#fz1):not(#fz2):not(#fz3):not(#fz4):not(#fz5):not(#fz6){margin:0 !important;background:rgba(255,255,255,.85) !important;border:1px solid rgba(255,255,255,.95) !important;box-shadow:0 4px 10px -6px rgba(60,70,160,.35) !important;border-radius:50% !important}
+html body nav#bottom-nav.bottom-nav:not(#fz1):not(#fz2):not(#fz3):not(#fz4):not(#fz5):not(#fz6){filter:none !important;background:transparent !important}
+html body nav#bottom-nav.bottom-nav:not(#fz1):not(#fz2):not(#fz3):not(#fz4):not(#fz5):not(#fz6)::before{background:rgba(255,255,255,.46) !important;-webkit-backdrop-filter:blur(22px) saturate(1.8) !important;backdrop-filter:blur(22px) saturate(1.8) !important}
+html body nav#bottom-nav.bottom-nav:not(#fz1):not(#fz2):not(#fz3):not(#fz4):not(#fz5):not(#fz6)::after{background:transparent !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+html body #home-tabs.htabs:not(#fz1):not(#fz2):not(#fz3):not(#fz4):not(#fz5):not(#fz6){background:rgba(255,255,255,.46) !important;-webkit-backdrop-filter:blur(22px) saturate(1.8) !important;backdrop-filter:blur(22px) saturate(1.8) !important;border:1px solid rgba(255,255,255,.8) !important;box-shadow:0 8px 22px -12px rgba(37,87,245,.28),inset 0 1px 0 rgba(255,255,255,.9) !important}
+html body #home-tabs-wrap,html body .htabs-wrap{background:transparent !important}
+html body #home-tabs.htabs:not(#fz1):not(#fz2):not(#fz3):not(#fz4):not(#fz5):not(#fz6){border-radius:24px !important;overflow:hidden !important}
+html body :is(#home-tabs-wrap,.htabs-wrap):not(#fz1):not(#fz2):not(#fz3):not(#fz4):not(#fz5):not(#fz6){border-radius:24px !important;background:transparent !important;border:0 !important;box-shadow:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+html body nav#bottom-nav.bottom-nav:not(#fz1):not(#fz2):not(#fz3):not(#fz4):not(#fz5):not(#fz6),html body nav#bottom-nav.bottom-nav:not(#fz1):not(#fz2):not(#fz3):not(#fz4):not(#fz5):not(#fz6)::before,html body nav#bottom-nav.bottom-nav:not(#fz1):not(#fz2):not(#fz3):not(#fz4):not(#fz5):not(#fz6)::after{border-radius:28px !important}
+html body nav#bottom-nav.bottom-nav:not(#fz1):not(#fz2):not(#fz3):not(#fz4):not(#fz5):not(#fz6){max-width:340px !important;width:calc(100% - 40px) !important}
+html body nav#bottom-nav .nav-item:not(.nav-item-wallet) .ui-icon:not(#fz1):not(#fz2):not(#fz3):not(#fz4):not(#fz5):not(#fz6){width:21px !important;height:21px !important}
+html body nav#bottom-nav .nav-item .nav-label:not(#fz1):not(#fz2):not(#fz3):not(#fz4):not(#fz5):not(#fz6){font-size:9px !important}
+}</style>
 </body>
 </html>
