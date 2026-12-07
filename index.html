@@ -26,7 +26,17 @@ try{Object.defineProperty(navigator,'vibrate',{value:function(){return false},co
 </script>
 <script id="pca-mo-coalesce">
 (function(){var N=window.MutationObserver;if(!N||N.__pca)return;
-function W(cb){var self=this,q=[],raf=0,heavy=false;
+var hubs=new Map();
+function hubFor(t){var h=hubs.get(t);if(h)return h;
+h={subs:new Set(),q:[],raf:0};
+function disp(){h.raf=0;var r=h.q;h.q=[];if(!r.length)return;
+h.subs.forEach(function(sb){try{sb.cb.call(sb.self,r,sb.self)}catch(e){try{console.error(e)}catch(_){}}})}
+h.obs=new N(function(recs){for(var i=0;i<recs.length;i++)h.q.push(recs[i]);
+if(h.q.length>1500)h.q=h.q.slice(-1500);
+if(!h.raf)h.raf=requestAnimationFrame(disp)});
+h.start=function(){h.obs.observe(t,{childList:true,subtree:true})};
+hubs.set(t,h);return h}
+function W(cb){var self=this,q=[],raf=0,heavy=false,myhub=null,sb={cb:cb,self:self};
 function flush(){raf=0;var r=q;q=[];if(!r.length)return;try{cb.call(self,r,self)}catch(e){try{console.error(e)}catch(_){}}}
 var real=new N(function(recs){
 if(!heavy){cb.call(self,recs,self);return}
@@ -34,8 +44,11 @@ for(var i=0;i<recs.length;i++)q.push(recs[i]);
 if(q.length>1500)q=q.slice(-1500);
 if(!raf)raf=requestAnimationFrame(flush);
 });
-this.observe=function(t,o){heavy=!!(o&&o.subtree&&(o.childList||o.characterData));return real.observe(t,o)};
-this.disconnect=function(){real.disconnect();q=[]};
+this.observe=function(t,o){
+if(!myhub&&o&&o.subtree&&o.childList&&!o.attributes&&!o.characterData&&(t===document.documentElement||t===document.body)){
+myhub=hubFor(t);var first=!myhub.subs.size;myhub.subs.add(sb);if(first)myhub.start();return}
+heavy=!!(o&&o.subtree&&(o.childList||o.characterData));return real.observe(t,o)};
+this.disconnect=function(){real.disconnect();q=[];if(myhub){myhub.subs.delete(sb);myhub=null}};
 this.takeRecords=function(){var r=q.concat(real.takeRecords());q=[];return r};
 }
 W.__pca=1;window.MutationObserver=W;
@@ -4925,9 +4938,9 @@ document.body.appendChild(box);
 let done = false, wid = null;
 const fin = function (t) { if (done) return; done = true; try { window.turnstile.remove(wid); } catch (e) {} box.remove(); resolve(t || ''); };
 try {
-wid = window.turnstile.render(box, { sitekey: PCA_TURNSTILE_SITEKEY, action: action, callback: fin, 'error-callback': function () { fin(''); }, 'timeout-callback': function () { fin(''); } });
+wid = window.turnstile.render(box, { sitekey: PCA_TURNSTILE_SITEKEY, action: action, appearance: 'interaction-only', callback: fin, 'error-callback': function () { fin(''); }, 'timeout-callback': function () { fin(''); } });
 } catch (e) { fin(''); }
-setTimeout(function () { fin(''); }, 25000);
+setTimeout(function () { fin(''); }, 15000);
 });
 }
 function pcaShowBanned() {
@@ -4964,22 +4977,35 @@ new MutationObserver(function () { if (!document.getElementById('pca-banned-ov')
 } catch (e) {}
 }
 window.pcaShowBanned = pcaShowBanned;
-async function workerCall(path, body, retried) {
+async function workerCall(path, body, retried, presetToken) {
 const u = auth.currentUser;
 if (!u) throw new Error('Please sign in first.');
 const idToken = await u.getIdToken();
-const cfToken = PCA_TS_PATHS.has(path) ? await pcaTsToken(path.slice(1).replace(/[^a-z0-9_-]/gi, '-')) : '';
+const cfToken = presetToken || ((PCA_TS_PATHS.has(path) && path !== '/check-player') ? await pcaTsToken(path.slice(1).replace(/[^a-z0-9_-]/gi, '-')) : '');
 let userId = '';
 let pcaKey = '';
 try { userId = localStorage.getItem('gz_guest_id') || memoryGuestId || ''; } catch (e) { userId = memoryGuestId || ''; }
 try { pcaKey = localStorage.getItem('gz_pca_key') || memoryPcaKey || ''; } catch (e) { pcaKey = memoryPcaKey || ''; }
-const res = await fetch(ORDER_WORKER_URL + path, {
+const __ctl = new AbortController();
+const __tmo = setTimeout(() => __ctl.abort(), path === '/check-player' ? 20000 : 60000);
+let res;
+try {
+res = await fetch(ORDER_WORKER_URL + path, {
 method: 'POST',
 headers: { 'Content-Type': 'application/json', ...(await pcaAcHeaders()) },
-body: JSON.stringify({ ...body, idToken, userId, pcaKey, ...(cfToken ? { cfToken } : {}) })
+body: JSON.stringify({ ...body, idToken, userId, pcaKey, ...(cfToken ? { cfToken } : {}) }),
+signal: __ctl.signal
 });
+} catch (e) {
+if (e && e.name === 'AbortError') throw new Error('Request timed out. Please try again.');
+throw e;
+} finally { clearTimeout(__tmo); }
 const data = await res.json().catch(() => ({}));
 savePcaKey(data.pcaKey);
+if (path === '/check-player' && !cfToken && PCA_TURNSTILE_SITEKEY && (!res.ok || !data.ok) && (res.status === 403 || /security|turnstile|captcha|cftoken|verif/i.test(String(data.error || '') + ' ' + String(data.code || '')))) {
+const __tk = await pcaTsToken('check-player');
+if (__tk) return workerCall(path, body, retried, __tk);
+}
 if (data && data.code === 'BANNED') { try { pcaShowBanned(); } catch (e) {} }
 if (!res.ok || !data.ok) {
 if (!retried && (data.code === 'BAD_KEY' || data.code === 'NEED_LOGIN')) {
@@ -11444,6 +11470,22 @@ window.pcaGlideTo(el, { offset: kind === 'info' ? 14 : 18 });
   html body #wallet-topup-payment-info .pmx-qrbox .c2{right:-8px !important;top:-8px !important}
   html body #wallet-topup-payment-info .pmx-qrbox .c3{left:-8px !important;bottom:-8px !important}
   html body #wallet-topup-payment-info .pmx-qrbox .c4{right:-8px !important;bottom:-8px !important}
+}
+</style>
+<style id="pca-speedfix">
+@layer pcacalm{
+html body *, html body *::before, html body *::after{-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+html body :is(header#app-header .header-brand, header#app-header .header-icons-group, nav#bottom-nav, nav#bottom-nav::before, #home-tabs, .modal-box, .success-box, .onboarding-card, .order-ok-box, #toast, #order-tracker){background-color:rgba(255,255,255,.96) !important}
+html body .modal-overlay{background-color:rgba(15,23,42,.42) !important}
+html body .profile-hero-edit-btn, html body .profile-card .pc-top .profile-hero-edit-btn, html body #profile .profile-hero-edit-btn{background:#2557F5 !important;background-image:none !important;color:#fff !important;border:0 !important;box-shadow:none !important}
+html body .profile-hero-edit-btn span, html body .profile-hero-edit-btn .ui-icon, html body .profile-hero-edit-btn svg{color:#fff !important;stroke:#fff !important}
+html body :is(#home-tabs.htabs,.pkg-type-tabs,.pay-type-tabs,.wtabs,.history-status-tabs){background:#EEF2F9 !important;background-image:none !important;border:0 !important;box-shadow:none !important;padding:3px !important}
+html body :is(.htab,.pkg-type-tab,.pay-type-tab,.wtab,.history-status-tab){background:transparent !important;background-image:none !important;border:0 !important;box-shadow:none !important;text-shadow:none !important}
+html body :is(.htab,.pkg-type-tab,.pay-type-tab,.wtab,.history-status-tab).active{background:#2557F5 !important;color:#fff !important}
+html body :is(.htab,.pkg-type-tab,.pay-type-tab,.wtab,.history-status-tab).active :is(.htab-t,span){color:#fff !important}
+html body .htab-ic{background:transparent !important;border:0 !important;box-shadow:none !important}
+html body .htab.active .htab-ic :is(svg,.ui-icon,.svg-icon){stroke:#fff !important;color:#fff !important}
+html body :is(.game-card,.popular-card,.package-card,.history-card,.list-card,.detail-form-card,.game-desc-card){background:#fff !important;background-image:none !important;border:1px solid #E6E9F2 !important;box-shadow:0 1px 3px rgba(30,50,110,.08) !important}
 }
 </style>
 </body>
