@@ -61,6 +61,25 @@ this.takeRecords=function(){var r=q.concat(real.takeRecords());q=[];return r};
 W.__pca=1;window.MutationObserver=W;
 })();
 </script>
+<script id="pca-layer-fallback">(function(){try{
+var t=document.createElement('style');t.textContent='@layer a{.x{color:red}}';document.head.appendChild(t);
+var ok=t.sheet&&t.sheet.cssRules&&t.sheet.cssRules.length>0;t.parentNode.removeChild(t);if(ok)return;
+document.documentElement.classList.add('pca-nolayer');
+function unwrap(css){var out='',i=0,n=css.length,st=[],c,j;
+while(i<n){c=css.charAt(i);
+if(c==='/'&&css.charAt(i+1)==='*'){j=css.indexOf('*/',i+2);j=j<0?n:j+2;out+=css.slice(i,j);i=j;continue}
+if(c==='"'||c==="'"){j=i+1;while(j<n&&css.charAt(j)!==c){if(css.charAt(j)==='\\')j++;j++}out+=css.slice(i,j+1);i=j+1;continue}
+if(c==='@'&&css.substr(i,6)==='@layer'&&/[\s{;]/.test(css.charAt(i+6))){j=i+6;while(j<n&&css.charAt(j)!=='{'&&css.charAt(j)!==';')j++;if(css.charAt(j)==='{')st.push(1);i=j+1;continue}
+if(c==='{'){st.push(0);out+=c;i++;continue}
+if(c==='}'){if(!st.pop())out+=c;i++;continue}
+out+=c;i++}return out}
+window.__pcaUnwrap=unwrap;
+function fix(s){if(s.__pl||!s.textContent||s.textContent.indexOf('@layer')<0)return;s.__pl=1;s.textContent=unwrap(s.textContent)}
+function sweep(){var a=document.getElementsByTagName('style');for(var i=0;i<a.length;i++)fix(a[i])}
+new MutationObserver(function(){var a=document.getElementsByTagName('style');for(var i=0;i<a.length;i++){if(a[i].nextSibling||document.readyState!=='loading')fix(a[i])}}).observe(document.documentElement,{childList:true,subtree:true});
+document.addEventListener('DOMContentLoaded',sweep);
+}catch(e){}})();
+</script>
 <script id="pca-flat-flag">(function(){try{var d=document.documentElement,q=/[?&]flat=([01])/.exec(location.search),v=null;try{if(q)localStorage.setItem("pca-flat",q[1]);v=localStorage.getItem("pca-flat")}catch(e){}if(v!=="0")d.classList.add("pca-flat");var h=/[?&]hide=([01])/.exec(location.search),hv=null;try{if(h)localStorage.setItem("pca-hide",h[1]);hv=localStorage.getItem("pca-hide")}catch(e){}if(hv==="0")d.classList.add("pca-nohide")}catch(e){}})();</script>
 <style id="pca-all-1">@layer pcacalm,pcasolid;
 @layer pcatabs,pcadarkfix,pcadarkclean,pcapolish,pcamine,pcaglass,pcafix,legacy,tokens,base,layout,motion,components,pages,utilities;</style>
@@ -343,7 +362,7 @@ img[loading="lazy"]:not(.lz-done){background: url("data:image/svg+xml,%3Csvg xml
 .success-tg-offer-actions .btn{flex: 1; padding: 9px 12px; font-size: 13px;}
 .success-tg-offer-later{background: none; border: 0; color: var(--text-secondary); font-size: 12.5px; padding: 8px 6px; cursor: pointer;}
 .popular-voucher-card{flex: 0 0 118px; aspect-ratio: 1 / 1.32;}
-.voucher-card{cursor: pointer; position: relative; isolation: isolate; overflow: hidden; border-radius: 18px; aspect-ratio: 1 / 1.32; padding: 10px 8px 8px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; background: repeating-linear-gradient(45deg, rgba(255,255,255,0.045) 0 1px, transparent 1px 13px), linear-gradient(150deg, #0A2A6B 0%, #1450C8 48%, #2F8BFF 100%); box-shadow: 0 8px 20px -8px rgba(26,115,255,0.55);}
+.voucher-card{cursor: pointer; position: relative; isolation: isolate; overflow: hidden; border-radius: 18px; aspect-ratio: 1 / 1.32; padding: 10px 8px 8px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; background: linear-gradient(150deg, #0A2A6B 0%, #1450C8 48%, #2F8BFF 100%); box-shadow: 0 2px 6px -2px rgba(26,115,255,0.45); contain: layout paint;}
 .voucher-card:active{transform: scale(0.97);}
 .voucher-card::after{content: ''; position: absolute; top: -30%; right: -25%; width: 70%; height: 70%; background: var(--surface); pointer-events: none; z-index: 0;}
 .voucher-card-stack{position: relative; width: 84%; aspect-ratio: 1 / 1; margin: 0 0 6px;}
@@ -1469,16 +1488,18 @@ var s=document.createElement('style');s.id='pca-cls-style';s.textContent=c;docum
 
             <div class="wallet-balance-card wbc2" id="wbc2">
                 <div class="wbc2-top">
-                    <span class="wbc2-tag">Store Wallet</span>
                     <span class="wbc2-ic"><svg class="ui-icon"><use href="#icon-wallet"></use></svg></span>
-                </div>
-                <span class="wallet-balance-label">Available balance</span>
-                <div class="wbc2-amt-row">
-                    <div class="wallet-balance-amount" id="wallet-balance-amount">0 MMK</div>
+                    <div class="wbc2-ttl">
+                        <span class="wbc2-tag">Store Wallet</span>
+                        <span class="wallet-balance-label">Available balance</span>
+                    </div>
                     <button type="button" class="wbc2-eye" id="wbc2-eye" aria-label="Hide balance" aria-pressed="false">
                         <svg class="eye-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
                         <svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-7 0-11-7-11-7a19.8 19.8 0 0 1 5.06-5.94M9.9 4.24A10.9 10.9 0 0 1 12 4c7 0 11 7 11 7a19.9 19.9 0 0 1-3.17 4.19M14.12 14.12A3 3 0 1 1 9.88 9.88"/><path d="M1 1l22 22"/></svg>
                     </button>
+                </div>
+                <div class="wbc2-amt-row">
+                    <div class="wallet-balance-amount" id="wallet-balance-amount">0 MMK</div>
                 </div>
                 <div class="wbc2-actions">
                     <button class="btn wallet-topup-btn" onclick="openWalletTopupModal()">
@@ -2375,20 +2396,14 @@ delete pending[key];
 requestAnimationFrame(function () { try { job.fn(); } catch (e) { console.error(e); } });
 })();
 };
-var _lzQ = [], _lzRaf = 0;
+var _lzT = 0;
 function _lzFlush() {
-_lzRaf = 0; var q = _lzQ; _lzQ = [];
-q.forEach(function (n) {
-if (!n.isConnected) return;
-if (n.tagName === 'IMG') { if (n.complete && n.naturalWidth > 0) lzDone(n); } else if (n.querySelectorAll) lzSweep(n);
-var imgs = n.matches && n.matches('.game-card-img-wrap > img') ? [n] : (n.querySelectorAll ? n.querySelectorAll('.game-card-img-wrap > img') : []);
-Array.prototype.forEach.call(imgs, function (im) { if (im.complete && im.naturalWidth > 0) ready(im); });
-});
+_lzT = 0;
+if (ui.touching || (Date.now() - ui.lastScroll) < 160) { _lzT = setTimeout(_lzFlush, 200); return; }
+lzSweep();
+Array.prototype.forEach.call(document.querySelectorAll('.game-card-img-wrap:not(.img-ready) > img'), function (im) { if (im.complete && im.naturalWidth > 0) ready(im); });
 }
-new MutationObserver(function (muts) {
-for (var i = 0; i < muts.length; i++) { var a = muts[i].addedNodes; for (var j = 0; j < a.length; j++) if (a[j].nodeType === 1) _lzQ.push(a[j]); }
-if (_lzQ.length && !_lzRaf) _lzRaf = requestAnimationFrame(_lzFlush);
-}).observe(document.documentElement, { childList: true, subtree: true });
+new MutationObserver(function () { if (!_lzT) _lzT = setTimeout(_lzFlush, 250); }).observe(document.documentElement, { childList: true, subtree: true });
 })();
 </script>
 
@@ -9149,8 +9164,7 @@ var dots=c.querySelector(".pca-dots");Object.keys(T).forEach(function(k){var b=d
 c.querySelector("#pca-ga").oninput=function(){glass(+this.value)};var tt=P.querySelector(".title-header");P.insertBefore(c,tt?tt.nextSibling:P.firstChild);c.querySelector("#pca-ga").value=sg}
 tint(sk);glass(sg);
 var CARD=".game-card,.package-card,.voucher-card,.popular-card,.list-card,.history-card,.detail-form-card,.profile-card";
-function lit(e){if(d.documentElement.classList.contains("pca-flat"))return;var t=e.target.closest&&e.target.closest(CARD);if(!t)return;var r=t.getBoundingClientRect();t.style.setProperty("--mx",(e.clientX-r.left)+"px");t.style.setProperty("--my",(e.clientY-r.top)+"px")}
-d.addEventListener("pointerdown",function(e){lit(e);if(navigator.vibrate&&e.target.closest&&e.target.closest(".btn,.nav-item,.package-card,.game-card,.confirm-id-btn"))navigator.vibrate(8)},{passive:true});
+d.addEventListener("pointerdown",function(e){if(navigator.vibrate&&e.target.closest&&e.target.closest(".btn,.nav-item,.package-card,.game-card,.confirm-id-btn"))navigator.vibrate(8)},{passive:true});
 var h=d.querySelector("header.header"),top=d.createElement("button");top.id="pca-top";top.className="pca-fl";top.innerHTML='<svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-up"></use></svg>';top.setAttribute("aria-label","Top");top.onclick=function(){scrollTo({top:0,behavior:"smooth"})};d.body.appendChild(top);
 var ly=scrollY,tk=0;addEventListener("scroll",function(){if(tk)return;tk=requestAnimationFrame(function(){tk=0;var y=scrollY,dy=y-ly;
 if(h&&!window.__pcaScrollV10){if(y>90&&dy>6)h.classList.add("pca-hide");else if(dy<-6||y<90)h.classList.remove("pca-hide")}
@@ -9469,7 +9483,8 @@ function run(){
 q=0;
 var els=document.querySelectorAll('.game-card-name:not([data-mq]),.voucher-card-name:not([data-mq])');
 var vis=[],i;
-for(i=0;i<els.length;i++){if(els[i].offsetParent)vis.push(els[i])}
+var vh=innerHeight||800,rc=[];for(i=0;i<els.length;i++){rc.push(els[i].getBoundingClientRect())}
+for(i=0;i<els.length;i++){var r0=rc[i];if(r0.width>0&&r0.bottom>-vh&&r0.top<vh*2)vis.push(els[i])}
 var batch=[];
 for(i=0;i<vis.length;i++){var e=vis[i];e.setAttribute('data-mq','1');
 var t=document.createElement('span');t.className='mq-in';t.textContent=e.textContent;e.textContent='';e.appendChild(t);batch.push(e)}
@@ -9479,6 +9494,7 @@ for(i=0;i<batch.length;i++){var over=ov[i],e2=batch[i];
 if(over>2){e2.classList.add('mq-on');e2.style.setProperty('--mqd',(-(over+6))+'px');e2.style.setProperty('--mqt',Math.max(4,(over+6)/18+1.5).toFixed(1)+'s')}}
 }
 function sched(){if(!q)q=setTimeout(run,120)}
+var st=0;addEventListener('scroll',function(){clearTimeout(st);st=setTimeout(sched,200)},{passive:true});
 function init(){
 sched();
 ['home','voucher','game-detail'].forEach(function(id){var n=document.getElementById(id);if(n)new MutationObserver(sched).observe(n,{childList:true,subtree:true})});
@@ -11524,6 +11540,35 @@ html body .wbc2 .wallet-min-hint{margin:10px 0 0 !important;color:rgba(255,255,2
 html body .wbc2 .wallet-min-hint:empty{display:none !important}
 }
 </style>
+<style id="pca-wallet-card">
+@layer pcacalm{
+html body #wallet .wallet-balance-card.wbc2{position:relative !important;overflow:hidden !important;isolation:isolate;border:1px solid rgba(255,255,255,.10) !important;border-radius:24px !important;padding:18px !important;margin:0 0 14px !important;color:#fff !important;background:radial-gradient(240px 180px at 100% 0%,rgba(79,125,255,.42),rgba(79,125,255,0) 70%),linear-gradient(145deg,#0B1530 0%,#12256B 58%,#1B3FB8 100%) !important;box-shadow:0 12px 24px -14px rgba(18,37,107,.75) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+html body #wallet .wallet-balance-card.wbc2::before{content:"" !important;display:block !important;position:absolute !important;inset:auto !important;left:18px !important;right:18px !important;top:0 !important;bottom:auto !important;width:auto !important;height:1px !important;padding:0 !important;border:0 !important;border-radius:0 !important;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.45),rgba(255,255,255,0)) !important;-webkit-mask:none !important;mask:none !important;transform:none !important;opacity:1 !important;animation:none !important;filter:none !important;z-index:0 !important;pointer-events:none !important}
+html body #wallet .wallet-balance-card.wbc2::after{content:none !important;display:none !important}
+html body #wallet .wbc2 > *{position:relative;z-index:1}
+html body #wallet .wbc2 .wbc2-top{display:flex !important;align-items:center !important;justify-content:flex-start !important;gap:12px !important;margin:0 0 20px !important}
+html body #wallet .wbc2 .wbc2-ic{flex:none !important;width:40px !important;height:40px !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;border:0 !important;border-radius:14px !important;background:linear-gradient(145deg,#5B8CFF,#2557F5) !important;box-shadow:none !important}
+html body #wallet .wbc2 .wbc2-ic :is(svg,.ui-icon){width:21px !important;height:21px !important;stroke:#fff !important;color:#fff !important;filter:none !important}
+html body #wallet .wbc2 .wbc2-ttl{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+html body #wallet .wbc2 .wbc2-tag{display:block !important;padding:0 !important;border:0 !important;border-radius:0 !important;background:none !important;color:#fff !important;font-size:14.5px !important;font-weight:600 !important;line-height:1.2 !important;letter-spacing:.1px !important;box-shadow:none !important}
+html body #wallet .wbc2 .wbc2-tag::before,html body #wallet .wbc2 .wbc2-tag::after{content:none !important;display:none !important}
+html body #wallet .wbc2 .wallet-balance-label{display:block !important;margin:0 !important;color:rgba(255,255,255,.62) !important;font-size:12px !important;font-weight:400 !important;line-height:1.2 !important;letter-spacing:0 !important;text-transform:none !important}
+html body #wallet .wbc2 .wbc2-eye{flex:none;width:40px;height:40px;padding:0;border:1px solid rgba(255,255,255,.16) !important;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.08) !important;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html body #wallet .wbc2 .wbc2-eye:active{background:rgba(255,255,255,.2) !important}
+html body #wallet .wbc2 .wbc2-amt-row{display:block !important;margin:0 0 20px !important}
+html body #wallet .wbc2 .wallet-balance-amount{position:relative;display:block;margin:0 !important;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#fff !important;-webkit-text-fill-color:#fff;font-size:32px !important;font-weight:700 !important;line-height:1.2 !important;letter-spacing:-.5px !important;text-shadow:none !important;font-variant-numeric:tabular-nums}
+html.pca-bal-wait body #wallet .wbc2 .wallet-balance-amount,html body #wallet .wbc2.bal-hid .wallet-balance-amount{color:transparent !important;-webkit-text-fill-color:transparent !important}
+html body #wallet .wbc2.bal-hid .wallet-balance-amount::after{content:"\2022\2022\2022\2022\2022\2022";position:absolute;left:0;top:0;bottom:0;display:flex;align-items:center;color:#fff;-webkit-text-fill-color:#fff;letter-spacing:5px}
+html body #wallet .wbc2 .wbc2-actions{display:grid !important;grid-template-columns:1.25fr 1fr !important;gap:10px !important}
+html body #wallet .wbc2 .wbc2-actions .btn{width:100% !important;min-height:46px !important;margin:0 !important;border-radius:14px !important;box-shadow:none !important;display:flex !important;align-items:center !important;justify-content:center !important;gap:8px !important;font-size:14px !important;font-weight:600 !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+html body #wallet .wbc2 .wallet-topup-btn{background:#fff !important;background-image:none !important;color:#0B1530 !important;border:0 !important}
+html body #wallet .wbc2 .wallet-topup-btn-icon{width:22px !important;height:22px !important;border:0 !important;border-radius:50% !important;background:#2557F5 !important;box-shadow:none !important}
+html body #wallet .wbc2 .wallet-topup-btn-icon :is(svg,.ui-icon){width:12px !important;height:12px !important;stroke:#fff !important;color:#fff !important;filter:none !important}
+html body #wallet .wbc2 .wbc2-hist{background:rgba(255,255,255,.08) !important;background-image:none !important;color:#fff !important;border:1px solid rgba(255,255,255,.18) !important;font-weight:500 !important}
+html body #wallet .wbc2 .wallet-min-hint{margin:12px 0 0 !important;color:rgba(255,255,255,.6) !important;font-size:11.5px !important;text-align:center}
+html body #wallet .wbc2 .wallet-min-hint:empty{display:none !important}
+}
+</style>
 <script id="pca-fix-v3-js">
 (function(){var K='pca-bal-hide',h=false;
 try{h=localStorage.getItem(K)==='1'}catch(e){}
@@ -11533,6 +11578,10 @@ document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e
 })();
 </script>
 <div id="pca-bgfix" aria-hidden="true" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:-1;pointer-events:none;contain:strict;transform:translateZ(0);background:radial-gradient(520px 420px at 8% 4%,rgba(120,150,255,.38),transparent 70%),radial-gradient(480px 420px at 96% 22%,rgba(190,140,255,.30),transparent 70%),radial-gradient(520px 460px at 20% 92%,rgba(110,210,255,.30),transparent 70%),#EEF1FA;background-repeat:no-repeat"></div>
+<style id="pca-perf-cv">
+.cards-grid > .game-card,.cards-grid > .voucher-card,#voucher-games-grid > .voucher-card,#all-games-grid > .game-card{content-visibility:auto;contain-intrinsic-size:auto 170px}
+.voucher-card,.game-card{will-change:auto}
+</style>
 <script id="pca-perf-probe">
 (function(){try{
 var on=/[?&]perf=1/.test(location.search);try{if(on)localStorage.setItem('pca-perf','1');if(/[?&]perf=0/.test(location.search))localStorage.removeItem('pca-perf');on=on||localStorage.getItem('pca-perf')==='1'}catch(e){}
