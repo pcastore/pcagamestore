@@ -1,6 +1,18 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
-<head>
+<head><style id="pca-line-icons-first">@layer pcaline;</style>
+<style id="pca-line-icons">
+@layer pcaline{
+:root{--pca-ico:#6B7080;--pca-ico-on:var(--pca-acc,#2557F5)}
+svg.ui-icon,svg.svg-icon{stroke-width:1.8 !important;stroke-linecap:round !important;stroke-linejoin:round !important;filter:none !important}
+html body nav#bottom-nav .nav-item .ui-icon{stroke:currentColor !important;fill:none !important;color:var(--pca-ico) !important;width:24px !important;height:24px !important;animation:none !important;opacity:1 !important;stroke-width:1.8 !important}
+html body nav#bottom-nav .nav-item.active:not(.nav-item-wallet) .ui-icon{color:var(--pca-ico-on) !important;fill:currentColor !important;--pca-cut:#fff}
+html body nav#bottom-nav .nav-item-wallet .nav-icon-wrap-wallet .ui-icon{color:#fff !important;stroke:currentColor !important;fill:none !important;width:23px !important;height:23px !important}
+html body :is(.qa-ic,.pt-ic,.wf-act-ic,.rdm-ic,.ch-ic,.notif-order-ic,.game-desc-head-icon,.auth-gate-icon,.empty-state-icon,.htab:not(.active) .htab-ic) :is(.ui-icon,.svg-icon,svg){stroke:var(--pca-ico-on) !important;color:var(--pca-ico-on) !important}
+html body header#app-header .header-icon .ui-icon{stroke:currentColor !important;color:#2B2F3A !important}
+}
+</style>
+<style id="pca-layer-first">@layer pcaV2,pcaz;</style>
 <style id="pca-fade-js-css">
 @layer pcafade;
 @layer pcafade{
@@ -1300,54 +1312,54 @@ var s=document.createElement('style');s.id='pca-cls-style';s.textContent=c;docum
 
     <!-- SVGs -->
     <svg style="display: none;">
-        <symbol id="icon-gamepad" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h4M8 10v4M15 13h.01M18 11h.01"/><rect x="2" y="6" width="20" height="12" rx="4"/></symbol>
-        <symbol id="icon-home" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
-        <symbol id="icon-history" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></symbol>
-        <symbol id="icon-wallet" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V5a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
-        <symbol id="icon-user" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></symbol>
-        <symbol id="icon-haptic" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="2.4"/><path d="M11 18h2M3.5 9v6M20.5 9v6"/></symbol>
-        <symbol id="icon-inbox" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/></symbol>
-        <symbol id="icon-bell" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></symbol>
+        <symbol id="icon-gamepad" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7.6 7h8.8a4.6 4.6 0 0 1 4.5 5.5l-.6 3.3a2.7 2.7 0 0 1-4.5 1.4L14 15.6h-4l-1.8 1.6a2.7 2.7 0 0 1-4.5-1.4l-.6-3.3A4.6 4.6 0 0 1 7.6 7z"/><path d="M8 10v3.2M6.4 11.6h3.2"/><path d="M15.6 10.4h.01M17.6 12.4h.01"/></symbol>
+        <symbol id="icon-home" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.6 12 4l8 6.6V18.8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M9.6 20.8v-5a1 1 0 0 1 1-1h2.8a1 1 0 0 1 1 1v5"/></symbol>
+        <symbol id="icon-history" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16.5V5.5a2 2 0 0 1 2-2h7.5A1.5 1.5 0 0 1 19 5v10.5a4 4 0 0 1-4 4H6.5A2.5 2.5 0 0 1 4 17v-.5z"/><path d="M11.5 8h4.5M11.5 11.5h4.5"/></symbol>
+        <symbol id="icon-wallet" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.5" width="18" height="13" rx="3.2"/><path d="M5.6 6.5 15.4 4a1.5 1.5 0 0 1 1.9 1.5v1"/><path d="M21 12.2h-3.2a1.9 1.9 0 0 0 0 3.8H21"/><path d="M17.9 14.1h.01"/></symbol>
+        <symbol id="icon-user" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.2" r="3.9"/><path d="M4.8 20.2c.5-3.4 3.3-5.6 7.2-5.6s6.7 2.2 7.2 5.6"/></symbol>
+        <symbol id="icon-haptic" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="7.4" y="3" width="9.2" height="18" rx="2.7"/><path d="M11 17.8h2M3.6 9v6M20.4 9v6"/></symbol>
+        <symbol id="icon-inbox" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 13.4 6 5.9A2 2 0 0 1 7.9 4.5h8.2A2 2 0 0 1 18 5.9l2.5 7.5V18a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path d="M3.5 13.4h4.6a1 1 0 0 1 .9.6l.4.9a1 1 0 0 0 .9.6h3.4a1 1 0 0 0 .9-.6l.4-.9a1 1 0 0 1 .9-.6h4.6"/></symbol>
+        <symbol id="icon-bell" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 9.6a5.8 5.8 0 0 1 11.6 0c0 4.2 1.2 5.7 2 6.5.3.3.1.8-.4.8H4.6c-.5 0-.7-.5-.4-.8.8-.8 2-2.3 2-6.5z"/><path d="M10 19.8a2.2 2.2 0 0 0 4 0"/></symbol>
         <symbol id="icon-check" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M6.4 12.8l3.7 3.7 7.5-8.2"/></symbol>
-        <symbol id="icon-refresh" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></symbol>
-        <symbol id="icon-rocket" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1zM12 15l-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22 22 0 0 1-4 2zM9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></symbol>
-        <symbol id="icon-megaphone" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v3a1 1 0 0 0 1 1h2l8 4V6L6 10H4a1 1 0 0 0-1 1zM17.5 9a4 4 0 0 1 0 6M20 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
-        <symbol id="icon-close" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
-        <symbol id="icon-search" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
-        <symbol id="icon-plus" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol>
+        <symbol id="icon-refresh" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.4A8 8 0 0 0 5.9 6.5L4 8.5"/><path d="M4 4v4.5h4.5"/><path d="M4 12.6a8 8 0 0 0 14.1 4.9l1.9-2"/><path d="M20 20v-4.5h-4.5"/></symbol>
+        <symbol id="icon-rocket" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.6 1.6 5.8 5 5.8 9.2l-1.6 3.2H7.8l-1.6-3.2C6.2 8 8.4 4.6 12 3z"/><circle cx="12" cy="9.6" r="1.7"/><path d="M7.8 15.4 5.4 17.6l.8 2.2 2.8-.9M16.2 15.4l2.4 2.2-.8 2.2-2.8-.9M12 18.2V21"/></symbol>
+        <symbol id="icon-megaphone" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.2v3.6A1.2 1.2 0 0 0 5.2 15H7l7.5 4V5L7 9H5.2A1.2 1.2 0 0 0 4 10.2z"/><path d="M18 9.1a4.2 4.2 0 0 1 0 5.8M20.6 6.6a8 8 0 0 1 0 10.8"/></symbol>
+        <symbol id="icon-close" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 6.6l10.8 10.8M17.4 6.6 6.6 17.4"/></symbol>
+        <symbol id="icon-search" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.9"/><path d="M20 20l-4.2-4.2"/></symbol>
+        <symbol id="icon-plus" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.5v13M5.5 12h13"/></symbol>
         <symbol id="icon-chevron-right" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5.5l6.5 6.5-6.5 6.5"/></symbol>
-        <symbol id="icon-chevron-left" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5L8 12l6.5 6.5"/></symbol>
-        <symbol id="icon-chevron-up" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 14.5L12 8l6.5 6.5"/></symbol>
-        <symbol id="icon-chevron-down" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 9.5L12 16l6.5-6.5"/></symbol>
-        <symbol id="icon-copy" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8.75 15.25H6.25A3.25 3.25 0 0 1 3 12V6.25A3.25 3.25 0 0 1 6.25 3H12a3.25 3.25 0 0 1 3.25 3.25v2.5"/><rect x="8.75" y="8.75" width="12.25" height="12.25" rx="3.25" fill="currentColor" fill-opacity=".16"/></symbol>
-        <symbol id="icon-deposit" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.6v10.2"/><path d="M7.7 9.8 12 14.1l4.3-4.3"/><path d="M4.4 14.8v2.1A3.1 3.1 0 0 0 7.5 20h9a3.1 3.1 0 0 0 3.1-3.1v-2.1" /></symbol>
-        <symbol id="icon-bag" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5.3 8.2h13.4l-.85 9.9a2.4 2.4 0 0 1-2.4 2.2H8.55a2.4 2.4 0 0 1-2.4-2.2L5.3 8.2Z" fill="currentColor" fill-opacity=".16"/><path d="M8.8 10.4V7.7a3.2 3.2 0 0 1 6.4 0v2.7"/></symbol>
-        <symbol id="icon-receipt" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5.1 4.5a.9.9 0 0 1 .9-.9h12a.9.9 0 0 1 .9.9v15.9l-2.4-1.6-2.25 1.6-2.25-1.6-2.25 1.6-2.4-1.6-.25.1-.0 0Z" fill="currentColor" fill-opacity=".14"/><path d="M8.7 8.6h6.6M8.7 12.1h6.6"/></symbol>
-        <symbol id="icon-camera" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3.5"/></symbol>
-        <symbol id="icon-edit" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+        <symbol id="icon-chevron-left" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5 8 12l6.5 6.5"/></symbol>
+        <symbol id="icon-chevron-up" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 14.5 12 8l6.5 6.5"/></symbol>
+        <symbol id="icon-chevron-down" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 9.5 12 16l6.5-6.5"/></symbol>
+        <symbol id="icon-copy" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="8.6" y="8.6" width="12" height="12" rx="3.2"/><path d="M15.4 8.6V6.7a3.2 3.2 0 0 0-3.2-3.2H6.7a3.2 3.2 0 0 0-3.2 3.2v5.5a3.2 3.2 0 0 0 3.2 3.2h1.9"/></symbol>
+        <symbol id="icon-deposit" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.8v10.4M7.8 10.2l4.2 4.2 4.2-4.2"/><path d="M4.5 14.6v2.2A3.2 3.2 0 0 0 7.7 20h8.6a3.2 3.2 0 0 0 3.2-3.2v-2.2"/></symbol>
+        <symbol id="icon-bag" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5.4 8.5h13.2l.9 9.6a2.4 2.4 0 0 1-2.4 2.6H6.9a2.4 2.4 0 0 1-2.4-2.6z"/><path d="M8.8 8.5V7.4a3.2 3.2 0 0 1 6.4 0v1.1"/></symbol>
+        <symbol id="icon-receipt" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 4.8a1.3 1.3 0 0 1 1.3-1.3h10.4a1.3 1.3 0 0 1 1.3 1.3V20l-2.1-1.6-2 1.6-2.4-1.6-2.4 1.6-2-1.6L5.5 20z"/><path d="M9 8.5h6M9 12h6"/></symbol>
+        <symbol id="icon-camera" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9.2 4.5h5.6l1.3 2H19a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h2.9z"/><circle cx="12" cy="13" r="3.6"/></symbol>
+        <symbol id="icon-edit" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 19.5l.8-3.9L16.3 4.6a1.9 1.9 0 0 1 2.7 0l.4.4a1.9 1.9 0 0 1 0 2.7L8.4 18.7z"/><path d="M14.5 6.4l3.1 3.1"/></symbol>
         <symbol id="icon-facebook" viewBox="0 0 24 24" fill="none"><path style="fill:#fff;stroke:none" d="M13.6 21v-7.6h2.6l.4-3.1h-3V8.4c0-.9.3-1.5 1.6-1.5h1.6V4.2c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.3H8v3.1h2.6V21z"/></symbol>
         <symbol id="icon-telegram" viewBox="0 0 24 24" fill="none"><path style="fill:#fff;stroke:none" d="M20.6 4.4 3.5 11c-.8.3-.8 1.3 0 1.6l4.3 1.4 1.7 5.2c.2.6 1 .8 1.4.3l2.4-2.5 4.5 3.3c.6.4 1.4.1 1.6-.6L22 5.7c.2-.9-.6-1.6-1.4-1.3z"/><path d="M8.4 13.8l8.6-5.4-6.2 6.5" style="fill:none;stroke:#29A9EA;stroke-width:1.3"/></symbol>
         <symbol id="icon-tiktok" viewBox="0 0 24 24" fill="none"><path style="fill:#fff;stroke:none" d="M16.5 3h-3.2v12.1a2.7 2.7 0 1 1-2.7-2.7c.3 0 .6 0 .8.1V9.2a6 6 0 1 0 5.1 5.9V9.6a7 7 0 0 0 4 1.3V7.7A4.2 4.2 0 0 1 16.5 3z"/></symbol>
-        <symbol id="icon-grid" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></symbol>
-        <symbol id="icon-shield" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></symbol>
-        <symbol id="icon-target" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
-        <symbol id="icon-compass" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M16.2 7.8l-2.1 6.3-6.3 2.1 2.1-6.3z"/></symbol>
-        <symbol id="icon-smile" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></symbol>
-        <symbol id="icon-feather" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 12.2a6 6 0 0 0-8.5-8.5L5 10.5V19h8.5zM16 8 2 22M17.5 15H9"/></symbol>
-        <symbol id="icon-sun" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
-        <symbol id="icon-moon" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></symbol>
-        <symbol id="icon-download" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
-        <symbol id="icon-star" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.3-6.2 3.3L7 14.2 2 9.3l6.9-1z"/></symbol>
-        <symbol id="icon-flame" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.4 1-3 0 1.4 1 2.5 2.5 2.5z"/></symbol>
-        <symbol id="icon-alert" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></symbol>
-        <symbol id="icon-info" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
-        <symbol id="icon-gift" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></symbol>
-        <symbol id="icon-external-link" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
-        <symbol id="icon-help" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></symbol>
-        <symbol id="icon-globe" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
-        <symbol id="icon-pin" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+        <symbol id="icon-grid" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7.2" height="7.2" rx="2.2"/><rect x="13.3" y="3.5" width="7.2" height="7.2" rx="2.2"/><rect x="3.5" y="13.3" width="7.2" height="7.2" rx="2.2"/><rect x="13.3" y="13.3" width="7.2" height="7.2" rx="2.2"/></symbol>
+        <symbol id="icon-shield" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c5-2 7.6-5.4 7.6-9.8V6L12 3.2 4.4 6v5.2C4.4 15.6 7 19 12 21z"/><path d="M8.8 12l2.3 2.3 4.2-4.5"/></symbol>
+        <symbol id="icon-target" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.2"/><path d="M12 12h.01"/></symbol>
+        <symbol id="icon-compass" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.8 8.2l-1.9 5.7-5.7 1.9 1.9-5.7z"/></symbol>
+        <symbol id="icon-smile" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.4 14.2a4.2 4.2 0 0 0 7.2 0"/><path d="M9 9.7h.01M15 9.7h.01"/></symbol>
+        <symbol id="icon-feather" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M19.8 12.2a5.9 5.9 0 0 0-8.3-8.3L5.2 10.2v8.6h8.6z"/><path d="M15.6 8.4 3.5 20.5M16.6 14.8H9.2"/></symbol>
+        <symbol id="icon-sun" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2M12 19.2v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.8 12h2M19.2 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+        <symbol id="icon-moon" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.2A8.2 8.2 0 1 1 9.8 4a6.6 6.6 0 0 0 10.2 10.2z"/></symbol>
+        <symbol id="icon-download" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.8v10.4M7.8 10.2l4.2 4.2 4.2-4.2"/><path d="M4.5 14.6v2.2A3.2 3.2 0 0 0 7.7 20h8.6a3.2 3.2 0 0 0 3.2-3.2v-2.2"/></symbol>
+        <symbol id="icon-star" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.6l2.4 5 5.5.8-4 3.9.9 5.5-4.8-2.6-4.8 2.6.9-5.5-4-3.9 5.5-.8z"/></symbol>
+        <symbol id="icon-flame" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a6.6 6.6 0 0 1-6.6-6.6c0-2.2 1-3.9 2.3-5.3C9.2 7.5 10.3 6 10.6 3c3.9 2 6.9 5.2 7.7 8.6.2.8.3 1.7.3 2.8A6.6 6.6 0 0 1 12 21z"/><path d="M12 21a2.8 2.8 0 0 1-2.8-2.8c0-1.4.8-2.2 1.6-3.1.4-.5.9-1 1.2-1.8 1.4 1 2.8 2.5 2.8 4.9A2.8 2.8 0 0 1 12 21z"/></symbol>
+        <symbol id="icon-alert" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M10.4 4.4 2.9 17.6A1.8 1.8 0 0 0 4.5 20.3h15a1.8 1.8 0 0 0 1.6-2.7L13.6 4.4a1.8 1.8 0 0 0-3.2 0z"/><path d="M12 9.6v3.8M12 16.8h.01"/></symbol>
+        <symbol id="icon-info" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11.4v5M12 7.9h.01"/></symbol>
+        <symbol id="icon-gift" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8" width="17" height="4" rx="1.5"/><path d="M5 12v6.4a1.9 1.9 0 0 0 1.9 1.9h10.2a1.9 1.9 0 0 0 1.9-1.9V12"/><path d="M12 8v12.3"/><path d="M12 8H8.3a2 2 0 1 1 0-4C10.7 4 12 8 12 8zM12 8h3.7a2 2 0 1 0 0-4C13.3 4 12 8 12 8z"/></symbol>
+        <symbol id="icon-external-link" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 4.5h6v6M19.5 4.5 11 13"/><path d="M17.5 14v3.5a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2H10"/></symbol>
+        <symbol id="icon-help" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.4a2.8 2.8 0 0 1 5.4.9c0 1.9-2.7 2.4-2.7 4"/><path d="M12 17.2h.01"/></symbol>
+        <symbol id="icon-globe" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.4 3.6 5.4 3.6 9s-1.2 6.6-3.6 9c-2.4-2.4-3.6-5.4-3.6-9S9.6 5.4 12 3z"/></symbol>
+        <symbol id="icon-pin" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s6.8-5.6 6.8-11.2a6.8 6.8 0 0 0-13.6 0C5.2 15.4 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.5"/></symbol>
 
-        <symbol id="icon-card" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M6 15h3"/></symbol>
+        <symbol id="icon-card" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="M3 10h18M7 14.6h3"/></symbol>
         <symbol id="icon-star-fill" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="currentColor" stroke-width="1.2" d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.3-6.2 3.3L7 14.2 2 9.3l6.9-1z"/></symbol>
         <symbol id="icon-pca-logo" viewBox="0 0 64 64"><rect width="64" height="64" fill="url(#pcaLogoBg)"/><circle cx="52" cy="10" r="26" fill="url(#pcaLogoGlow)"/><path d="M0 0h64v27C44 33 20 31 0 23z" fill="url(#pcaLogoSheen)"/><path d="M24 48.5V18.5h11.5a9.5 9.5 0 0 1 0 19H24" fill="none" stroke="rgba(8,20,80,.38)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 47V17h11.5a9.5 9.5 0 0 1 0 19H24" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M35.5 23.5v6M32.5 26.5h6" fill="none" stroke="#BFE9FF" stroke-width="2" stroke-linecap="round"/><path d="M49 40l1.9 5.1L56 47l-5.1 1.9L49 54l-1.9-5.1L42 47l5.1-1.9z" fill="#FFD66B" stroke="none"/><rect x=".75" y=".75" width="62.5" height="62.5" rx="18" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="1.5"/></symbol>
 
@@ -1925,36 +1937,37 @@ var s=document.createElement('style');s.id='pca-cls-style';s.textContent=c;docum
              game needs one) and the store looks up the in-game name plus its region,
              using the same ID-check providers as the checkout page. -->
         <div id="name-check" class="page-section">
-            <section class="mlr-hero" aria-label="MLBB Region Check">
-                <span class="mlr-hero-ic"><svg class="ui-icon"><use href="#icon-gamepad"></use></svg></span>
-                <div class="mlr-hero-tx">
-                    <h2 class="mlr-title">Region Check</h2>
-                    <p class="mlr-sub">Mobile Legends account ရဲ့ နာမည်နဲ့ Region ကို စစ်ပါ</p>
+            <div class="rg2-head">
+                <span class="rg2-ic"><svg class="ui-icon"><use href="#icon-globe"></use></svg></span>
+                <div class="rg2-tx">
+                    <h2 class="rg-title">Region Check</h2>
+                    <p class="rg-sub">MLBB account နာမည်နဲ့ Region စစ်ပါ</p>
                 </div>
-                <span class="mlr-chip">MLBB</span>
-            </section>
-            <div class="mlr-panel" id="name-check-card">
+            </div>
+            <div class="rg-card mlr-panel" id="name-check-card">
                 <p class="mlr-empty">MLBB game မတွေ့သေးပါ။ ခဏနေမှ ပြန်စမ်းကြည့်ပါ။</p>
                 <div class="mlr-game-row">
-                    <label class="mlr-label" for="nc-game">Game</label>
+                    <label class="rg-k" for="nc-game">Game</label>
                     <select id="nc-game" onchange="ncOnGameChange()"><option value="">Select game</option></select>
                 </div>
                 <div id="nc-fields" style="display:none;">
-                    <div class="mlr-field mlr-id">
-                        <label class="mlr-label" for="nc-player-id">Player ID</label>
-                        <input type="text" id="nc-player-id" inputmode="numeric" placeholder="123456789" autocomplete="off" oninput="sanitizeIdDigitsInput(this); ncOnFieldChange()">
+                    <div class="rg-rows">
+                        <label class="rg-row" for="nc-player-id">
+                            <span class="rg-k">Player ID</span>
+                            <input type="text" id="nc-player-id" inputmode="numeric" placeholder="123456789" autocomplete="off" oninput="sanitizeIdDigitsInput(this); ncOnFieldChange()">
+                        </label>
+                        <label class="rg-row" id="nc-server-wrap" style="display:none;" for="nc-server-id">
+                            <span class="rg-k">Zone ID</span>
+                            <input type="text" id="nc-server-id" inputmode="numeric" placeholder="1234" autocomplete="off" oninput="sanitizeIdDigitsInput(this); ncOnFieldChange()">
+                        </label>
                     </div>
-                    <div class="mlr-field mlr-zone" id="nc-server-wrap" style="display:none;">
-                        <label class="mlr-label" for="nc-server-id">Zone ID</label>
-                        <input type="text" id="nc-server-id" inputmode="numeric" placeholder="1234" autocomplete="off" oninput="sanitizeIdDigitsInput(this); ncOnFieldChange()">
-                    </div>
-                    <button type="button" class="mlr-btn" id="nc-check-btn" onclick="ncCheckNow()">
-                        <span class="mlr-btn-ic"><svg class="ui-icon"><use href="#icon-search"></use></svg></span><span>Check Region</span>
+                    <button type="button" class="rg-btn" id="nc-check-btn" onclick="ncCheckNow()">
+                        <span class="rg-btn-ic"><svg class="ui-icon"><use href="#icon-search"></use></svg></span><span>Check Region</span>
                     </button>
                 </div>
                 <div id="nc-result" style="display:none;"></div>
             </div>
-            <p class="mlr-note">ID ရိုက်ပြီးရင် အလိုအလျောက် စစ်ပေးပါတယ်။</p>
+            <p class="rg-note">ID ရိုက်ပြီးရင် အလိုအလျောက် စစ်ပေးပါတယ်။</p>
         </div>
 
         <!-- TERMS AND POLICY PAGE -->
@@ -2118,12 +2131,12 @@ var s=document.createElement('style');s.id='pca-cls-style';s.textContent=c;docum
             <div id="account-info-section">
             <h3 class="detail-section-title" data-i18n="sec_account_info">Account Info</h3>
             <div class="detail-form-card">
-                <div style="display:flex; gap:10px;">
-                    <div style="flex:1; min-width:0;">
+                <div style="display:flex; flex-direction:column; gap:10px;">
+                    <div style="width:100%; min-width:0;">
                         <label>In-Game ID</label>
                         <input type="text" id="detail-ingame-id" placeholder="Enter your ID" oninput="sanitizeIdDigitsInput(this); onPlayerIdFieldChange()">
                     </div>
-                    <div style="flex:1; min-width:0;" id="detail-server-id-wrap">
+                    <div style="width:100%; min-width:0;" id="detail-server-id-wrap">
                         <label>Server ID <span style="font-weight:400;color:var(--text-muted);">(optional)</span></label>
                         <input type="text" id="detail-server-id" placeholder="Server ID" oninput="sanitizeIdDigitsInput(this); onPlayerIdFieldChange()">
                     </div>
@@ -2275,7 +2288,7 @@ var s=document.createElement('style');s.id='pca-cls-style';s.textContent=c;docum
 
     <!-- Main tab bar (sits just under the header): Top Up / Voucher / Wallet / History. showPage() toggles .active on #btn-<page>
          and hides the bar on sub-pages (see MAIN_TAB_PAGES). Everything else is in the drawer. -->
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="pcaNavG" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" style="stop-color:var(--pca-lt,#6cc3ff)"/><stop offset=".55" style="stop-color:var(--pca-acc,#2f7bff)"/><stop offset="1" style="stop-color:#8F6BFF"/></linearGradient><symbol id="nav-home" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M11.2 2.8a1.2 1.2 0 0 1 1.6 0l8.6 7.6a1 1 0 0 1-.7 1.7H19V20a1.2 1.2 0 0 1-1.2 1.2H15v-5.7a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5.7H6.2A1.2 1.2 0 0 1 5 20v-7.9H3.3a1 1 0 0 1-.7-1.7z"/></symbol><symbol id="nav-history" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M6.5 3h11A1.5 1.5 0 0 1 19 4.5v16.3a.6.6 0 0 1-.9.5L16 20l-2 1.3a.6.6 0 0 1-.6 0L12 20l-1.4 1.3a.6.6 0 0 1-.6 0L8 20l-2.1 1.3a.6.6 0 0 1-.9-.5V4.5A1.5 1.5 0 0 1 6.5 3zM8.5 8a.9.9 0 0 0 0 1.8h7a.9.9 0 0 0 0-1.8zm0 4.2a.9.9 0 0 0 0 1.8h7a.9.9 0 0 0 0-1.8z"/></symbol><symbol id="nav-wallet" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M5.5 4.5H17a1.3 1.3 0 0 1 1.3 1.3V7H20a1.5 1.5 0 0 1 1.5 1.5v9.5A2.5 2.5 0 0 1 19 20.5H6A3.5 3.5 0 0 1 2.5 17V7.5A3 3 0 0 1 5.5 4.5zM6 6.8a.9.9 0 0 0 0 1.8h12.3V6.8zm11.2 7.4a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></symbol><symbol id="nav-namecheck" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="5" width="18.4" height="14" rx="3.4" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="8.6" cy="10.6" r="2" fill="currentColor" stroke="none"/><path d="M5.6 16.2c.7-1.7 1.8-2.4 3-2.4s2.3.7 3 2.4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M14.4 10h4M14.4 13.6h3" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol><symbol id="nav-search" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.3" fill="none" stroke="currentColor" stroke-width="2.8"/><path d="M15.4 15.4 20.5 20.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol><symbol id="nav-user" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle fill="currentColor" stroke="none" cx="12" cy="7.6" r="4.4"/><path fill="currentColor" stroke="none" d="M4 20.2c0-3.8 3.6-6.2 8-6.2s8 2.4 8 6.2a.9.9 0 0 1-.9.9H4.9a.9.9 0 0 1-.9-.9z"/></symbol><symbol id="nav-close" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="3"/></symbol></defs></svg>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="pcaNavG" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" style="stop-color:var(--pca-lt,#6cc3ff)"/><stop offset=".55" style="stop-color:var(--pca-acc,#2f7bff)"/><stop offset="1" style="stop-color:#8F6BFF"/></linearGradient><symbol id="nav-home" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.6 12 4l8 6.6V18.8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path fill="none" style="stroke:var(--pca-cut,currentColor)" d="M9.6 20.8v-5a1 1 0 0 1 1-1h2.8a1 1 0 0 1 1 1v5"/></symbol><symbol id="nav-history" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16.5V5.5a2 2 0 0 1 2-2h7.5A1.5 1.5 0 0 1 19 5v10.5a4 4 0 0 1-4 4H6.5A2.5 2.5 0 0 1 4 17v-.5z"/><path fill="none" style="stroke:var(--pca-cut,currentColor)" d="M11.5 8h4.5M11.5 11.5h4.5"/></symbol><symbol id="nav-wallet" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.5" width="18" height="13" rx="3.2"/><path d="M5.6 6.5 15.4 4a1.5 1.5 0 0 1 1.9 1.5v1"/><path d="M21 12.2h-3.2a1.9 1.9 0 0 0 0 3.8H21"/><path d="M17.9 14.1h.01"/></symbol><symbol id="nav-namecheck" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3.2"/><circle fill="none" style="stroke:var(--pca-cut,currentColor)" cx="9" cy="10.6" r="2"/><path fill="none" style="stroke:var(--pca-cut,currentColor)" d="M5.9 16c.5-1.3 1.7-2 3.1-2s2.6.7 3.1 2M14.6 10.2h3.4M14.6 13.6h3.4"/></symbol><symbol id="nav-search" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.9"/><path d="M20 20l-4.2-4.2"/></symbol><symbol id="nav-user" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.2" r="3.9"/><path d="M4.8 20.2c.5-3.4 3.3-5.6 7.2-5.6s6.7 2.2 7.2 5.6z"/></symbol><symbol id="nav-close" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 6.6l10.8 10.8M17.4 6.6 6.6 17.4"/></symbol></defs></svg>
     <nav class="bottom-nav" id="bottom-nav" aria-label="Main navigation">
         <div class="nav-item active" id="btn-home" onclick="showPage('home')" role="button">
             <div class="nav-icon-wrap"><svg class="ui-icon"><use href="#nav-home"></use></svg></div>
@@ -7271,6 +7284,7 @@ return `
                             <h5>${escapeHtml(data.game)}</h5>
                             <p>${dateStr}</p>
                             ${orderTimelineMiniHTML(data.status)}
+                            ${window.pcaEtaLineHTML ? window.pcaEtaLineHTML(data) : ''}
                             ${successTimeLine}
                             ${orderIdLine}
                         </div>
@@ -9204,10 +9218,11 @@ setTimeout(go, 60);
 };
 })();
 </script>
-<!-- Order tracker: step-by-step status card, drops into the same slot as the notification, cannot be closed -->
+<!-- Order tracker: step-by-step status card, drops into the same slot as the notification, can be closed with the X (order keeps processing, result still pops up) -->
 <div id="order-tracker" class="pv-card pv-warn" role="status" aria-live="polite" aria-label="Order status">
     <span class="pv-ic" id="trk-ic"></span>
     <div class="pv-tx"><div class="pv-title" id="trk-title"></div><div class="pv-msg" id="trk-msg"></div></div>
+    <button type="button" class="pv-x" id="trk-x" aria-label="Close" onclick="window.pv2CloseTracker && window.pv2CloseTracker()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="pv-steps" id="trk-steps"></div>
 </div>
 
@@ -9287,7 +9302,7 @@ window.pv2Hide = hideToast;
 window.showToast = function (m, t, ti) { pv2Toast(m, t, ti); };
 (window.__pvToastQ || []).forEach(function (a) { pv2Toast(a[0], a[1], a[2]); });
 window.__pvToastQ = [];
-var K = { id: null, unsub: null, status: 'Pending', vis: false, timer: 0, swap: 0, key: null };
+var K = { id: null, unsub: null, status: 'Pending', vis: false, timer: 0, swap: 0, key: null, dismissed: null, data: null };
 var ST = {
 Pending:    { c: 'pv-warn',    i: 'clock',   t: 'Order Pending',    m: 'Your request is waiting for confirmation.' },
 Processing: { c: 'pv-info',    i: 'spin',    t: 'Order Processing', m: 'We are processing your order now.' },
@@ -9305,11 +9320,20 @@ return '<div class="pv-st done">' + dot('done') + '<span>Requested</span></div><
 '<div class="pv-st ' + d2 + '">' + dot(d2) + '<span>Processing</span></div><b class="pv-ln ' + l2 + '"></b>' +
 '<div class="pv-st ' + d3 + '">' + dot(d3) + '<span>' + (s === 'Fail' ? 'Failed' : 'Completed') + '</span></div>';
 }
+function etaSuffix() {
+if (!K.data || !window.pcaEtaText) return '';
+try { var t = window.pcaEtaText(K.data); if (t) return ' Est. ' + t + '.'; if (window.pcaEtaEnsure) window.pcaEtaEnsure(K.data); } catch (e) {}
+return '';
+}
+document.addEventListener('pca-eta', function () {
+var el = $('order-tracker'); if (!el || !el.classList.contains('show') || K.key === 'Success' || K.key === 'Fail') return;
+var st = ST[K.key]; if (st) $('trk-msg').textContent = st.m + etaSuffix();
+});
 function paintTracker(s) {
 var el = $('order-tracker'), st = ST[s] || ST.Pending; if (!el) return;
 el.className = 'pv-card ' + st.c;
 $('trk-title').textContent = st.t;
-$('trk-msg').textContent = st.m;
+$('trk-msg').textContent = st.m + etaSuffix();
 $('trk-steps').innerHTML = stepsHTML(s);
 setIcon($('trk-ic'), st.i);
 void el.offsetWidth;
@@ -9320,6 +9344,7 @@ setTimeout(function () { document.documentElement.style.setProperty('--pv-trk-h'
 }
 function showTracker(s) {
 var el = $('order-tracker'); if (!el) return;
+if (K.dismissed && K.dismissed === K.id) return;
 clearTimeout(K.swap);
 if (el.classList.contains('show')) {
 if (K.key === s) return;
@@ -9335,9 +9360,11 @@ document.documentElement.classList.remove('pv-trk');
 document.documentElement.style.setProperty('--pv-trk-h', '0px');
 }
 function stopTracking() { if (K.unsub) { try { K.unsub(); } catch (e) {} K.unsub = null; } clearTimeout(K.timer); }
+window.pv2CloseTracker = function () { if (K.id) K.dismissed = K.id; hideTracker(); };
 window.pv2TrackOrder = function (orderId, initial) {
 if (!orderId) return;
 stopTracking(); hideTracker();
+K.dismissed = null; K.data = initial || null;
 K.id = orderId; K.status = (initial && initial.status) || 'Pending';
 pv2Toast('Your order request has been sent.', 'success', 'Successfully');
 K.timer = setTimeout(function () {
@@ -9348,7 +9375,7 @@ if (K.status !== 'Success' && K.status !== 'Fail') showTracker(K.status);
 try {
 K.unsub = window.pcaWatchOrder(orderId, function (snap) {
 if (!snap.exists() || K.id !== orderId) return;
-var d = snap.data(); K.status = d.status || 'Pending';
+var d = snap.data(); K.status = d.status || 'Pending'; K.data = d;
 if (K.status === 'Success' || K.status === 'Fail') { window.pv2OrderFinal(K.status, d, orderId); return; }
 if (K.vis) showTracker(K.status);
 }, function (e) { console.error('Order tracker error:', e); });
@@ -11591,28 +11618,7 @@ document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e
 .cards-grid > .game-card,.cards-grid > .voucher-card,#voucher-games-grid > .voucher-card,#all-games-grid > .game-card{content-visibility:auto;contain-intrinsic-size:auto 170px}
 .voucher-card,.game-card{will-change:auto}
 </style>
-<script id="pca-perf-probe">
-(function(){try{
-var on=/[?&]perf=1/.test(location.search);try{if(on)localStorage.setItem('pca-perf','1');if(/[?&]perf=0/.test(location.search))localStorage.removeItem('pca-perf');on=on||localStorage.getItem('pca-perf')==='1'}catch(e){}
-if(!on)return;
-var box,rows=[],fps=0,frames=0,t0=performance.now(),lastEv='-';
-function mk(){box=document.createElement('pre');box.style.cssText='position:fixed;left:0;bottom:0;z-index:2147483646;margin:0;padding:4px 6px;max-width:100%;font:10px/1.25 monospace;color:#0f0;background:rgba(0,0,0,.78);pointer-events:none;white-space:pre-wrap;word-break:break-all';document.body.appendChild(box)}
-function nm(t){if(!t||!t.tagName)return'-';return t.tagName.toLowerCase()+(t.id?'#'+t.id:'')+(t.className&&typeof t.className==='string'?'.'+t.className.trim().split(/\s+/).slice(0,2).join('.'):'')}
-['click','touchstart'].forEach(function(e){document.addEventListener(e,function(ev){lastEv=e+' '+nm(ev.target)},{capture:true,passive:true})});
-function draw(){if(!box)return;box.textContent='FPS '+fps+'  DOM '+document.getElementsByTagName('*').length+'  ev: '+lastEv+'\n'+rows.slice(-9).join('\n')}
-(function f(n){frames++;if(n-t0>=1000){fps=frames;frames=0;t0=n;draw()}requestAnimationFrame(f)})(performance.now());
-function add(s){rows.push(s);if(rows.length>30)rows.shift();draw()}
-var ok=false;
-try{new PerformanceObserver(function(l){l.getEntries().forEach(function(e){if(e.duration<60)return;var sc=0,top=null;(e.scripts||[]).forEach(function(s){sc+=s.duration;if(!top||s.duration>top.duration)top=s});
-var sl=Math.max(0,e.startTime+e.duration-(e.styleAndLayoutStart||0));
-add(Math.round(e.duration)+'ms js:'+Math.round(sc)+' style+layout:'+Math.round(sl)+' pre:'+Math.round((e.renderStart||e.startTime)-e.startTime)+' blk:'+Math.round(e.blockingDuration||0)+' | '+(top?((top.invoker||top.type||'')+' '+(top.sourceFunctionName||'')+' @'+(top.sourceCharPosition||'')+' '+String(top.sourceURL||'').split('/').pop().slice(0,20)):'no-script')+' | after '+lastEv)})}).observe({type:'long-animation-frame',buffered:true});ok=true}catch(e){}
-if(!ok){try{new PerformanceObserver(function(l){l.getEntries().forEach(function(e){add('longtask '+Math.round(e.duration)+'ms | after '+lastEv)})}).observe({entryTypes:['longtask']})}catch(e){}}
-function start(){if(!document.body){setTimeout(start,50);return}mk();var gp='?';try{var cv=document.createElement('canvas'),gl=cv.getContext('webgl'),xe=gl&&gl.getExtension('WEBGL_debug_renderer_info');gp=xe?gl.getParameter(xe.UNMASKED_RENDERER_WEBGL):(gl?'webgl':'no-webgl')}catch(e){}
-add('GPU '+gp+' | dpr '+devicePixelRatio+' | cores '+(navigator.hardwareConcurrency||'?')+' | mem '+(navigator.deviceMemory||'?')+' | flat '+document.documentElement.classList.contains('pca-flat'));
-add('perf probe on ('+(ok?'LoAF':'longtask')+')  ?perf=0 to turn off')}
-start();
-}catch(e){}})();
-</script>
+
 <script id="pca-hn-swap-js">
 (function(){var h=document.documentElement,was=h.classList.contains('pca-inner'),t=0;
 new MutationObserver(function(){var n=h.classList.contains('pca-inner');if(n===was)return;was=n;
@@ -11626,5 +11632,249 @@ html body .rc-reg{flex:none;align-self:center;max-width:45%;padding:3px 10px;bor
 #name-check #nc-result{gap:8px}
 html body #name-check #nc-result .id-fail-card,html body #detail-id-status .id-fail-card{justify-content:center !important;align-items:center !important;padding:12px 14px !important;border-radius:14px !important;text-align:center !important;font-size:13.5px !important;font-weight:600 !important;color:#C0392B !important;background:rgba(192,57,43,.08) !important;border:1px solid rgba(192,57,43,.18) !important}
 </style>
+<style id="pca-final-frost">
+@layer pcaz{
+/* 1. No blur / filter / glow anywhere (main cause of lag on phones) */
+html:root body *:not(#pz1):not(#pz2),html:root body *::before,html:root body *::after{-webkit-backdrop-filter:none !important;backdrop-filter:none !important;will-change:auto !important}
+html:root body :is(.header-brand,.header-icons-group,.header-icon,.htabs,.htab,.pkg-type-tabs,.pkg-type-tab,.wtabs,.game-search-wrap,.game-search-input,.game-card,.voucher-card,.popular-card,.bullet-chat-wrapper,.notif-item,nav#bottom-nav,.modal-box,.history-card,.list-card):not(#pz1):not(#pz2){filter:none !important;text-shadow:none !important}
+
+/* 2. Frosted (solid translucent white, no blur, no heavy shadow) */
+html:root body :is(header#app-header .header-brand,header#app-header .header-icons-group,.bullet-chat-wrapper,.game-search-wrap,.game-card,.voucher-card,.popular-card,.package-card,.history-card,.list-card,.detail-form-card,.wallet-topup-row,.wtx-row,.payment-option,.profile-card):not(#pz1):not(#pz2){background:rgba(255,255,255,.80) !important;background-image:none !important;border:1px solid rgba(255,255,255,.95) !important;box-shadow:0 1px 3px rgba(40,60,130,.10) !important}
+html:root body .game-search-wrap{border-radius:999px !important;overflow:hidden}
+html:root body .game-search-input{background:transparent !important;background-image:none !important;border:0 !important;box-shadow:none !important;outline:0 !important}
+html:root body :is(.game-search-wrap,.game-search-input,.htabs,.pkg-type-tabs,.header-brand,.header-icons-group,.bullet-chat-wrapper,.game-card,.voucher-card,.popular-card)::before,
+html:root body :is(.game-search-wrap,.game-search-input,.htabs,.pkg-type-tabs,.header-brand,.header-icons-group,.bullet-chat-wrapper,.game-card,.voucher-card,.popular-card)::after{box-shadow:none !important;background-image:none !important}
+html:root body :is(.htabs,.pkg-type-tabs,.wtabs):not(#pz1)::before,html:root body :is(.htabs,.pkg-type-tabs,.wtabs):not(#pz1)::after,html:root body :is(.htab,.pkg-type-tab):not(#pz1)::before,html:root body :is(.htab,.pkg-type-tab):not(#pz1)::after{content:none !important;display:none !important}
+
+/* 3. Tabs: clearly different from the page background */
+html:root body :is(#home-tabs.htabs,.htabs,.pkg-type-tabs,.pay-type-tabs,.wtabs,.history-status-tabs){background:#fff !important;background-image:none !important;border:1.5px solid rgba(37,87,245,.22) !important;box-shadow:0 2px 8px rgba(37,87,245,.10) !important;border-radius:999px !important;padding:4px !important}
+html:root body :is(.htab,.pkg-type-tab,.pay-type-tab,.wtab,.history-status-tab):not(.active){background:transparent !important;box-shadow:none !important;border:0 !important;color:#2B3A63 !important;font-weight:600 !important}
+html:root body :is(.htab,.pkg-type-tab,.pay-type-tab,.wtab,.history-status-tab):not(.active) :is(.htab-t,span){color:#2B3A63 !important}
+html:root body :is(.htab,.pkg-type-tab,.pay-type-tab,.wtab,.history-status-tab).active{background:#2557F5 !important;background-image:none !important;color:#fff !important;border:0 !important;border-radius:999px !important;box-shadow:none !important}
+html:root body :is(.htab,.pkg-type-tab,.pay-type-tab,.wtab,.history-status-tab).active :is(.htab-t,span,svg,.ui-icon){color:#fff !important;stroke:#fff !important}
+
+/* 4. Notification boxes: round corners */
+html:root body #notif-page .notif-item:not(#pz1),html:root body #notif-detail .notif-item:not(#pz1),html:root body .notif-item:not(#pz1){border-radius:26px !important;background:rgba(255,255,255,.86) !important;background-image:none !important;border:1px solid rgba(255,255,255,.95) !important;box-shadow:0 1px 4px rgba(40,60,130,.10) !important;overflow:hidden}
+html:root body .notif-item.unread::before{top:16px !important;right:18px !important;left:auto !important;box-shadow:none !important}
+html:root body :is(#toast,.toast,.pca-toast,[id*="toast"]):not(#pz1){border-radius:22px !important}
+
+/* 5. Skeletons for anything that waits for data (static grey + one cheap opacity pulse) */
+@keyframes pcaPulse{0%,100%{opacity:1}50%{opacity:.55}}
+html:root body :is(.gsk,.game-card-img-wrap:not(.gsk-done),.pc-img-wrap:not(.gsk-done)):not(#pz1){background:#E2E8F5 !important;background-image:none !important;animation:none !important}
+html:root body .gsk-grid{animation:pcaPulse 1.4s ease-in-out infinite !important}
+html:root body :is(.gsk-tile,.gsk-pop,.gsk-vpop):not(#pz1){background:rgba(255,255,255,.80) !important;border:1px solid rgba(255,255,255,.95) !important;border-radius:18px !important;box-shadow:0 1px 3px rgba(40,60,130,.08) !important}
+html:root body :is(.gsk-img,.gsk-vpop .gsk-img):not(#pz1){border-radius:14px !important}
+html:root body .gsk-line:not(#pz1){border-radius:10px !important}
+/* region/provider tabs not loaded yet */
+html:root body :is([data-htab="game"] #home #home-prov-tabs,#voucher #voucher-prov-tabs):empty{display:block !important;height:50px !important;margin:10px 0 !important;position:relative;animation:pcaPulse 1.4s ease-in-out infinite !important}
+html:root body :is([data-htab="game"] #home #home-prov-tabs,#voucher #voucher-prov-tabs):empty::before{content:"" !important;display:block !important;position:absolute;inset:4px;border-radius:999px;background:#E2E8F5 !important}
+/* LIVE bar: text area skeleton until messages arrive */
+html:root body .bullet-chat-container:has(#bullet-chat-track:empty){position:relative}
+html:root body .bullet-chat-container:has(#bullet-chat-track:empty)::after{content:"";position:absolute;left:12px;top:50%;width:55%;height:12px;margin-top:-6px;border-radius:6px;background:#E2E8F5;animation:pcaPulse 1.4s ease-in-out infinite}
+/* games count badge */
+html:root body .games-count-badge:empty{display:inline-block !important;width:30px;height:18px;border-radius:9px;background:#E2E8F5 !important;vertical-align:middle}
+/* header logo not loaded yet */
+html:root body header#app-header .header-brand:has(#hb-logo[style*="hidden"]){position:relative}
+html:root body header#app-header .header-brand:has(#hb-logo[style*="hidden"])::after{content:"";position:absolute;left:22px;top:50%;width:90px;height:22px;margin-top:-11px;border-radius:11px;background:#E2E8F5;animation:pcaPulse 1.4s ease-in-out infinite}
+
+html:root body :is([data-htab="game"] #home #home-prov-tabs,#voucher #voucher-prov-tabs):empty{border:1px solid rgba(255,255,255,.95) !important;background:rgba(255,255,255,.80) !important;border-radius:999px !important;box-shadow:0 1px 3px rgba(40,60,130,.10) !important;padding:0 !important}
+html:root body nav#bottom-nav.bottom-nav::before{background:rgba(255,255,255,.94) !important;box-shadow:0 1px 6px rgba(40,60,130,.14) !important}
+
+/* order tracker: closable + ETA line in order list */
+html:root body #order-tracker .pv-x{flex:none;align-self:flex-start;width:24px !important;height:24px !important;margin:-2px -2px 0 0 !important;padding:0 !important;display:grid;place-items:center;border:0 !important;background:transparent !important;color:#6B7480 !important;border-radius:50% !important;cursor:pointer}
+html:root body #order-tracker.show .pv-x{pointer-events:auto !important}
+html:root body #order-tracker .pv-x:active{background:rgba(17,19,24,.08) !important}
+html:root body .hc-eta{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;margin:5px 0 0 !important;font-size:11.5px !important;line-height:1.3;color:#8A5A00 !important;font-weight:500}
+html:root body .hc-eta svg{flex:none;width:13px;height:13px;fill:none;stroke:#E59A00;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+html:root body .hc-eta .e-el{color:#7A808A;font-weight:400}
+html:root body .hc-eta.late{color:#B45309 !important}
+html:root body :is(#toast,#order-tracker){background:var(--pv-bg,#FFF5E6) !important;background-image:none !important}
+
+/* ===== wallet icon bigger ===== */
+html:root body nav.bottom-nav .nav-item-wallet .nav-icon-wrap-wallet{width:56px !important;height:56px !important;top:-26px !important;margin:0 0 0 -28px !important}
+html:root body nav.bottom-nav .nav-item-wallet .nav-icon-wrap-wallet .ui-icon{width:28px !important;height:28px !important}
+/* ===== catalog bar = header height (52px) ===== */
+html:root body #home-tabs.htabs{height:52px !important;min-height:0 !important;padding:3px !important;border-width:1px !important;box-sizing:border-box !important;align-items:stretch !important}
+html:root body #home-tabs .htab{height:44px !important;min-height:0 !important;padding:2px !important;gap:1px !important;justify-content:center !important}
+html:root body #home-tabs .htab-ic{width:22px !important;height:22px !important}
+html:root body #home-tabs .htab-ic :is(svg,.ui-icon){width:17px !important;height:17px !important}
+html:root body #home-tabs .htab-t{font-size:10px !important;line-height:1.1 !important}
+/* ===== game page: ID fields stacked ===== */
+html:root body #account-info-section .detail-form-card :is(#detail-ingame-id,#detail-server-id){width:100% !important}
+/* ===== Region Check redesign ===== */
+html:root body #name-check section.rg-banner{display:flex !important;align-items:center !important;gap:12px !important;margin:6px 0 14px !important;padding:18px 18px 18px 20px !important;border-radius:26px !important;width:auto !important;box-sizing:border-box !important;border:0 !important;background:linear-gradient(135deg,#2557F5 0%,#4C8DFF 100%) !important;color:#fff;position:relative;overflow:hidden}
+html:root body #name-check .rg-banner-tx{flex:1;min-width:0}
+html:root body #name-check #nc-fields:not([style*="none"]){display:flex !important;flex-direction:column !important;gap:0 !important;width:100% !important}
+html:root body #name-check #nc-fields .rg-rows{width:100% !important}
+html:root body #name-check .rg-eyebrow{margin:0 !important}
+html:root body #name-check .rg-eyebrow{display:inline-block;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.22);font-size:11px;font-weight:700;letter-spacing:.8px;color:#fff}
+html:root body #name-check .rg-title{margin:8px 0 4px !important;padding:0 !important;font-size:24px !important;font-weight:800 !important;line-height:1.1 !important;color:#fff !important}
+html:root body #name-check .rg-sub{margin:0 !important;font-size:12.5px !important;line-height:1.5 !important;color:rgba(255,255,255,.86) !important}
+html:root body #name-check .rg-banner-ic{flex:none;width:58px;height:58px;border-radius:20px;background:rgba(255,255,255,.2);display:grid;place-items:center}
+html:root body #name-check .rg-banner-ic .ui-icon{width:30px !important;height:30px !important;stroke:#fff !important;color:#fff !important}
+html:root body #name-check .rg-card{padding:16px !important;border-radius:26px !important;background:rgba(255,255,255,.92) !important;background-image:none !important;border:1px solid #fff !important;box-shadow:0 2px 10px rgba(40,60,130,.10) !important;display:flex;flex-direction:column;gap:14px}
+html:root body #name-check .rg-card .mlr-empty{margin:0;text-align:center;font-size:13px;color:#7A86A8}
+html:root body #name-check .rg-k{display:block;margin:0 0 6px;font-size:11.5px !important;font-weight:700 !important;letter-spacing:.6px;text-transform:uppercase;color:#5A6C99 !important}
+html:root body #name-check .mlr-game-row{margin:0 !important;padding:0 !important}
+html:root body #name-check #nc-game{width:100% !important;height:48px !important;padding:0 14px !important;border:0 !important;border-radius:16px !important;background:#F1F4FB !important;font-size:15px !important;font-weight:600 !important;color:#12214D !important;box-shadow:none !important}
+html:root body #name-check .rg-rows{border-radius:18px;background:#F1F4FB;overflow:hidden;margin-bottom:14px}
+html:root body #name-check .rg-row{display:flex;align-items:center;gap:10px;height:56px;margin:0 !important;padding:0 16px !important;cursor:text}
+html:root body #name-check #nc-server-wrap:not([style*="none"]){display:flex !important}
+html:root body #name-check .rg-row+.rg-row{border-top:1px solid #DFE5F4}
+html:root body #name-check .rg-row .rg-k{flex:none;width:76px;margin:0}
+html:root body #name-check .rg-row :is(input,select){flex:1;min-width:0;width:auto !important;height:100% !important;padding:0 !important;border:0 !important;border-radius:0 !important;background:transparent !important;box-shadow:none !important;outline:0 !important;font-size:18px !important;font-weight:700 !important;letter-spacing:.5px;font-variant-numeric:tabular-nums;color:#12214D !important}
+html:root body #name-check .rg-row input::placeholder{color:#B4BDD6;font-weight:500}
+html:root body #name-check .rg-row:focus-within{background:#E8EEFD}
+html:root body #name-check .rg-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:52px;border:0 !important;border-radius:16px !important;background:#2557F5 !important;background-image:none !important;color:#fff !important;font-size:15px;font-weight:700;box-shadow:none !important}
+html:root body #name-check .rg-btn:active{background:#1B45D6 !important}
+html:root body #name-check .rg-btn-ic{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.2)}
+html:root body #name-check .rg-btn-ic .ui-icon{width:15px !important;height:15px !important;stroke:#fff !important}
+html:root body #name-check .rg-note{margin:12px 0 0 !important;text-align:center;font-size:12px !important;color:#6B7AA3 !important}
+/* result */
+html:root body #name-check #nc-result{margin:0 !important;gap:10px}
+html:root body #name-check #nc-result .rc-card{position:relative;display:grid !important;grid-template-columns:54px 1fr;grid-template-areas:"av nm" "av rg";column-gap:12px;row-gap:5px;align-items:center;padding:14px !important;border-radius:20px !important;background:linear-gradient(135deg,#EEF3FF,#fff) !important;border:1px solid #D5E0FA !important;box-shadow:none !important}
+html:root body #name-check #nc-result .rc-av{grid-area:av;width:54px !important;height:54px !important;border-radius:18px !important;font-size:22px !important;background:linear-gradient(135deg,#2557F5,#4C8DFF) !important}
+html:root body #name-check #nc-result .rc-name{grid-area:nm;max-width:100%;padding-right:62px;font-size:17px !important;font-weight:800 !important;line-height:1.25 !important}
+html:root body #name-check #nc-result .rc-reg{grid-area:rg;justify-self:start;max-width:100% !important;padding:4px 12px !important;font-size:12px !important;background:#fff !important;border:1px solid #D5E0FA}
+html:root body #name-check #nc-result .rc-reg::before{content:"Region \00b7  ";font-weight:500;color:#7A86A8}
+html:root body #name-check #nc-result .rc-card::after{content:"\2713  Found";position:absolute;top:12px;right:12px;padding:3px 9px;border-radius:999px;background:#E3F8EE;color:#15803D;font-size:11px;font-weight:700}
+html:root body #name-check #nc-result .nc-clear-row{justify-content:flex-end}
+html:root body #name-check #nc-result .nc-clear-btn{background:#F1F4FB !important;border:0 !important;box-shadow:none !important;color:#2557F5 !important}
+html:root body #name-check #nc-result .id-fail-card{padding:14px !important;border-radius:18px !important;background:#FFEFEF !important;border:1px solid #F8D0D0 !important;box-shadow:none !important;color:#C0392B !important}
+/* 6. Cheaper rendering of long lists */
+html:root body :is(.game-card,.voucher-card,.popular-card,.history-card,.notif-item){transition:none !important;contain:layout style}
+html:root body :is(.game-list,.cards-grid)>:is(.game-card,.voucher-card){content-visibility:auto;contain-intrinsic-size:auto 170px}
+}
+</style>
+<style id="pca-v2">
+@layer pcaV2{
+:root{--v2f:linear-gradient(160deg,rgba(255,255,255,.90),rgba(255,255,255,.66));--v2in:linear-gradient(180deg,rgba(236,241,252,.95),rgba(246,249,255,.9));--v2b:rgba(255,255,255,.96);--v2s:0 10px 24px -16px rgba(30,50,110,.38),inset 0 1.5px 0 #fff,inset 0 -1px 0 rgba(255,255,255,.55);--v2ins:inset 0 2px 5px rgba(30,50,110,.09),inset 0 -1px 0 #fff}
+
+/* ===== wallet icon bigger (+ matching notch in the bar) ===== */
+html body nav#bottom-nav .nav-item-wallet .nav-icon-wrap-wallet{width:66px !important;height:66px !important;top:-30px !important;margin:0 0 0 -33px !important}
+html body nav#bottom-nav .nav-item-wallet .nav-icon-wrap-wallet .ui-icon{width:34px !important;height:34px !important}
+html body nav#bottom-nav::before{-webkit-mask:radial-gradient(circle 40px at 50% 3px,transparent 39px,#000 39.7px) !important;mask:radial-gradient(circle 40px at 50% 3px,transparent 39px,#000 39.7px) !important}
+html body nav#bottom-nav::after{top:-37px !important;width:80px !important;height:80px !important;margin:0 0 0 -40px !important;clip-path:inset(37px 0 0 0) !important;-webkit-mask:none !important;mask:none !important}
+
+/* ===== catalog bar: header-sized, a bit smaller ===== */
+html body #home-tabs.htabs{height:48px !important;min-height:0 !important;padding:3px !important;border-radius:999px !important;box-sizing:border-box !important;align-items:stretch !important}
+html body #home-tabs .htab{height:42px !important;min-height:0 !important;padding:0 !important;gap:0 !important;border-radius:999px !important;justify-content:center !important}
+html body #home-tabs .htab-ic{width:20px !important;height:20px !important}
+html body #home-tabs .htab-ic :is(svg,.ui-icon){width:15px !important;height:15px !important}
+html body #home-tabs .htab-t{font-size:9.5px !important;line-height:1.1 !important}
+html body .htabs-wrap{padding-top:2px !important;padding-bottom:2px !important;margin-bottom:6px !important}
+
+/* ===== soft solid glass + round corners ===== */
+html body :is(.detail-form-card,.rg-card,.history-card,.list-card,.payment-option,.wallet-topup-row,.wtx-row,.notif-item,.bullet-chat-wrapper,.qty-stepper,.game-desc-card,.wallet-pay-info-card,.google-account-card,.upload-shot-box,.pca-fl,#pca-pill){background:var(--v2f) !important;background-image:var(--v2f) !important;border:1px solid var(--v2b) !important;box-shadow:var(--v2s) !important}
+html body :is(.detail-form-card,.rg-card,.game-desc-card,.wallet-pay-info-card,.google-account-card){border-radius:28px !important}
+html body :is(.history-card,.list-card,.payment-option,.wallet-topup-row,.wtx-row,.notif-item,.qty-stepper,.upload-shot-box){border-radius:24px !important}
+html body :is(.game-card,.voucher-card,.popular-card,.game-row){background:var(--v2f) !important;border:1px solid var(--v2b) !important;box-shadow:var(--v2s) !important;border-radius:22px !important}
+html body :is(.game-card-img-wrap,.voucher-card-stack,.game-row .game-card-img-wrap){border-radius:17px !important}
+html body #detail-package-list .package-card{background:var(--v2f) !important;border:1px solid var(--v2b) !important;box-shadow:var(--v2s) !important;border-radius:24px !important}
+html body #detail-package-list .package-card.selected{border-color:var(--pca-acc,#2557F5) !important;box-shadow:0 0 0 1.5px var(--pca-acc,#2557F5),var(--v2s) !important}
+html body .modal-box{border-radius:30px 30px 0 0 !important;border:1px solid var(--v2b) !important;background:linear-gradient(165deg,rgba(255,255,255,.97),rgba(244,247,255,.95)) !important}
+html body :is(.btn,.btn-primary,.confirm-id-btn,.wallet-topup-btn,.pc-topup-btn,.load-more-games-btn,.profile-hero-edit-btn){border-radius:999px !important}
+html body :is(.pkg-type-tabs,.pay-type-tabs,.history-status-tabs,.wtabs){border-radius:999px !important;background:var(--v2f) !important;border:1px solid var(--v2b) !important;box-shadow:var(--v2s) !important}
+html body :is(.pkg-type-tab,.pay-type-tab,.history-status-tab,.wtab){border-radius:999px !important}
+html body .game-search-wrap{background:var(--v2f) !important;border:1px solid var(--v2b) !important;box-shadow:var(--v2s) !important;border-radius:999px !important}
+
+/* ===== game page: ID inputs stacked (top / bottom) ===== */
+html body #account-info-section .detail-form-card>div:first-child{display:flex !important;flex-direction:column !important;flex-wrap:nowrap !important;gap:12px !important;width:100% !important}
+html body #account-info-section .detail-form-card>div:first-child>div,html body #account-info-section #detail-server-id-wrap{display:block !important;flex:0 0 auto !important;width:100% !important;max-width:100% !important;min-width:0 !important}
+html body #account-info-section #detail-server-id-wrap[style*="none"]{display:none !important}
+html body #account-info-section .detail-form-card label{display:block !important;margin:0 0 6px 14px !important;font-size:12px !important;font-weight:700 !important;color:#475467 !important}
+html body #account-info-section .detail-form-card :is(input[type=text],input:not([type]),select,.pcs-t){display:block !important;width:100% !important;max-width:100% !important;height:50px !important;min-height:0 !important;line-height:50px !important;padding:0 20px !important;border-radius:999px !important;border:1px solid var(--v2b) !important;background:var(--v2in) !important;box-shadow:var(--v2ins),0 0 0 1px rgba(37,87,245,.10) !important;font-size:15px !important;font-weight:600 !important;box-sizing:border-box !important}
+html body #account-info-section .detail-form-card :is(input,select,.pcs-t):focus{box-shadow:0 0 0 3px rgba(37,87,245,.18),var(--v2ins) !important;border-color:var(--pca-acc,#2557F5) !important}
+
+/* ===== Region Check: new compact design ===== */
+html body #name-check{padding-top:2px !important}
+html body #name-check .rg2-head{display:flex;align-items:center;gap:12px;margin:14px 4px 12px}
+html body #name-check .rg2-ic{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#5B8CFF,var(--pca-acc,#2557F5));box-shadow:0 8px 16px -8px rgba(37,87,245,.7),inset 0 1px 0 rgba(255,255,255,.5)}
+html body #name-check .rg2-ic .ui-icon{width:21px !important;height:21px !important;stroke:#fff !important;color:#fff !important;filter:none !important}
+html body #name-check .rg2-tx{min-width:0}
+html body #name-check .rg-title{margin:0 !important;padding:0 !important;font-size:17px !important;font-weight:800 !important;line-height:1.2 !important;color:#0F172A !important}
+html body #name-check .rg-sub{margin:2px 0 0 !important;font-size:12px !important;line-height:1.4 !important;color:#64748B !important}
+html body #name-check .rg-card{display:flex !important;flex-direction:column !important;gap:12px !important;padding:14px !important}
+html body #name-check .rg-card .mlr-empty{margin:0 !important;text-align:center;font-size:12.5px;color:#7A86A8}
+html body #name-check .mlr-game-row{margin:0 !important;padding:0 !important}
+html body #name-check .rg-k{display:block;margin:0 0 6px 14px;font-size:11px !important;font-weight:700 !important;letter-spacing:.4px;text-transform:uppercase;color:#5A6C99 !important}
+html body #name-check #nc-game{display:block !important;width:100% !important;height:48px !important;padding:0 20px !important;border-radius:999px !important;border:1px solid var(--v2b) !important;background:var(--v2in) !important;box-shadow:var(--v2ins),0 0 0 1px rgba(37,87,245,.10) !important;font-size:14.5px !important;font-weight:700 !important;color:#12214D !important}
+html body #name-check #nc-fields:not([style*="none"]){display:flex !important;flex-direction:column !important;gap:12px !important}
+html body #name-check .rg-rows{display:flex !important;flex-direction:column !important;gap:10px !important;margin:0 !important;background:none !important;border-radius:0 !important;overflow:visible !important}
+html body #name-check .rg-row{display:flex !important;align-items:center !important;gap:10px !important;height:50px !important;margin:0 !important;padding:0 20px !important;border:1px solid var(--v2b) !important;border-radius:999px !important;background:var(--v2in) !important;box-shadow:var(--v2ins),0 0 0 1px rgba(37,87,245,.10) !important}
+html body #name-check .rg-row[style*="none"]{display:none !important}
+html body #name-check .rg-row+.rg-row{border-top:1px solid var(--v2b) !important}
+html body #name-check .rg-row .rg-k{flex:none;width:68px !important;margin:0 !important}
+html body #name-check .rg-row :is(input,select){flex:1 !important;min-width:0 !important;width:auto !important;height:100% !important;padding:0 !important;border:0 !important;border-radius:0 !important;background:transparent !important;box-shadow:none !important;outline:0 !important;font-size:16px !important;font-weight:700 !important;color:#0F172A !important}
+html body #name-check .rg-row:focus-within{box-shadow:0 0 0 3px rgba(37,87,245,.18),var(--v2ins) !important;border-color:var(--pca-acc,#2557F5) !important}
+html body #name-check .rg-btn{display:flex !important;align-items:center;justify-content:center;gap:8px;width:100%;height:48px !important;border:1px solid rgba(255,255,255,.5) !important;border-radius:999px !important;background:linear-gradient(160deg,#5B8CFF,var(--pca-acc,#2557F5)) !important;color:#fff !important;font-size:14px !important;font-weight:700 !important;box-shadow:0 10px 20px -10px rgba(37,87,245,.75),inset 0 1px 0 rgba(255,255,255,.45) !important}
+html body #name-check .rg-btn-ic{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.22)}
+html body #name-check .rg-btn-ic .ui-icon{width:13px !important;height:13px !important;stroke:#fff !important}
+html body #name-check #nc-result{margin:0 !important;display:flex;flex-direction:column;gap:10px}
+html body #name-check #nc-result[style*="none"]{display:none !important}
+html body #name-check #nc-result .rc-card{position:relative !important;display:grid !important;grid-template-columns:44px 1fr !important;grid-template-areas:"av nm" "av rg" !important;column-gap:12px !important;row-gap:4px !important;align-items:center !important;padding:12px 14px !important;border-radius:24px !important;background:linear-gradient(160deg,rgba(238,243,255,.95),rgba(255,255,255,.8)) !important;border:1px solid var(--v2b) !important;box-shadow:var(--v2s) !important}
+html body #name-check #nc-result .rc-card::after{content:"\2713 Found" !important;position:absolute !important;top:10px !important;right:12px !important;padding:2px 9px !important;border-radius:999px !important;background:#E3F8EE !important;color:#15803D !important;font-size:10.5px !important;font-weight:700 !important}
+html body #name-check #nc-result .rc-av{grid-area:av !important;width:44px !important;height:44px !important;border-radius:50% !important;font-size:18px !important;display:grid !important;place-items:center !important;color:#fff !important;background:linear-gradient(145deg,#5B8CFF,var(--pca-acc,#2557F5)) !important}
+html body #name-check #nc-result .rc-name{grid-area:nm !important;max-width:100%;padding-right:60px !important;font-size:15px !important;font-weight:800 !important;line-height:1.25 !important;color:#0F172A !important}
+html body #name-check #nc-result .rc-reg{grid-area:rg !important;justify-self:start !important;padding:3px 12px !important;border-radius:999px !important;font-size:11.5px !important;font-weight:600 !important;background:#fff !important;border:1px solid #D5E0FA !important;color:#1D4ED8 !important}
+html body #name-check #nc-result .rc-reg::before{content:"Region \00b7  " !important;font-weight:500 !important;color:#7A86A8 !important}
+html body #name-check #nc-result .id-fail-card{padding:12px 16px !important;border-radius:22px !important;background:#FFEFEF !important;border:1px solid #F8D0D0 !important;box-shadow:none !important;color:#C0392B !important;font-size:13px !important}
+html body #name-check .rg-note{margin:10px 6px 0 !important;text-align:center;font-size:11.5px !important;color:#6B7AA3 !important}
+}
+</style>
+<script id="pca-final-frost-js">
+(function(){try{localStorage.removeItem('pca-perf')}catch(e){}
+function set(i){try{if(i.decoding!=='async')i.decoding='async';if(!i.hasAttribute('loading')&&!i.closest('header,nav'))i.loading='lazy'}catch(e){}}
+function all(r){if(r.querySelectorAll)r.querySelectorAll('img').forEach(set)}
+all(document);
+var q=[],t=0;
+new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)q.push(n)})});
+if(!t)t=setTimeout(function(){t=0;var a=q;q=[];a.forEach(function(n){if(n.tagName==='IMG')set(n);else all(n)})},60)}).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+
+<script id="pca-eta-js">
+(function(){
+var URL='https://api.g2bulk.com/v1/games/eta',cache={},busy={},fail={};
+function code(d){return String((d&&(d.g2bulkGameCode||d.gameCode))||'').trim()}
+function ms(t){try{return t&&t.toMillis?t.toMillis():(typeof t==='number'?t:0)}catch(e){return 0}}
+function isOpen(d){var s=d&&d.status;return !(s==='Success'||s==='Completed'||s==='Fail'||s==='Rejected')}
+function fmtSec(sec){sec=Math.max(0,Math.round(sec));if(sec<60)return sec+'s';var m=Math.round(sec/60);if(m<60)return m+' min';var h=Math.floor(m/60);return h+'h '+(m%60)+'m'}
+/* median time of this game's earlier completed orders (works even when the API gives nothing) */
+function localEta(d){
+var list=window.__hist||[],name=d&&d.game,a=[];
+for(var i=0;i<list.length;i++){var o=list[i];if(!o||o.status!=='Success'||o.game!==name)continue;
+var t=ms(o.timestamp),c=ms(o.confirmedAt);if(t&&c&&c>t&&c-t<6*3600e3)a.push((c-t)/1000)}
+if(!a.length)return null;a.sort(function(x,y){return x-y});
+var med=a[Math.floor(a.length/2)];return{seconds:med,display:'about '+fmtSec(med)}}
+function eta(d){var c=code(d).toLowerCase();var e=c&&cache[c];if(e)return e;return localEta(d)}
+window.pcaEtaText=function(d){var e=eta(d);return e?e.display:''};
+window.pcaEtaEnsure=function(d){
+var c=code(d).toLowerCase();if(!c||cache[c]||busy[c]||(fail[c]&&Date.now()-fail[c]<6e5))return;
+busy[c]=1;
+fetch(URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({game:code(d)})})
+.then(function(r){return r.ok?r.json():Promise.reject(r.status)})
+.then(function(j){var t=j&&j.estimated_time;if(!t||!(t.display||t.median_seconds))throw 0;
+cache[c]={seconds:Number(t.median_seconds)||0,display:String(t.display||fmtSec(t.median_seconds)).replace(/^./,function(x){return x.toLowerCase()})}})
+.catch(function(){fail[c]=Date.now()})
+.then(function(){busy[c]=0;document.dispatchEvent(new Event('pca-eta'));paint()})};
+var CLK='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4.5l3 1.8"/></svg>';
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function body(d,t0){
+var e=eta(d),el=t0?(Date.now()-t0)/1000:0,late=!!(e&&e.seconds&&el>e.seconds*1.5);
+var est=e?(late?'Taking longer than usual':'Est. '+e.display):'Estimating time\u2026';
+var w=t0?' <span class="e-el">\u00b7 waiting '+(el<60?'<1 min':fmtSec(el))+'</span>':'';
+return{html:CLK+'<span class="e-t">'+esc(est)+'</span>'+w,late:late}}
+window.pcaEtaLineHTML=function(d){
+if(!isOpen(d))return '';window.pcaEtaEnsure(d);
+var t0=ms(d.timestamp),b=body(d,t0);
+return '<p class="hc-eta'+(b.late?' late':'')+'" data-code="'+esc(code(d))+'" data-game="'+esc(d.game)+'" data-ts="'+t0+'">'+b.html+'</p>'};
+function paint(){
+var n=document.querySelectorAll('.hc-eta');if(!n.length)return;
+n.forEach(function(p){var d={g2bulkGameCode:p.dataset.code,game:p.dataset.game},t0=+p.dataset.ts||0,b=body(d,t0);
+p.innerHTML=b.html;p.classList.toggle('late',b.late)})}
+setInterval(function(){if(!document.hidden)paint()},20000);
+})();
+</script>
 </body>
 </html>
