@@ -1432,7 +1432,7 @@ var s=document.createElement('style');s.id='pca-cls-style';s.textContent=c;docum
             <button id="install-app-btn" class="hdr-install" type="button" onclick="installApp()" aria-label="App ကို Download လုပ်ပါ" title="App ကို Download လုပ်ပါ" style="display:none;"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg><span>Get App</span></button>
             <div class="header-icon header-menu-btn" id="sys-hdr-btn" role="button" aria-label="Device status" aria-expanded="false" style="margin-right:6px"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px"><rect x="2" y="7" width="17" height="10" rx="2.5"/><path d="M22 11v2"/><rect id="sys-hdr-fill" x="4.5" y="9.5" width="12" height="5" rx="1" fill="#fff" stroke="none"/></svg></div>
             <div class="header-icon header-menu-btn" id="notif-header-btn" onclick="openNotificationsPage()" role="button" aria-label="Inbox">
-                <svg class="ui-icon"><use href="#icon-inbox"></use></svg>
+                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
                 <span class="notif-badge" id="notif-badge-header"></span>
             </div>
             <button type="button" id="tg-hdr-btn" class="tg-hdr" hidden aria-label="Telegram ချိတ်ဆက်ထားပါတယ်" aria-expanded="false" aria-controls="tg-hdr-panel">
@@ -1555,7 +1555,6 @@ var s=document.createElement('style');s.id='pca-cls-style';s.textContent=c;docum
                 </div>
                 <div class="wbc2-actions">
                     <button class="btn wallet-topup-btn" onclick="openWalletTopupModal()">
-                        <span class="wallet-topup-btn-icon"><svg class="ui-icon"><use href="#icon-plus"></use></svg></span>
                         Deposit
                     </button>
                     <button type="button" class="btn wbc2-hist" onclick="setWalletTab('txn', true)">Transactions</button>
@@ -11860,6 +11859,105 @@ html body #name-check #nc-result .rc-reg{grid-area:rg !important;justify-self:st
 html body #name-check #nc-result .rc-reg::before{content:"Region \00b7  " !important;font-weight:500 !important;color:#7A86A8 !important}
 html body #name-check #nc-result .id-fail-card{padding:12px 16px !important;border-radius:22px !important;background:#FFEFEF !important;border:1px solid #F8D0D0 !important;box-shadow:none !important;color:#C0392B !important;font-size:13px !important}
 html body #name-check .rg-note{margin:10px 6px 0 !important;text-align:center;font-size:11.5px !important;color:#6B7AA3 !important}
+}
+</style>
+<style id="pca-v3">
+@layer pcaV2{
+/* ===== 1. Wallet card: smaller, lighter balance, no circle by Deposit ===== */
+html body #wallet .wallet-topup-btn-icon{display:none !important}
+html body #wallet .wallet-balance-card.wbc2{padding:12px 14px 13px !important;border-radius:18px !important;margin:0 0 12px !important}
+html body #wallet .wbc2 .wbc2-top{gap:10px !important;margin:0 0 8px !important}
+html body #wallet .wbc2 .wbc2-ic{width:32px !important;height:32px !important;border-radius:10px !important}
+html body #wallet .wbc2 .wbc2-ic :is(svg,.ui-icon){width:17px !important;height:17px !important}
+html body #wallet .wbc2 .wbc2-tag{font-size:13px !important;font-weight:500 !important}
+html body #wallet .wbc2 .wallet-balance-label{font-size:11px !important}
+html body #wallet .wbc2 .wbc2-eye{width:32px !important;height:32px !important}
+html body #wallet .wbc2 .wbc2-eye svg{width:16px !important;height:16px !important}
+html body #wallet .wbc2 .wbc2-amt-row{margin:0 0 12px !important}
+html body #wallet .wbc2 .wallet-balance-amount{font-size:20px !important;font-weight:500 !important;letter-spacing:0 !important;line-height:1.25 !important}
+html body #wallet .wbc2 .wbc2-actions{gap:8px !important}
+html body #wallet .wbc2 .wbc2-actions .btn{min-height:38px !important;font-size:13px !important;font-weight:500 !important;border-radius:12px !important}
+html body #wallet .wbc2 .wallet-min-hint{margin:8px 0 0 !important;font-size:11px !important}
+
+/* ===== 2. Profile tab icons: solid colored rounded squares + white glyph (G2Bulk style) ===== */
+html body #profile .pt-ic{width:38px !important;height:38px !important;border-radius:12px !important;background:#1877F2 !important;border:0 !important;box-shadow:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+html body #profile .pt-ic :is(svg,.ui-icon,.svg-icon){width:21px !important;height:21px !important;stroke:#fff !important;color:#fff !important;stroke-width:1.9 !important;filter:none !important;opacity:1 !important}
+html body #profile .pt-ic[data-ic="haptic"]{background:#6366F1 !important}
+html body #profile .pt-ic[data-ic="bell"]{background:#A855F7 !important}
+html body #profile .pt-ic[data-ic="search"]{background:#06B6D4 !important}
+html body #profile .pt-ic[data-ic="history"]{background:#FF9F0A !important}
+html body #profile .pt-ic[data-ic="help"]{background:#22C55E !important}
+html body #profile .pt-ic[data-ic="shield"]{background:#14B8A6 !important}
+html body #profile .lang-toggle-btn{width:38px !important;height:38px !important}
+html body #profile .social-link-icon{width:38px !important;height:38px !important;border-radius:12px !important;background:#E7F3FF !important;border:0 !important;box-shadow:none !important}
+html body #profile .social-link-icon :is(svg,.ui-icon){stroke:#1877F2 !important;color:#1877F2 !important;opacity:1 !important}
+
+/* ===== 3. Faint icons made clearly visible ===== */
+html body :is(.upload-shot-box) .upload-shot-icon{width:48px !important;height:48px !important;border-radius:14px !important;background:#1877F2 !important;border:0 !important;box-shadow:0 6px 14px -6px rgba(24,119,242,.6) !important;opacity:1 !important;display:grid !important;place-items:center !important;overflow:visible !important}
+html body :is(.upload-shot-box) .upload-shot-icon :is(svg,.ui-icon){width:26px !important;height:26px !important;stroke:#fff !important;color:#fff !important;opacity:1 !important;filter:none !important}
+html body .pay-type-tab .ptab-ic{width:34px !important;height:34px !important;border-radius:50% !important;background:#E7F3FF !important;border:0 !important;box-shadow:none !important;display:grid !important;place-items:center !important;opacity:1 !important}
+html body .pay-type-tab .ptab-ic :is(svg,.ui-icon){width:19px !important;height:19px !important;stroke:#1877F2 !important;color:#1877F2 !important;opacity:1 !important;filter:none !important}
+html body .pay-type-tab.active .ptab-ic{background:#fff !important}
+html body .pay-type-tab.active .ptab-ic :is(svg,.ui-icon){stroke:#1877F2 !important;color:#1877F2 !important}
+
+/* ===== 4. Catalog bar icons a little bigger ===== */
+html body #home-tabs.htabs{height:52px !important}
+html body #home-tabs .htab{height:46px !important}
+html body #home-tabs .htab-ic{width:26px !important;height:26px !important}
+html body #home-tabs .htab-ic :is(svg,.ui-icon){width:20px !important;height:20px !important}
+
+/* ===== 5. Step bar (Account ID / Package / Pay): lower + Facebook-style ===== */
+html body #pca-steps.pca-steps-v2{display:flex !important;align-items:center !important;justify-content:space-between !important;gap:0 !important;margin:18px 0 14px !important;padding:10px 14px !important;background:#fff !important;border:1px solid #DADDE1 !important;border-radius:12px !important;box-shadow:0 1px 2px rgba(0,0,0,.08) !important}
+html body #pca-steps.pca-steps-v2 .ps{flex:none !important;width:auto !important;flex-direction:row !important;align-items:center !important;gap:7px !important;color:#65676B !important;font-size:12.5px !important;font-weight:500 !important}
+html body #pca-steps.pca-steps-v2 .ps b{width:28px !important;height:28px !important;background:#E4E6EB !important;color:#65676B !important;transform:none !important;box-shadow:none !important}
+html body #pca-steps.pca-steps-v2 .ps svg{width:15px !important;height:15px !important}
+html body #pca-steps.pca-steps-v2 .ps.on{color:#1877F2 !important}
+html body #pca-steps.pca-steps-v2 .ps.on b{background:#1877F2 !important;color:#fff !important;transform:none !important;box-shadow:0 0 0 3px #E7F3FF !important}
+html body #pca-steps.pca-steps-v2 .ps.ok{color:#31A24C !important}
+html body #pca-steps.pca-steps-v2 .ps.ok b{background:#31A24C !important;color:#fff !important;box-shadow:none !important}
+html body #pca-steps.pca-steps-v2 .pl{flex:1 1 0 !important;min-width:8px !important;height:2px !important;margin:0 8px !important;background:#E4E6EB !important}
+html body #pca-steps.pca-steps-v2 .pl u{background:linear-gradient(90deg,#31A24C,#1877F2) !important}
+
+/* ===== 6. Name check result: Facebook-style card (name + verified badge + region) ===== */
+html body .rc-card,html body #name-check #nc-result .rc-card,html:root body #name-check #nc-result .rc-card{position:relative !important;display:grid !important;grid-template-columns:46px 1fr !important;grid-template-areas:"av nm" "av rg" !important;column-gap:12px !important;row-gap:4px !important;align-items:center !important;padding:12px 14px !important;border-radius:12px !important;background:#fff !important;border:1px solid #DADDE1 !important;box-shadow:0 1px 2px rgba(0,0,0,.1) !important}
+html body .rc-card::after,html body #name-check #nc-result .rc-card::after,html:root body #name-check #nc-result .rc-card::after{content:none !important;display:none !important}
+html body .rc-av,html body #name-check #nc-result .rc-av{grid-area:av !important;width:46px !important;height:46px !important;border-radius:50% !important;display:grid !important;place-items:center !important;background:linear-gradient(145deg,#4599FF,#1877F2) !important;color:#fff !important;font-size:19px !important;font-weight:500 !important;box-shadow:none !important}
+html body .rc-name,html body #name-check #nc-result .rc-name{grid-area:nm !important;display:block !important;max-width:100% !important;padding:0 !important;font-size:15.5px !important;font-weight:600 !important;line-height:1.3 !important;color:#050505 !important;white-space:normal !important;word-break:break-word !important}
+html body .rc-name::after,html body #name-check #nc-result .rc-name::after{content:"" !important;display:inline-block !important;width:16px !important;height:16px !important;margin:0 0 -3px 6px !important;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='12' r='11' fill='%231877F2'/><path d='M7 12.5l3.2 3.2L17 8.8' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/contain no-repeat !important}
+html body .rc-reg,html body #name-check #nc-result .rc-reg{grid-area:rg !important;justify-self:start !important;padding:2px 10px !important;border-radius:999px !important;background:#E7F3FF !important;color:#1877F2 !important;border:0 !important;font-size:12px !important;font-weight:500 !important;text-transform:capitalize !important}
+html body .rc-reg::before,html body #name-check #nc-result .rc-reg::before{content:"Region \00b7  " !important;color:#65676B !important;font-weight:400 !important}
+
+/* ===== 7. Game name grid: bright light blue, Facebook-style ===== */
+html body :is(.game-card,.voucher-card){background:linear-gradient(180deg,#EAF4FF,#DCEBFF) !important;border:1px solid #A8CCFF !important;box-shadow:0 1px 2px rgba(24,119,242,.18) !important;border-radius:14px !important}
+html body :is(.game-card,.voucher-card,.popular-card) :is(.game-card-name,.voucher-card-name){background:#CFE5FF !important;background-image:none !important;border:1px solid #9CC6FF !important;color:#0B3FA8 !important;font-weight:500 !important}
+
+/* ===== 8. Header icon pill (battery + inbox): flat Facebook-style circles, clear outline icons ===== */
+html body header#app-header .header-icons-group{background:#fff !important;border:1px solid #DADDE1 !important;box-shadow:0 1px 2px rgba(0,0,0,.08) !important}
+html body header#app-header .header-icon.header-menu-btn{background:#E4E6EB !important;background-image:none !important;border:0 !important;box-shadow:none !important}
+html body header#app-header .header-icon.header-menu-btn:active{background:#D8DADF !important}
+html body header#app-header .header-icon.header-menu-btn :is(svg,.ui-icon){width:22px !important;height:22px !important;stroke:#1C1E21 !important;color:#1C1E21 !important;fill:none !important;stroke-width:1.9 !important;stroke-linecap:round !important;stroke-linejoin:round !important;opacity:1 !important;filter:none !important}
+html body header#app-header .header-icon #sys-hdr-fill{fill:#31A24C !important;stroke:none !important}
+}
+</style>
+<style id="pca-v4">
+@layer pcaTG{
+/* ===== Header pill icons: clear outline icons (beats the solid-glyph rule) ===== */
+html body header#app-header .header-icon.header-menu-btn :is(svg,.ui-icon){width:22px !important;height:22px !important;stroke:#1C1E21 !important;color:#1C1E21 !important;fill:none !important;stroke-width:1.9 !important;stroke-linecap:round !important;stroke-linejoin:round !important;opacity:1 !important;filter:none !important}
+html body header#app-header .header-icon #sys-hdr-fill{fill:#31A24C !important;stroke:none !important}
+
+/* ===== Bottom nav: flat Facebook-style bar (no glass, no notch, no seam lines) ===== */
+html body nav#bottom-nav.bottom-nav{position:fixed !important;left:0 !important;right:0 !important;bottom:0 !important;margin:0 !important;width:100% !important;max-width:none !important;height:calc(58px + env(safe-area-inset-bottom,0px)) !important;padding:0 4px env(safe-area-inset-bottom,0px) !important;border:0 !important;border-top:1px solid #CED0D4 !important;border-radius:0 !important;background:#fff !important;box-shadow:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;filter:none !important;grid-template-columns:repeat(5,minmax(0,1fr)) !important;align-items:stretch !important}
+html body nav#bottom-nav.bottom-nav::before,html body nav#bottom-nav.bottom-nav::after{display:none !important;content:none !important}
+html body nav#bottom-nav.bottom-nav #pcaux-ind,html body nav#bottom-nav.bottom-nav .pcaux-ind{display:none !important}
+html body nav#bottom-nav.bottom-nav .nav-item{margin:0 !important;padding:6px 0 4px !important;border-radius:0 !important;background:transparent !important;color:#65676B !important;justify-content:center !important;gap:2px !important}
+html body nav#bottom-nav.bottom-nav .nav-item.active:not(.nav-item-wallet){background:transparent !important;color:#1877F2 !important}
+html body nav#bottom-nav.bottom-nav .nav-item:not(.nav-item-wallet) .nav-icon-wrap{height:24px !important}
+html body nav#bottom-nav.bottom-nav .nav-item:not(.nav-item-wallet) .ui-icon{width:24px !important;height:24px !important}
+html body nav#bottom-nav.bottom-nav .nav-item .nav-label{font-size:10.5px !important;font-weight:500 !important;color:currentColor !important;line-height:1.1 !important}
+html body nav#bottom-nav.bottom-nav .nav-item.active:not(.nav-item-wallet)::before{content:"" !important;display:block !important;position:absolute !important;top:0 !important;left:24% !important;right:24% !important;height:3px !important;border-radius:0 0 3px 3px !important;background:#1877F2 !important}
+html body nav#bottom-nav.bottom-nav .nav-item-wallet{justify-content:flex-end !important;padding:0 0 4px !important;color:#1877F2 !important}
+html body nav#bottom-nav.bottom-nav .nav-item-wallet .nav-icon-wrap-wallet{position:absolute !important;left:50% !important;top:-20px !important;width:52px !important;height:52px !important;margin:0 0 0 -26px !important;box-sizing:border-box !important;border:4px solid #fff !important;border-radius:50% !important;background:#1877F2 !important;background-image:none !important;box-shadow:0 2px 8px rgba(24,119,242,.45) !important}
+html body nav#bottom-nav.bottom-nav .nav-item-wallet .nav-icon-wrap-wallet .ui-icon{width:22px !important;height:22px !important}
 }
 </style>
 <script id="pca-final-frost-js">
