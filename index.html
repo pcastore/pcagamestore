@@ -5022,10 +5022,19 @@ const err = new Error(data.error || ('Request failed (' + res.status + ')'));
 err.code = data.code || '';
 throw err;
 }
-if (path !== '/my-state' && path !== '/payment-methods' && path !== '/check-player' && path !== '/reverse-geocode') setTimeout(() => { if (window.pcaPoll) window.pcaPoll(true); }, 700);
+if (!(body && body.__hb) && path !== '/my-state' && path !== '/payment-methods' && path !== '/check-player' && path !== '/reverse-geocode') setTimeout(() => { if (window.pcaPoll) window.pcaPoll(true); }, 700);
 return data;
 }
 window.workerCall = workerCall;
+// Online heartbeat: refreshes users/{id}.lastSeen while the store is on screen (admin shows who is online).
+let pcaBeatAt = 0;
+function pcaBeat() {
+if (document.hidden || !auth.currentUser || Date.now() - pcaBeatAt < 170000) return;
+pcaBeatAt = Date.now();
+workerCall('/update-profile', { __hb: 1 }).catch(() => { pcaBeatAt = Date.now() - 120000; });
+}
+setInterval(pcaBeat, 30000);
+document.addEventListener('visibilitychange', pcaBeat);
 const PS = { subs: new Map(), data: {}, inflight: null, timer: null, last: 0, seq: 0, err: null, uid: '', changed: Date.now(), sig: '' };
 const PS_ISO = /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?Z$/;
 function psTs(v) { const t = Date.parse(v); return { seconds: Math.floor(t / 1000), nanoseconds: 0, toMillis: () => t, toDate: () => new Date(t), valueOf: () => t }; }
