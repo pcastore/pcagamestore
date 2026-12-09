@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
-<head><style id="pca-perf-first">
+<head><style id="pca-final-first">@layer pcaFinal;</style><style id="pca-perf-first">
 /* Lag fix: earliest cascade layer so its !important rules beat every later layer.
    1) no backdrop-filter anywhere (fixed header re-blurred the page on every scroll frame)
    2) no fixed-attachment root background (forces full repaint each scroll frame on Android)
@@ -8066,7 +8066,7 @@ function gameBadgesHtml(g) {
 if (!g) return '';
 const fam = gameProviderFamily(g);
 let h = '';
-if (fam) h += `<span class="gc-b gc-p" title="${PROV_LABEL[fam]}">${PROV_LABEL[fam]}</span>`;
+if (fam && fam !== 'g2bulk') h += `<span class="gc-b gc-p" title="${PROV_LABEL[fam]}">${PROV_LABEL[fam]}</span>`;
 const tag = (g.badge === 'top' || g.badge === 'hot') ? g.badge : '';
 if (tag === 'top') h += '<span class="gc-b gc-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l4.2 3.6L12 5l4.3 7.1 4.2-3.6-1.7 9.9H5.2z"/></svg>Top</span>';
 if (tag === 'hot') h += '<span class="gc-b gc-hot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8c.7 3.6 5 5.3 5 10.2a5 5 0 0 1-10 0c0-2.2 1-3.6 2.3-4.7.3 1.3 1 2.2 1.9 2.5C11 8.4 11.2 5.7 12 2.8z"/></svg>Hot</span>';
@@ -11224,7 +11224,7 @@ p.insertBefore(b,p.firstChild);c.classList.add('pcaux-replaced');
 addBack();
 new MutationObserver(addBack).observe(d.body,{childList:true});
 window.addEventListener('load',addBack);
-var SEL='.pmx-vl p.num,.pmx-ph',mo,ro;
+var SEL='.pcaux-disabled',mo,ro;
 function fit(el){
 var s=el.firstElementChild;if(!s||!s.classList.contains('pcaux-mqi'))return;
 var over=s.scrollWidth-el.clientWidth;
@@ -12177,13 +12177,6 @@ html body #pca-pill button::before,html body #pca-pill button::after{content:non
 html body .rc-card .rc-name,html body #game-detail .rc-name,html body #detail-id-status .rc-name{display:block !important;white-space:normal !important;overflow:visible !important;text-overflow:clip !important;word-break:break-word !important;overflow-wrap:anywhere !important;min-width:0 !important;padding:0 !important;position:static !important}
 html body .rc-card .rc-name::after,html body #detail-id-status .rc-name::after{position:static !important;display:inline-block !important;vertical-align:-3px !important;margin:0 0 0 6px !important;transform:none !important}
 html body .rc-card{align-items:center !important}
-/* ID + Server ID: smaller, side by side */
-html body #account-info-section .detail-form-card>div:first-child{display:flex !important;flex-direction:row !important;gap:8px !important;align-items:flex-end !important}
-html body #account-info-section .detail-form-card>div:first-child>div{flex:1 1 0 !important;min-width:0 !important;width:auto !important}
-html body #account-info-section .detail-form-card>div:first-child>div:first-child{flex:1.35 1 0 !important}
-html body #account-info-section .detail-form-card>div:first-child label{font-size:11.5px !important;margin-bottom:4px !important;white-space:nowrap !important;overflow:hidden;text-overflow:ellipsis;display:block}
-html body #account-info-section .detail-form-card>div:first-child label span{display:none !important}
-html body #account-info-section .detail-form-card>div:first-child input{height:40px !important;min-height:0 !important;padding:0 12px !important;font-size:13.5px !important;border-radius:12px !important}
 /* Skeleton shimmer: always running, same look everywhere */
 html body :is(.gsk,.skel,.pcsk .b,.pca-pk-skel .gsk,.dhero.pca-load,.pca-sk2 i,.pca-osk-chips i,.pca-osk-row b,.pca-osk-row .osk-ic,.profile-card .pca-sk){background:linear-gradient(100deg,rgba(130,150,200,.14) 30%,rgba(255,255,255,.7) 50%,rgba(130,150,200,.14) 70%) 0 0/200% 100% !important;animation:pcaShim 1.3s linear infinite !important;animation-iteration-count:infinite !important}
 html body :is(.game-card-img-wrap:not(.gsk-done),.popular-card .game-card-img-wrap:not(.gsk-done),.pc-img-wrap:not(.gsk-done)):empty{animation:pcaShim 1.3s linear infinite !important}
@@ -12256,26 +12249,34 @@ function end(){token++;if(raf){cancelAnimationFrame(raf);raf=0}if(G.on){G.on=fal
 function calc(el,mode,off){var r=el.getBoundingClientRect(),h=w.innerHeight,y0=root.scrollTop,t;
 if(mode==='center')t=y0+r.top-Math.max(off,(h-r.height)/2);else if(mode==='end')t=y0+r.bottom-h+off;else t=y0+r.top-off;
 return Math.max(0,Math.min(maxY(),t))}
+function ease(p){return -(Math.cos(Math.PI*p)-1)/2}
 w.pcaGlideTo=function(el,opts){
 if(!el||!el.getBoundingClientRect)return;opts=opts||{};
 var off=opts.offset==null?18:opts.offset,mode=opts.block||'start';
-end();var my=token,from=root.scrollTop,first=calc(el,mode,off),dist=first-from;
-if(Math.abs(dist)<8)return;
+end();var my=token,t0=0,prev=null,steady=0;
+function run(now){
+var from=root.scrollTop,first=calc(el,mode,off),dist=Math.abs(first-from);
+if(dist<8)return;
 if(reduced()){root.scrollTop=first;return}
-var dir=dist>0?1:-1,last=from,start=0;
 G.on=true;html.classList.add('pca-gliding');
-var dur=Math.min(720,Math.max(380,260+Math.sqrt(Math.abs(dist))*14));
+var dur=Math.min(1300,Math.max(750,520+Math.sqrt(dist)*20)),start=now,y=from,pe=0;
 function step(ts){
-if(my!==token)return;if(!start)start=ts;
-var p=Math.min(1,(ts-start)/dur),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
-var tg=calc(el,mode,off);
-if(dir>0&&tg<last)tg=last;else if(dir<0&&tg>last)tg=last;
-var y=from+(tg-from)*e;
-if(dir>0&&y<last)y=last;else if(dir<0&&y>last)y=last;
-last=y;root.scrollTop=y;
-if(p>=1){raf=0;end();return}
+if(my!==token)return;
+var p=Math.min(1,(ts-start)/dur),e=ease(p),tg=calc(el,mode,off);
+y=pe>=1?tg:y+(tg-y)*((e-pe)/(1-pe));pe=e;
+if(p>=1){root.scrollTop=tg;raf=0;end();return}
+root.scrollTop=y;
 raf=requestAnimationFrame(step)}
-raf=requestAnimationFrame(step)};
+raf=requestAnimationFrame(step)}
+function wait(ts){
+if(my!==token)return;
+if(!t0)t0=ts;
+var tg=calc(el,mode,off);
+if(prev!==null&&Math.abs(tg-prev)<1.5)steady++;else steady=0;
+prev=tg;
+if(steady>=3||ts-t0>700){raf=0;run(ts);return}
+raf=requestAnimationFrame(wait)}
+raf=requestAnimationFrame(wait)};
 var IDS={pkg:'detail-pkg-title',pay:'detail-payment-section',info:'detail-payment-info'};
 w.pcaAutoScroll=function(kind){
 var page=d.getElementById('game-detail');if(!page||!page.classList.contains('active'))return;
@@ -12364,5 +12365,144 @@ if(c&&c.parentNode){var h=d.createElement('div');h.className='rc-card pca-sk-car
 setTimeout(function(){var t=d.getElementById('bullet-chat-track'),w=d.getElementById('bullet-chat-wrapper');if(t&&w&&!t.children.length)w.classList.add('pca-nobc')},10000);
 })();
 </script>
+
+<style id="pca-frost-final">
+@layer pcaFinal{
+:root{
+ --fr-noise:linear-gradient(transparent,transparent);
+ --fr-fill:linear-gradient(160deg,#ffffff,#f4f7ff);
+ --fr-sel:linear-gradient(160deg,#ffffff,#e6eeff);
+ --fr-line:rgba(255,255,255,.95);
+ --fr-shadow:0 6px 14px -10px rgba(20,60,160,.35),inset 0 1px 0 #fff;
+ --fr-ink:#14214a; --fr-ink2:#4a5a88; --fr-acc:#2557F5;
+}
+
+/* ---------- no blur anywhere on these surfaces (frosted = milky + grain) ---------- */
+html body :is(.pay-type-tabs,.payment-option,.pmx-host,.upload-shot-box,.wallet-pay-box,input[id$="transaction-id"],.pmx-wrap-inner){
+ -webkit-backdrop-filter:none !important;backdrop-filter:none !important;filter:none !important}
+
+/* ---------- Wallet / Payments toggle ---------- */
+html body .pay-type-tabs{display:flex !important;gap:4px !important;padding:4px !important;border-radius:22px !important;
+ background:var(--fr-noise),var(--fr-fill) !important;border:1px solid var(--fr-line) !important;box-shadow:var(--fr-shadow) !important}
+html body .pay-type-tab{border-radius:18px !important;min-height:44px !important;background:transparent !important;border:0 !important;
+ box-shadow:none !important;color:#2d4580 !important;font-weight:600 !important}
+html body .pay-type-tab :is(.ptab-tx,.ptab-ic){color:inherit !important}
+html body .pay-type-tab:is(.active,.selected,[aria-selected="true"]){background:linear-gradient(160deg,#3b74ff,#1f4fe6) !important;color:#fff !important;
+ box-shadow:0 10px 18px -10px rgba(31,79,230,.8),inset 0 1px 0 rgba(255,255,255,.35) !important}
+
+/* ---------- payment method grid ---------- */
+html body :is(#detail-payment-methods,#wallet-topup-payment-methods){display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:12px !important}
+html body :is(#detail-payment-methods,#wallet-topup-payment-methods) .payment-option{
+ position:relative;display:flex !important;flex-direction:column !important;align-items:center !important;justify-content:flex-start !important;
+ gap:10px !important;padding:16px 10px 14px !important;min-height:0 !important;border-radius:22px !important;
+ border:1.5px solid var(--fr-line) !important;background:var(--fr-noise),var(--fr-fill) !important;box-shadow:var(--fr-shadow) !important;text-align:center}
+html body :is(#detail-payment-methods,#wallet-topup-payment-methods) .payment-option.selected{
+ border-color:var(--fr-acc) !important;background:var(--fr-noise),var(--fr-sel) !important;
+ box-shadow:0 0 0 2px rgba(37,87,245,.5),0 14px 26px -16px rgba(37,87,245,.7),inset 0 1px 0 #fff !important}
+html body :is(#detail-payment-methods,#wallet-topup-payment-methods) .payment-option-icon{
+ width:76px !important;height:76px !important;min-width:76px !important;padding:0 !important;margin:0 !important;border:0 !important;
+ border-radius:20px !important;overflow:hidden !important;background:#dfe9ff !important;flex:none !important;
+ box-shadow:0 8px 16px -10px rgba(20,60,160,.6) !important;display:block !important;position:relative}
+html body :is(#detail-payment-methods,#wallet-topup-payment-methods) .payment-option-icon>img{
+ position:absolute !important;inset:0 !important;width:100% !important;height:100% !important;max-width:none !important;max-height:none !important;
+ object-fit:cover !important;object-position:center !important;padding:0 !important;margin:0 !important;border:0 !important;border-radius:0 !important;transform:none !important;display:block}
+html body :is(#detail-payment-methods,#wallet-topup-payment-methods) .payment-option-icon>svg{position:absolute;inset:0;margin:auto;width:30px !important;height:30px !important;color:var(--fr-acc)}
+html body :is(#detail-payment-methods,#wallet-topup-payment-methods) .payment-option-text{align-items:center !important;width:100%;gap:2px !important}
+html body :is(#detail-payment-methods,#wallet-topup-payment-methods) .payment-option-name{color:var(--fr-ink) !important;font-size:13.5px !important;font-weight:600 !important;line-height:1.25 !important;text-align:center !important;white-space:normal !important;overflow-wrap:anywhere}
+html body :is(#detail-payment-methods,#wallet-topup-payment-methods) .payment-option-availability{color:var(--fr-ink2) !important}
+
+/* ---------- payment info panel (frosted, solid so text is readable) ---------- */
+html body :is(#detail-payment-info,#wallet-topup-payment-info).pmx-host{
+ padding:14px !important;border-radius:28px !important;background:var(--fr-noise),var(--fr-fill) !important;
+ border:1px solid var(--fr-line) !important;box-shadow:var(--fr-shadow) !important}
+html body :is(#detail-payment-info,#wallet-topup-payment-info) .pmx-wrap-inner{background:none !important;border:0 !important;box-shadow:none !important;padding:0 !important;border-radius:0 !important}
+html body :is(#detail-payment-info,#wallet-topup-payment-info) :is(label,.pmx-intro,.pmx-note,.pmx-note span){color:var(--fr-ink) !important;text-shadow:none !important}
+html body :is(#detail-payment-info,#wallet-topup-payment-info) :is(#receipt-upload-status,#wallet-receipt-upload-status,p[style*="font-size:11px"]){color:var(--fr-ink2) !important}
+html body :is(#detail-payment-info,#wallet-topup-payment-info) .pmx-note a{color:var(--fr-acc) !important;font-weight:600}
+html body :is(#detail-payment-info,#wallet-topup-payment-info) .pmx-note svg{color:var(--fr-acc) !important}
+
+/* blue card */
+html body :is(.pmx-bank,.pmx-ticket){border-radius:24px !important;padding:16px 14px 14px !important}
+html body .pmx-head .pmx-logo{width:46px !important;height:46px !important;border-radius:14px !important;overflow:hidden !important}
+html body .pmx-head .pmx-logo img{width:100% !important;height:100% !important;object-fit:cover !important;border-radius:0 !important}
+html body .pmx-mid{display:flex !important;flex-wrap:nowrap !important;align-items:center !important;gap:14px !important}
+html body .pmx-info{flex:1 1 0 !important;min-width:0 !important}
+html body .pmx-b1,html body .pmx-b2,html body .pmx-save,html body .pmx-cp{border-radius:16px !important}
+
+/* ---------- QR: image fills the frame, equal rounded corners ---------- */
+html body .pmx-qrcard{width:clamp(120px,40vw,176px) !important;height:auto !important;aspect-ratio:auto !important;flex:none !important;
+ padding:5px !important;box-sizing:border-box !important;background:#fff !important;border-radius:20px !important;overflow:hidden !important;
+ border:0 !important;box-shadow:0 10px 20px -12px rgba(0,20,100,.6) !important;display:block}
+html body .pmx-qrbox{width:min(100%,236px,calc(100vw - 110px)) !important;height:auto !important;aspect-ratio:auto !important;max-width:100% !important;flex:none !important;
+ padding:5px !important;box-sizing:border-box !important;background:#fff !important;border-radius:20px !important;overflow:hidden !important;margin:0 auto !important;
+ border:0 !important;box-shadow:0 10px 20px -12px rgba(0,20,100,.6) !important}
+html body .pmx-qrbox i,html body .pmx-qrbox::before,html body .pmx-qrbox::after{display:none !important;content:none !important}
+html body :is(.pmx-qrcard,.pmx-qrbox) .pmx-qr{width:100% !important;height:auto !important;max-width:100% !important;max-height:none !important;aspect-ratio:auto !important;
+ object-fit:fill !important;padding:0 !important;margin:0 !important;border:0 !important;border-radius:15px !important;background:#fff !important;vertical-align:top}
+
+/* ---------- Name / Phone No. always visible ---------- */
+html body :is(.pmx-nm,.pmx-ph,.pmx-vl p){color:#fff !important;-webkit-text-fill-color:#fff !important;opacity:1 !important;visibility:visible !important;
+ text-shadow:0 1px 2px rgba(0,25,110,.35) !important;overflow:visible !important;text-overflow:clip !important;white-space:normal !important;overflow-wrap:anywhere;
+ -webkit-mask-image:none !important;mask-image:none !important;min-height:1.2em}
+html body :is(.pmx-ph,.pmx-vl p.num){font-size:clamp(16px,4.6vw,19px) !important;font-weight:700 !important;letter-spacing:.6px !important;font-variant-numeric:tabular-nums;line-height:1.25 !important}
+html body :is(.pmx-nm){font-size:17px !important;font-weight:700 !important;line-height:1.25 !important}
+html body :is(.pmx-ph,.pmx-vl p.num) .pcaux-mqi{display:inline !important;white-space:normal !important;animation:none !important;transform:none !important;color:#fff !important;-webkit-text-fill-color:#fff !important}
+html body .pcaux-mq{overflow:visible !important;-webkit-mask-image:none !important;mask-image:none !important}
+html body .pmx-bank .pmx-lb,html body .pmx-ticket .pmx-lb{color:rgba(255,255,255,.88) !important;font-size:11px !important;letter-spacing:1.2px !important}
+
+/* ---------- receipt upload + transaction id ---------- */
+html body :is(#upload-shot-box,#wallet-upload-shot-box,.upload-shot-box){border-radius:22px !important;border:1.5px dashed rgba(37,87,245,.45) !important;
+ background:var(--fr-noise),linear-gradient(160deg,#fff,#ecf2ff) !important;box-shadow:inset 0 1px 0 #fff !important}
+html body .upload-shot-box :is(.upload-shot-label){color:var(--fr-ink) !important;font-weight:700 !important}
+html body .upload-shot-box :is(.upload-shot-hint){color:var(--fr-ink2) !important}
+html body .upload-shot-icon{border-radius:18px !important}
+html body input[id$="transaction-id"]{width:100% !important;box-sizing:border-box !important;padding:14px 16px !important;border-radius:16px !important;
+ border:1px solid rgba(37,87,245,.28) !important;background:var(--fr-noise),linear-gradient(160deg,#fff,#f0f5ff) !important;
+ color:var(--fr-ink) !important;-webkit-text-fill-color:var(--fr-ink) !important;font-size:14px !important;font-weight:600 !important;
+ box-shadow:inset 0 1px 2px rgba(20,60,160,.12) !important;text-overflow:ellipsis}
+html body input[id$="transaction-id"]::placeholder{color:#6b7aa6 !important;-webkit-text-fill-color:#6b7aa6 !important;opacity:1 !important;font-weight:500}
+
+/* ---------- wallet: stop Verified / green dot animation, round eye button ---------- */
+html body :is(.pmx-ver,.pmx-vk,.pmx-vk svg,.pmx-vk svg path,.pmx-ver::before,.pmx-ver::after,.pmx-vk::before,.pmx-vk::after,.wbc2-tag,.wbc2-tag::before,.wbc2-tag::after,#wallet .verified-badge,#wallet .verified-badge *,#wallet-topup-overlay .verified-badge,#wallet-topup-overlay .verified-badge *){
+ animation:none !important;transition:none !important}
+html body .pmx-vk::before,html body .pmx-vk::after,html body .pmx-ver::before,html body .pmx-ver::after{content:none !important;display:none !important}
+html body .pmx-vk svg path,html body :is(#wallet,#wallet-topup-overlay) .verified-badge .vb-tick{stroke-dashoffset:0 !important}
+html body .wbc2 .wbc2-eye,html body #wallet .wbc2 .wbc2-eye{width:34px !important;height:34px !important;min-width:34px !important;min-height:34px !important;
+ aspect-ratio:1/1 !important;padding:0 !important;border-radius:50% !important;overflow:hidden !important;display:grid !important;place-items:center !important;
+ border:1.5px solid rgba(255,255,255,.55) !important;background:rgba(255,255,255,.14) !important;box-sizing:border-box !important;flex:none !important}
+html body .wbc2 .wbc2-eye::before,html body .wbc2 .wbc2-eye::after{content:none !important;display:none !important}
+html body .wbc2 .wbc2-eye svg{width:17px !important;height:17px !important;margin:0 !important}
+}
+</style>
+<style id="pca-solid-cards">
+@layer pcaFinal{
+:root{--sd-bg:#FFFFFF;--sd-bd:#DDE3F0;--sd-sel:#EEF3FF;--sd-acc:#2557F5;--sd-sh:0 2px 8px -3px rgba(30,50,110,.18)}
+/* grid cards, lists, wallet rows, forms: fully opaque */
+html body :is(.game-card,.voucher-card,.popular-card,.game-row,.gsk-tile,.gsk-pop,.gsk-vpop,.package-card,.history-card,.list-card,.notif-item,.detail-form-card,.game-desc-card,.wallet-topup-row,.wtx-row,.payment-option,.upload-shot-box,.qty-stepper,.bullet-chat-wrapper,.google-account-card,.wallet-pay-info-card,.id-result-card,.id-fail-card,.empty-state):not(#z1):not(#z2):not(#z3){
+ background:var(--sd-bg) !important;background-image:none !important;border:1px solid var(--sd-bd) !important;box-shadow:var(--sd-sh) !important;opacity:1 !important}
+/* selected */
+html body :is(.package-card.selected,.payment-option.selected,#detail-package-list .package-card.selected,#detail-package-list .package-card.type-currency.selected):not(#z1):not(#z2){
+ background:var(--sd-sel) !important;background-image:none !important;border-color:var(--sd-acc) !important}
+/* tab bars, search, header pills, bottom nav */
+html body :is(.htabs,.pkg-type-tabs,.pay-type-tabs,.history-status-tabs,.wtabs,.game-search-wrap,header#app-header .header-brand,header#app-header .header-icons-group,header#app-header .header-icon):not(#z1):not(#z2){
+ background:var(--sd-bg) !important;background-image:none !important;border:1px solid var(--sd-bd) !important;box-shadow:var(--sd-sh) !important}
+html body nav#bottom-nav::before{background:#fff !important;background-image:none !important;border:1px solid var(--sd-bd) !important;box-shadow:0 8px 20px -10px rgba(30,50,110,.35) !important}
+/* modals / panels / toast */
+html body :is(.modal-box,.success-box,.pv-res-card,.onboarding-card,#toast,#order-tracker,.pcs-p,.pmx-host):not(#z1):not(#z2){
+ background:#fff !important;background-image:none !important;opacity:1 !important}
+html body #wallet-topup-overlay .modal-box::before{background:#fff !important}
+/* inputs */
+html body :is(input[type=text],input[type=number],input[type=tel],input[type=email],input[type=password],input[type=search],textarea,select,.pcs-t,input[id$="transaction-id"],.wallet-topup-amount-input):not(#z1):not(#z2){
+ background:#fff !important;background-image:none !important;opacity:1 !important}
+html body input[id$="transaction-id"]::placeholder{opacity:1 !important}
+/* upload box keeps dashed blue edge */
+html body :is(#upload-shot-box,#wallet-upload-shot-box,.upload-shot-box):not(#z1):not(#z2){border:1.5px dashed rgba(37,87,245,.45) !important}
+/* name bar inside game cards stays a light solid tint */
+html body :is(#home,#voucher,#server-select,.content-area) :is(.game-card,.voucher-card) :is(.game-card-name,.voucher-card-name):not(#z1):not(#z2){background:#EEF3FF !important}
+/* image wells: solid, no see-through */
+html body :is(.game-card-img-wrap,.voucher-card-stack,.pc-img-wrap):not(#z1):not(#z2){background-color:#F1F3F8 !important}
+}
+</style>
+
 </body>
 </html>
