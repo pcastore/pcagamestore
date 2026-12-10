@@ -260,7 +260,7 @@ apply({});
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="theme-color" content="#F7F8FA">
     <script>
-document.documentElement.setAttribute('data-theme','light');
+try{var __m=localStorage.getItem('pca_theme_mode'),__t;if(__m==='auto'){var __h=new Date().getHours();__t=(__h>=6&&__h<19)?'light':'dark'}else if(__m==='light'||__m==='dark'){__t=__m}else{__t=localStorage.getItem('pca_theme')==='dark'?'dark':'light'}document.documentElement.setAttribute('data-theme',__t)}catch(e){document.documentElement.setAttribute('data-theme','light')}
 </script>
     <script>
 (function () {
@@ -2349,7 +2349,7 @@ var s=document.createElement('style');s.id='pca-cls-style';s.textContent=c;docum
 
     <!-- Main tab bar (sits just under the header): Top Up / Voucher / Wallet / History. showPage() toggles .active on #btn-<page>
          and hides the bar on sub-pages (see MAIN_TAB_PAGES). Everything else is in the drawer. -->
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="pcaNavG" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" style="stop-color:var(--pca-lt,#6cc3ff)"/><stop offset=".55" style="stop-color:var(--pca-acc,#2f7bff)"/><stop offset="1" style="stop-color:#8F6BFF"/></linearGradient><symbol id="nav-home" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><path fill-rule="evenodd" d="M21.71 12.61 21.25 12.5 20.39 11.79 18.82 10.18 18.46 9.92 16.85 8.32 16.45 8.06 12.41 4.02 12.13 3.88 11.87 3.91 11.34 4.31 9.69 6.03 9.08 6.45 7.44 8.14 7.08 8.39 3.72 11.71 3.36 11.96 2.82 12.5 2.54 12.61 2.11 12.54 1.86 12.32 1.75 11.96 1.86 11.64 2.18 11.18 2.93 10.43 3.5 10.03 5.15 8.35 5.54 8.06 10.87 2.84 11.41 2.48 12.13 2.38 12.77 2.55 14.31 4.09 15.35 4.92 15.52 4.74 15.49 3.59 15.63 3.31 15.77 3.2 16.17 3.09 18.14 3.09 18.39 3.16 18.64 3.38 18.89 3.77 18.89 8.24 19.07 8.49 22.04 11.46 22.25 12 22 12.5ZM19.03 21.55 14.99 21.59 14.7 21.52 14.16 21.12 14.09 20.73 14.06 15.11 13.91 14.83 13.45 14.68 10.41 14.68 10.16 14.75 9.94 14.93 9.94 20.94 9.8 21.23 9.08 21.62 5.26 21.59 4.36 21.3 3.9 20.84 3.75 19.87 3.75 13.14 4.04 12.72 5.15 11.61 5.58 11.32 8.83 8.03 9.26 7.74 10.94 6.06 11.87 5.31 12.13 5.27 12.38 5.42 14.67 7.71 15.06 7.99 16.63 9.57 16.99 9.82 18.57 11.39 18.96 11.64 20.21 12.97 20.25 20.12 20.1 20.66 19.82 21.12Z"/></g></symbol><symbol id="nav-history" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><path fill-rule="evenodd" d="M20.24 21.6 19.74 21.64 18.55 21.39 18.12 21.07 17.55 20.81 17.04 20.1 16.9 19.74 16.9 19.34 16.76 18.84 16.79 15.03 16.61 14.14 16.04 13.49 15.25 13.35 7.49 13.35 7.17 13.24 7.14 3.04 7.24 2.68 7.53 2.43 7.71 2.36 8.14 2.43 8.61 2.72 9.15 2.83 9.68 2.72 10.12 2.43 10.65 2.36 11.12 2.47 11.48 2.72 12.02 2.83 12.84 2.47 13.45 2.4 13.88 2.58 14.24 2.58 14.67 2.97 16.04 2.36 16.58 2.47 17.01 2.72 17.48 2.83 17.83 2.72 18.3 2.47 18.98 2.4 19.34 2.58 19.7 2.58 20.1 2.97 21.24 2.43 21.86 2.4 22.11 2.58 22.25 3.11 22.25 19.63 22.07 20.17 21.78 20.56 21.6 20.96 21.14 21.28ZM18.88 7.85 19.45 7.49 19.52 7.14 19.34 6.78 18.55 6.42 10.9 6.42 10.58 6.49 10.12 6.81 9.97 7.14 10.01 7.35 10.22 7.67 10.65 7.89ZM19.02 11.19 19.45 10.83 19.52 10.4 19.38 10.15 18.84 9.86 13.6 9.86 12.92 10.12 12.74 10.29 12.66 10.55 12.99 11.08 13.53 11.23ZM16.33 21.6 5.99 21.64 5.45 21.53 4.44 21.53 3.01 20.81 2.11 19.7 2 19.02 1.75 18.55 1.75 15.54 2.32 14.89 3.04 14.71 14.5 14.71 15.03 14.82 15.21 14.96 15.46 15.39 15.43 19.2 15.54 19.92 15.93 20.78 16.4 21.32 16.43 21.5Z"/></g></symbol><symbol id="nav-wallet" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><path fill-rule="evenodd" d="M5 6.500h14A3 3 0 0 1 22 9.500v8a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3v-8a3 3 0 0 1 3-3zM22 11h-4.500a2.500 2.500 0 0 0 0 5H22zm-4.500 1.700a.8.8 0 1 0 0 1.600.8.8 0 0 0 0-1.600z"/><path d="M5.600 5.300 15.600 3a1.600 1.600 0 0 1 2 1.500v1.200H5.600z"/></g></symbol><symbol id="nav-namecheck" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><path fill-rule="evenodd" d="M5.5 4.5h13A3.5 3.5 0 0 1 22 8v8a3.5 3.5 0 0 1-3.5 3.5h-13A3.5 3.5 0 0 1 2 16V8a3.5 3.5 0 0 1 3.5-3.5zM9 8a2.1 2.1 0 1 0 0 4.2A2.1 2.1 0 0 0 9 8zM5.4 16.3c.5-1.6 1.8-2.4 3.6-2.4s3.1.8 3.6 2.4zM14.2 9h4.3v1.6h-4.3zM14.2 12.9h4.3v1.6h-4.3z"/></g></symbol><symbol id="nav-search" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.9"/><path d="M20 20l-4.2-4.2"/></symbol><symbol id="nav-user" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><path fill-rule="evenodd" d="M12.14 12 11.78 12 10.95 11.78 10.63 11.64 10.27 11.64 9.91 11.28 9.44 11.1 9.18 10.92 7.99 9.47 7.6 8.68 7.49 7.63 7.24 7.09 7.24 6.19 7.38 5.29 7.67 4.38 8.43 3.27 9.44 2.44 10.27 2 11.42 1.89 11.86 1.75 12.51 1.79 13.84 2.07 14.56 2.4 15.46 3.16 15.93 3.81 16.62 5 16.62 5.43 16.76 5.9 16.76 6.8 16.58 8.14 15.83 9.76 14.74 10.99 13.66 11.71ZM3.95 22.25 3.74 22.25 3.01 21.93 2.51 21.24 2.47 20.99 2.58 20.45 2.58 20.08 2.76 19.72 2.8 19.18 3.09 18.79 3.63 17.56 4.13 17.02 4.75 16.19 5.4 15.75 5.97 15.21 6.55 14.85 7.71 14.31 8.07 14.09 8.46 14.09 9.44 13.73 9.91 13.73 10.34 13.59 11.31 13.59 11.78 13.44 12.4 13.44 12.87 13.59 13.52 13.59 14.6 13.8 14.96 13.8 15.75 14.2 16.19 14.2 16.76 14.49 17.02 14.67 17.49 14.85 18.21 15.43 18.68 15.65 19.83 16.8 20.3 17.38 20.45 17.74 21.02 18.6 21.13 19.33 21.42 19.72 21.53 20.52 21.42 21.31 20.99 21.93 20.08 22.25Z"/></g></symbol><symbol id="nav-close" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 6.6l10.8 10.8M17.4 6.6 6.6 17.4"/></symbol></defs></svg>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="pcaNavG" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" style="stop-color:var(--pca-lt,#6cc3ff)"/><stop offset=".55" style="stop-color:var(--pca-acc,#2f7bff)"/><stop offset="1" style="stop-color:#8F6BFF"/></linearGradient><symbol id="nav-home" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><path fill-rule="evenodd" d="M21.71 12.61 21.25 12.5 20.39 11.79 18.82 10.18 18.46 9.92 16.85 8.32 16.45 8.06 12.41 4.02 12.13 3.88 11.87 3.91 11.34 4.31 9.69 6.03 9.08 6.45 7.44 8.14 7.08 8.39 3.72 11.71 3.36 11.96 2.82 12.5 2.54 12.61 2.11 12.54 1.86 12.32 1.75 11.96 1.86 11.64 2.18 11.18 2.93 10.43 3.5 10.03 5.15 8.35 5.54 8.06 10.87 2.84 11.41 2.48 12.13 2.38 12.77 2.55 14.31 4.09 15.35 4.92 15.52 4.74 15.49 3.59 15.63 3.31 15.77 3.2 16.17 3.09 18.14 3.09 18.39 3.16 18.64 3.38 18.89 3.77 18.89 8.24 19.07 8.49 22.04 11.46 22.25 12 22 12.5ZM19.03 21.55 14.99 21.59 14.7 21.52 14.16 21.12 14.09 20.73 14.06 15.11 13.91 14.83 13.45 14.68 10.41 14.68 10.16 14.75 9.94 14.93 9.94 20.94 9.8 21.23 9.08 21.62 5.26 21.59 4.36 21.3 3.9 20.84 3.75 19.87 3.75 13.14 4.04 12.72 5.15 11.61 5.58 11.32 8.83 8.03 9.26 7.74 10.94 6.06 11.87 5.31 12.13 5.27 12.38 5.42 14.67 7.71 15.06 7.99 16.63 9.57 16.99 9.82 18.57 11.39 18.96 11.64 20.21 12.97 20.25 20.12 20.1 20.66 19.82 21.12Z"/></g></symbol><symbol id="nav-history" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><path fill-rule="evenodd" d="M20.24 21.6 19.74 21.64 18.55 21.39 18.12 21.07 17.55 20.81 17.04 20.1 16.9 19.74 16.9 19.34 16.76 18.84 16.79 15.03 16.61 14.14 16.04 13.49 15.25 13.35 7.49 13.35 7.17 13.24 7.14 3.04 7.24 2.68 7.53 2.43 7.71 2.36 8.14 2.43 8.61 2.72 9.15 2.83 9.68 2.72 10.12 2.43 10.65 2.36 11.12 2.47 11.48 2.72 12.02 2.83 12.84 2.47 13.45 2.4 13.88 2.58 14.24 2.58 14.67 2.97 16.04 2.36 16.58 2.47 17.01 2.72 17.48 2.83 17.83 2.72 18.3 2.47 18.98 2.4 19.34 2.58 19.7 2.58 20.1 2.97 21.24 2.43 21.86 2.4 22.11 2.58 22.25 3.11 22.25 19.63 22.07 20.17 21.78 20.56 21.6 20.96 21.14 21.28ZM18.88 7.85 19.45 7.49 19.52 7.14 19.34 6.78 18.55 6.42 10.9 6.42 10.58 6.49 10.12 6.81 9.97 7.14 10.01 7.35 10.22 7.67 10.65 7.89ZM19.02 11.19 19.45 10.83 19.52 10.4 19.38 10.15 18.84 9.86 13.6 9.86 12.92 10.12 12.74 10.29 12.66 10.55 12.99 11.08 13.53 11.23ZM16.33 21.6 5.99 21.64 5.45 21.53 4.44 21.53 3.01 20.81 2.11 19.7 2 19.02 1.75 18.55 1.75 15.54 2.32 14.89 3.04 14.71 14.5 14.71 15.03 14.82 15.21 14.96 15.46 15.39 15.43 19.2 15.54 19.92 15.93 20.78 16.4 21.32 16.43 21.5Z"/></g></symbol><symbol id="nav-wallet" viewBox="0 0 24 24"><rect x="5.6" y="3.4" width="12.6" height="5.2" rx="2.1" fill="#F4651F" stroke="none"/><rect x="2.4" y="6.2" width="17.2" height="14.6" rx="4.2" fill="#34373D" stroke="none"/><path d="M6.6 6.2h9.8a4.2 4.2 0 0 1 4.2 4.2v.3H2.4v-.3a4.2 4.2 0 0 1 4.2-4.2z" fill="#fff" fill-opacity=".07" stroke="none"/><rect x="15.2" y="11.2" width="7.6" height="5.6" rx="2.8" fill="#F4651F" stroke="#fff" stroke-width="1.3"/><circle cx="18.7" cy="14" r="1.15" fill="#fff" stroke="none"/></symbol><symbol id="nav-namecheck" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><path fill-rule="evenodd" d="M5.5 4.5h13A3.5 3.5 0 0 1 22 8v8a3.5 3.5 0 0 1-3.5 3.5h-13A3.5 3.5 0 0 1 2 16V8a3.5 3.5 0 0 1 3.5-3.5zM9 8a2.1 2.1 0 1 0 0 4.2A2.1 2.1 0 0 0 9 8zM5.4 16.3c.5-1.6 1.8-2.4 3.6-2.4s3.1.8 3.6 2.4zM14.2 9h4.3v1.6h-4.3zM14.2 12.9h4.3v1.6h-4.3z"/></g></symbol><symbol id="nav-search" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.9"/><path d="M20 20l-4.2-4.2"/></symbol><symbol id="nav-user" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><path fill-rule="evenodd" d="M12.14 12 11.78 12 10.95 11.78 10.63 11.64 10.27 11.64 9.91 11.28 9.44 11.1 9.18 10.92 7.99 9.47 7.6 8.68 7.49 7.63 7.24 7.09 7.24 6.19 7.38 5.29 7.67 4.38 8.43 3.27 9.44 2.44 10.27 2 11.42 1.89 11.86 1.75 12.51 1.79 13.84 2.07 14.56 2.4 15.46 3.16 15.93 3.81 16.62 5 16.62 5.43 16.76 5.9 16.76 6.8 16.58 8.14 15.83 9.76 14.74 10.99 13.66 11.71ZM3.95 22.25 3.74 22.25 3.01 21.93 2.51 21.24 2.47 20.99 2.58 20.45 2.58 20.08 2.76 19.72 2.8 19.18 3.09 18.79 3.63 17.56 4.13 17.02 4.75 16.19 5.4 15.75 5.97 15.21 6.55 14.85 7.71 14.31 8.07 14.09 8.46 14.09 9.44 13.73 9.91 13.73 10.34 13.59 11.31 13.59 11.78 13.44 12.4 13.44 12.87 13.59 13.52 13.59 14.6 13.8 14.96 13.8 15.75 14.2 16.19 14.2 16.76 14.49 17.02 14.67 17.49 14.85 18.21 15.43 18.68 15.65 19.83 16.8 20.3 17.38 20.45 17.74 21.02 18.6 21.13 19.33 21.42 19.72 21.53 20.52 21.42 21.31 20.99 21.93 20.08 22.25Z"/></g></symbol><symbol id="nav-close" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 6.6l10.8 10.8M17.4 6.6 6.6 17.4"/></symbol></defs></svg>
     <nav class="bottom-nav" id="bottom-nav" aria-label="Main navigation">
         <div class="nav-item active" id="btn-home" onclick="showPage('home')" role="button">
             <div class="nav-icon-wrap"><svg class="ui-icon"><use href="#nav-home"></use></svg></div>
@@ -10106,7 +10106,7 @@ if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',start);else st
 
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<linearGradient id="pcaOkGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5BE38D"/><stop offset="1" stop-color="#16A34A"/></linearGradient><linearGradient id="pcaVbGrad2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6EE7A0"/><stop offset=".55" stop-color="#22C55E"/><stop offset="1" stop-color="#15803D"/></linearGradient><symbol id="vb-seal" viewBox="0 0 24 24"><path d="M12.00 0.85 L12.29 0.88 L12.58 0.95 L12.86 1.07 L13.13 1.24 L13.39 1.44 L13.64 1.67 L13.87 1.92 L14.09 2.17 L14.30 2.43 L14.50 2.68 L14.69 2.91 L14.89 3.12 L15.08 3.29 L15.29 3.44 L15.50 3.55 L15.73 3.62 L15.98 3.66 L16.24 3.68 L16.52 3.67 L16.82 3.64 L17.14 3.61 L17.47 3.58 L17.81 3.55 L18.15 3.54 L18.48 3.55 L18.81 3.59 L19.12 3.67 L19.40 3.78 L19.66 3.93 L19.88 4.12 L20.07 4.34 L20.22 4.60 L20.33 4.88 L20.41 5.19 L20.45 5.52 L20.46 5.85 L20.45 6.19 L20.42 6.53 L20.39 6.86 L20.36 7.17 L20.33 7.48 L20.32 7.76 L20.34 8.02 L20.38 8.27 L20.45 8.50 L20.56 8.71 L20.71 8.92 L20.88 9.11 L21.09 9.31 L21.32 9.50 L21.57 9.70 L21.83 9.91 L22.08 10.13 L22.33 10.36 L22.56 10.61 L22.76 10.87 L22.93 11.14 L23.05 11.42 L23.12 11.71 L23.15 12.00 L23.12 12.29 L23.05 12.58 L22.93 12.86 L22.76 13.13 L22.56 13.39 L22.33 13.64 L22.08 13.87 L21.83 14.09 L21.57 14.30 L21.32 14.50 L21.09 14.69 L20.88 14.89 L20.71 15.08 L20.56 15.29 L20.45 15.50 L20.38 15.73 L20.34 15.98 L20.32 16.24 L20.33 16.52 L20.36 16.82 L20.39 17.14 L20.42 17.47 L20.45 17.81 L20.46 18.15 L20.45 18.48 L20.41 18.81 L20.33 19.12 L20.22 19.40 L20.07 19.66 L19.88 19.88 L19.66 20.07 L19.40 20.22 L19.12 20.33 L18.81 20.41 L18.48 20.45 L18.15 20.46 L17.81 20.45 L17.47 20.42 L17.14 20.39 L16.82 20.36 L16.52 20.33 L16.24 20.32 L15.98 20.34 L15.73 20.38 L15.50 20.45 L15.29 20.56 L15.08 20.71 L14.89 20.88 L14.69 21.09 L14.50 21.32 L14.30 21.57 L14.09 21.83 L13.87 22.08 L13.64 22.33 L13.39 22.56 L13.13 22.76 L12.86 22.93 L12.58 23.05 L12.29 23.12 L12.00 23.15 L11.71 23.12 L11.42 23.05 L11.14 22.93 L10.87 22.76 L10.61 22.56 L10.36 22.33 L10.13 22.08 L9.91 21.83 L9.70 21.57 L9.50 21.32 L9.31 21.09 L9.11 20.88 L8.92 20.71 L8.71 20.56 L8.50 20.45 L8.27 20.38 L8.02 20.34 L7.76 20.32 L7.48 20.33 L7.18 20.36 L6.86 20.39 L6.53 20.42 L6.19 20.45 L5.85 20.46 L5.52 20.45 L5.19 20.41 L4.88 20.33 L4.60 20.22 L4.34 20.07 L4.12 19.88 L3.93 19.66 L3.78 19.40 L3.67 19.12 L3.59 18.81 L3.55 18.48 L3.54 18.15 L3.55 17.81 L3.58 17.47 L3.61 17.14 L3.64 16.83 L3.67 16.52 L3.68 16.24 L3.66 15.98 L3.62 15.73 L3.55 15.50 L3.44 15.29 L3.29 15.08 L3.12 14.89 L2.91 14.69 L2.68 14.50 L2.43 14.30 L2.17 14.09 L1.92 13.87 L1.67 13.64 L1.44 13.39 L1.24 13.13 L1.07 12.86 L0.95 12.58 L0.88 12.29 L0.85 12.00 L0.88 11.71 L0.95 11.42 L1.07 11.14 L1.24 10.87 L1.44 10.61 L1.67 10.36 L1.92 10.13 L2.17 9.91 L2.43 9.70 L2.68 9.50 L2.91 9.31 L3.12 9.11 L3.29 8.92 L3.44 8.71 L3.55 8.50 L3.62 8.27 L3.66 8.02 L3.68 7.76 L3.67 7.48 L3.64 7.17 L3.61 6.86 L3.58 6.53 L3.55 6.19 L3.54 5.85 L3.55 5.52 L3.59 5.19 L3.67 4.88 L3.78 4.60 L3.93 4.34 L4.12 4.12 L4.34 3.93 L4.60 3.78 L4.88 3.67 L5.19 3.59 L5.52 3.55 L5.85 3.54 L6.19 3.55 L6.53 3.58 L6.86 3.61 L7.18 3.64 L7.48 3.67 L7.76 3.68 L8.02 3.66 L8.27 3.62 L8.50 3.55 L8.71 3.44 L8.92 3.29 L9.11 3.12 L9.31 2.91 L9.50 2.68 L9.70 2.43 L9.91 2.17 L10.13 1.92 L10.36 1.67 L10.61 1.44 L10.87 1.24 L11.14 1.07 L11.42 0.95 L11.71 0.88Z" fill="url(#pcaVbGrad2)"/><path d="M5.2 9.4C6.5 5.9 9.1 4 12 4s5.5 1.9 6.8 5.4c-2.2-1.3-4.3-1.9-6.8-1.9s-4.6.6-6.8 1.9Z" fill="#fff" fill-opacity=".2"/><path d="M12.00 0.85 L12.29 0.88 L12.58 0.95 L12.86 1.07 L13.13 1.24 L13.39 1.44 L13.64 1.67 L13.87 1.92 L14.09 2.17 L14.30 2.43 L14.50 2.68 L14.69 2.91 L14.89 3.12 L15.08 3.29 L15.29 3.44 L15.50 3.55 L15.73 3.62 L15.98 3.66 L16.24 3.68 L16.52 3.67 L16.82 3.64 L17.14 3.61 L17.47 3.58 L17.81 3.55 L18.15 3.54 L18.48 3.55 L18.81 3.59 L19.12 3.67 L19.40 3.78 L19.66 3.93 L19.88 4.12 L20.07 4.34 L20.22 4.60 L20.33 4.88 L20.41 5.19 L20.45 5.52 L20.46 5.85 L20.45 6.19 L20.42 6.53 L20.39 6.86 L20.36 7.17 L20.33 7.48 L20.32 7.76 L20.34 8.02 L20.38 8.27 L20.45 8.50 L20.56 8.71 L20.71 8.92 L20.88 9.11 L21.09 9.31 L21.32 9.50 L21.57 9.70 L21.83 9.91 L22.08 10.13 L22.33 10.36 L22.56 10.61 L22.76 10.87 L22.93 11.14 L23.05 11.42 L23.12 11.71 L23.15 12.00 L23.12 12.29 L23.05 12.58 L22.93 12.86 L22.76 13.13 L22.56 13.39 L22.33 13.64 L22.08 13.87 L21.83 14.09 L21.57 14.30 L21.32 14.50 L21.09 14.69 L20.88 14.89 L20.71 15.08 L20.56 15.29 L20.45 15.50 L20.38 15.73 L20.34 15.98 L20.32 16.24 L20.33 16.52 L20.36 16.82 L20.39 17.14 L20.42 17.47 L20.45 17.81 L20.46 18.15 L20.45 18.48 L20.41 18.81 L20.33 19.12 L20.22 19.40 L20.07 19.66 L19.88 19.88 L19.66 20.07 L19.40 20.22 L19.12 20.33 L18.81 20.41 L18.48 20.45 L18.15 20.46 L17.81 20.45 L17.47 20.42 L17.14 20.39 L16.82 20.36 L16.52 20.33 L16.24 20.32 L15.98 20.34 L15.73 20.38 L15.50 20.45 L15.29 20.56 L15.08 20.71 L14.89 20.88 L14.69 21.09 L14.50 21.32 L14.30 21.57 L14.09 21.83 L13.87 22.08 L13.64 22.33 L13.39 22.56 L13.13 22.76 L12.86 22.93 L12.58 23.05 L12.29 23.12 L12.00 23.15 L11.71 23.12 L11.42 23.05 L11.14 22.93 L10.87 22.76 L10.61 22.56 L10.36 22.33 L10.13 22.08 L9.91 21.83 L9.70 21.57 L9.50 21.32 L9.31 21.09 L9.11 20.88 L8.92 20.71 L8.71 20.56 L8.50 20.45 L8.27 20.38 L8.02 20.34 L7.76 20.32 L7.48 20.33 L7.18 20.36 L6.86 20.39 L6.53 20.42 L6.19 20.45 L5.85 20.46 L5.52 20.45 L5.19 20.41 L4.88 20.33 L4.60 20.22 L4.34 20.07 L4.12 19.88 L3.93 19.66 L3.78 19.40 L3.67 19.12 L3.59 18.81 L3.55 18.48 L3.54 18.15 L3.55 17.81 L3.58 17.47 L3.61 17.14 L3.64 16.83 L3.67 16.52 L3.68 16.24 L3.66 15.98 L3.62 15.73 L3.55 15.50 L3.44 15.29 L3.29 15.08 L3.12 14.89 L2.91 14.69 L2.68 14.50 L2.43 14.30 L2.17 14.09 L1.92 13.87 L1.67 13.64 L1.44 13.39 L1.24 13.13 L1.07 12.86 L0.95 12.58 L0.88 12.29 L0.85 12.00 L0.88 11.71 L0.95 11.42 L1.07 11.14 L1.24 10.87 L1.44 10.61 L1.67 10.36 L1.92 10.13 L2.17 9.91 L2.43 9.70 L2.68 9.50 L2.91 9.31 L3.12 9.11 L3.29 8.92 L3.44 8.71 L3.55 8.50 L3.62 8.27 L3.66 8.02 L3.68 7.76 L3.67 7.48 L3.64 7.17 L3.61 6.86 L3.58 6.53 L3.55 6.19 L3.54 5.85 L3.55 5.52 L3.59 5.19 L3.67 4.88 L3.78 4.60 L3.93 4.34 L4.12 4.12 L4.34 3.93 L4.60 3.78 L4.88 3.67 L5.19 3.59 L5.52 3.55 L5.85 3.54 L6.19 3.55 L6.53 3.58 L6.86 3.61 L7.18 3.64 L7.48 3.67 L7.76 3.68 L8.02 3.66 L8.27 3.62 L8.50 3.55 L8.71 3.44 L8.92 3.29 L9.11 3.12 L9.31 2.91 L9.50 2.68 L9.70 2.43 L9.91 2.17 L10.13 1.92 L10.36 1.67 L10.61 1.44 L10.87 1.24 L11.14 1.07 L11.42 0.95 L11.71 0.88Z" fill="none" stroke="rgba(255,255,255,.55)" stroke-width=".6"/></symbol>
+<linearGradient id="pcaOkGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5BE38D"/><stop offset="1" stop-color="#16A34A"/></linearGradient><linearGradient id="pcaVbGrad2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6EE7A0"/><stop offset=".55" stop-color="#22C55E"/><stop offset="1" stop-color="#15803D"/></linearGradient><symbol id="vb-seal" viewBox="0 0 24 24"><path d="M12.00 1.15C12.23 1.15 12.48 1.20 12.70 1.27C12.93 1.35 13.16 1.48 13.37 1.61C13.58 1.75 13.78 1.93 13.97 2.09C14.16 2.26 14.34 2.45 14.52 2.61C14.69 2.77 14.86 2.93 15.04 3.05C15.21 3.18 15.39 3.28 15.58 3.36C15.77 3.44 15.97 3.49 16.18 3.52C16.39 3.56 16.62 3.56 16.86 3.58C17.10 3.59 17.36 3.58 17.61 3.60C17.86 3.62 18.13 3.64 18.38 3.69C18.62 3.74 18.87 3.81 19.09 3.92C19.30 4.02 19.51 4.16 19.67 4.33C19.84 4.49 19.98 4.70 20.08 4.91C20.19 5.13 20.26 5.38 20.31 5.62C20.36 5.87 20.38 6.14 20.40 6.39C20.42 6.64 20.41 6.90 20.42 7.14C20.44 7.38 20.44 7.61 20.48 7.82C20.51 8.03 20.56 8.23 20.64 8.42C20.72 8.61 20.82 8.79 20.95 8.96C21.07 9.14 21.23 9.31 21.39 9.48C21.55 9.66 21.74 9.84 21.91 10.03C22.07 10.22 22.25 10.42 22.39 10.63C22.52 10.84 22.65 11.07 22.73 11.30C22.80 11.52 22.85 11.77 22.85 12.00C22.85 12.23 22.80 12.48 22.73 12.70C22.65 12.93 22.52 13.16 22.39 13.37C22.25 13.58 22.07 13.78 21.91 13.97C21.74 14.16 21.55 14.34 21.39 14.52C21.23 14.69 21.07 14.86 20.95 15.04C20.82 15.21 20.72 15.39 20.64 15.58C20.56 15.77 20.51 15.97 20.48 16.18C20.44 16.39 20.44 16.62 20.42 16.86C20.41 17.10 20.42 17.36 20.40 17.61C20.38 17.86 20.36 18.13 20.31 18.38C20.26 18.62 20.19 18.87 20.08 19.09C19.98 19.30 19.84 19.51 19.67 19.67C19.51 19.84 19.30 19.98 19.09 20.08C18.87 20.19 18.62 20.26 18.38 20.31C18.13 20.36 17.86 20.38 17.61 20.40C17.36 20.42 17.10 20.41 16.86 20.42C16.62 20.44 16.39 20.44 16.18 20.48C15.97 20.51 15.77 20.56 15.58 20.64C15.39 20.72 15.21 20.82 15.04 20.95C14.86 21.07 14.69 21.23 14.52 21.39C14.34 21.55 14.16 21.74 13.97 21.91C13.78 22.07 13.58 22.25 13.37 22.39C13.16 22.52 12.93 22.65 12.70 22.73C12.48 22.80 12.23 22.85 12.00 22.85C11.77 22.85 11.52 22.80 11.30 22.73C11.07 22.65 10.84 22.52 10.63 22.39C10.42 22.25 10.22 22.07 10.03 21.91C9.84 21.74 9.66 21.55 9.48 21.39C9.31 21.23 9.14 21.07 8.96 20.95C8.79 20.82 8.61 20.72 8.42 20.64C8.23 20.56 8.03 20.51 7.82 20.48C7.61 20.44 7.38 20.44 7.14 20.42C6.90 20.41 6.64 20.42 6.39 20.40C6.14 20.38 5.87 20.36 5.62 20.31C5.38 20.26 5.13 20.19 4.91 20.08C4.70 19.98 4.49 19.84 4.33 19.67C4.16 19.51 4.02 19.30 3.92 19.09C3.81 18.87 3.74 18.62 3.69 18.38C3.64 18.13 3.62 17.86 3.60 17.61C3.58 17.36 3.59 17.10 3.58 16.86C3.56 16.62 3.56 16.39 3.52 16.18C3.49 15.97 3.44 15.77 3.36 15.58C3.28 15.39 3.18 15.21 3.05 15.04C2.93 14.86 2.77 14.69 2.61 14.52C2.45 14.34 2.26 14.16 2.09 13.97C1.93 13.78 1.75 13.58 1.61 13.37C1.48 13.16 1.35 12.93 1.27 12.70C1.20 12.48 1.15 12.23 1.15 12.00C1.15 11.77 1.20 11.52 1.27 11.30C1.35 11.07 1.48 10.84 1.61 10.63C1.75 10.42 1.93 10.22 2.09 10.03C2.26 9.84 2.45 9.66 2.61 9.48C2.77 9.31 2.93 9.14 3.05 8.96C3.18 8.79 3.28 8.61 3.36 8.42C3.44 8.23 3.49 8.03 3.52 7.82C3.56 7.61 3.56 7.38 3.58 7.14C3.59 6.90 3.58 6.64 3.60 6.39C3.62 6.14 3.64 5.87 3.69 5.62C3.74 5.38 3.81 5.13 3.92 4.91C4.02 4.70 4.16 4.49 4.33 4.33C4.49 4.16 4.70 4.02 4.91 3.92C5.13 3.81 5.38 3.74 5.62 3.69C5.87 3.64 6.14 3.62 6.39 3.60C6.64 3.58 6.90 3.59 7.14 3.58C7.38 3.56 7.61 3.56 7.82 3.52C8.03 3.49 8.23 3.44 8.42 3.36C8.61 3.28 8.79 3.18 8.96 3.05C9.14 2.93 9.31 2.77 9.48 2.61C9.66 2.45 9.84 2.26 10.03 2.09C10.22 1.93 10.42 1.75 10.63 1.61C10.84 1.48 11.07 1.35 11.30 1.27C11.52 1.20 11.77 1.15 12.00 1.15Z" fill="url(#pcaVbGrad2)"/><path d="M5.2 9.4C6.5 5.9 9.1 4 12 4s5.5 1.9 6.8 5.4c-2.2-1.3-4.3-1.9-6.8-1.9s-4.6.6-6.8 1.9Z" fill="#fff" fill-opacity=".2"/><path d="M12.00 1.15C12.23 1.15 12.48 1.20 12.70 1.27C12.93 1.35 13.16 1.48 13.37 1.61C13.58 1.75 13.78 1.93 13.97 2.09C14.16 2.26 14.34 2.45 14.52 2.61C14.69 2.77 14.86 2.93 15.04 3.05C15.21 3.18 15.39 3.28 15.58 3.36C15.77 3.44 15.97 3.49 16.18 3.52C16.39 3.56 16.62 3.56 16.86 3.58C17.10 3.59 17.36 3.58 17.61 3.60C17.86 3.62 18.13 3.64 18.38 3.69C18.62 3.74 18.87 3.81 19.09 3.92C19.30 4.02 19.51 4.16 19.67 4.33C19.84 4.49 19.98 4.70 20.08 4.91C20.19 5.13 20.26 5.38 20.31 5.62C20.36 5.87 20.38 6.14 20.40 6.39C20.42 6.64 20.41 6.90 20.42 7.14C20.44 7.38 20.44 7.61 20.48 7.82C20.51 8.03 20.56 8.23 20.64 8.42C20.72 8.61 20.82 8.79 20.95 8.96C21.07 9.14 21.23 9.31 21.39 9.48C21.55 9.66 21.74 9.84 21.91 10.03C22.07 10.22 22.25 10.42 22.39 10.63C22.52 10.84 22.65 11.07 22.73 11.30C22.80 11.52 22.85 11.77 22.85 12.00C22.85 12.23 22.80 12.48 22.73 12.70C22.65 12.93 22.52 13.16 22.39 13.37C22.25 13.58 22.07 13.78 21.91 13.97C21.74 14.16 21.55 14.34 21.39 14.52C21.23 14.69 21.07 14.86 20.95 15.04C20.82 15.21 20.72 15.39 20.64 15.58C20.56 15.77 20.51 15.97 20.48 16.18C20.44 16.39 20.44 16.62 20.42 16.86C20.41 17.10 20.42 17.36 20.40 17.61C20.38 17.86 20.36 18.13 20.31 18.38C20.26 18.62 20.19 18.87 20.08 19.09C19.98 19.30 19.84 19.51 19.67 19.67C19.51 19.84 19.30 19.98 19.09 20.08C18.87 20.19 18.62 20.26 18.38 20.31C18.13 20.36 17.86 20.38 17.61 20.40C17.36 20.42 17.10 20.41 16.86 20.42C16.62 20.44 16.39 20.44 16.18 20.48C15.97 20.51 15.77 20.56 15.58 20.64C15.39 20.72 15.21 20.82 15.04 20.95C14.86 21.07 14.69 21.23 14.52 21.39C14.34 21.55 14.16 21.74 13.97 21.91C13.78 22.07 13.58 22.25 13.37 22.39C13.16 22.52 12.93 22.65 12.70 22.73C12.48 22.80 12.23 22.85 12.00 22.85C11.77 22.85 11.52 22.80 11.30 22.73C11.07 22.65 10.84 22.52 10.63 22.39C10.42 22.25 10.22 22.07 10.03 21.91C9.84 21.74 9.66 21.55 9.48 21.39C9.31 21.23 9.14 21.07 8.96 20.95C8.79 20.82 8.61 20.72 8.42 20.64C8.23 20.56 8.03 20.51 7.82 20.48C7.61 20.44 7.38 20.44 7.14 20.42C6.90 20.41 6.64 20.42 6.39 20.40C6.14 20.38 5.87 20.36 5.62 20.31C5.38 20.26 5.13 20.19 4.91 20.08C4.70 19.98 4.49 19.84 4.33 19.67C4.16 19.51 4.02 19.30 3.92 19.09C3.81 18.87 3.74 18.62 3.69 18.38C3.64 18.13 3.62 17.86 3.60 17.61C3.58 17.36 3.59 17.10 3.58 16.86C3.56 16.62 3.56 16.39 3.52 16.18C3.49 15.97 3.44 15.77 3.36 15.58C3.28 15.39 3.18 15.21 3.05 15.04C2.93 14.86 2.77 14.69 2.61 14.52C2.45 14.34 2.26 14.16 2.09 13.97C1.93 13.78 1.75 13.58 1.61 13.37C1.48 13.16 1.35 12.93 1.27 12.70C1.20 12.48 1.15 12.23 1.15 12.00C1.15 11.77 1.20 11.52 1.27 11.30C1.35 11.07 1.48 10.84 1.61 10.63C1.75 10.42 1.93 10.22 2.09 10.03C2.26 9.84 2.45 9.66 2.61 9.48C2.77 9.31 2.93 9.14 3.05 8.96C3.18 8.79 3.28 8.61 3.36 8.42C3.44 8.23 3.49 8.03 3.52 7.82C3.56 7.61 3.56 7.38 3.58 7.14C3.59 6.90 3.58 6.64 3.60 6.39C3.62 6.14 3.64 5.87 3.69 5.62C3.74 5.38 3.81 5.13 3.92 4.91C4.02 4.70 4.16 4.49 4.33 4.33C4.49 4.16 4.70 4.02 4.91 3.92C5.13 3.81 5.38 3.74 5.62 3.69C5.87 3.64 6.14 3.62 6.39 3.60C6.64 3.58 6.90 3.59 7.14 3.58C7.38 3.56 7.61 3.56 7.82 3.52C8.03 3.49 8.23 3.44 8.42 3.36C8.61 3.28 8.79 3.18 8.96 3.05C9.14 2.93 9.31 2.77 9.48 2.61C9.66 2.45 9.84 2.26 10.03 2.09C10.22 1.93 10.42 1.75 10.63 1.61C10.84 1.48 11.07 1.35 11.30 1.27C11.52 1.20 11.77 1.15 12.00 1.15Z" fill="none" stroke="rgba(255,255,255,.55)" stroke-width=".5"/></symbol>
 <linearGradient id="pcaVbGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4FC3FF"/><stop offset=".5" stop-color="#2F7BFF"/><stop offset="1" stop-color="#6D3BFF"/></linearGradient>
 </defs></svg>
 
@@ -12504,5 +12504,1086 @@ html body :is(.game-card-img-wrap,.voucher-card-stack,.pc-img-wrap):not(#z1):not
 }
 </style>
 
+<style id="pca-floating-glass">
+@layer pcaFinal{
+html[data-theme="dark"]{--dk-s:#142046;--dk-s2:#1B2A5A;--dk-bd:rgba(255,255,255,.09);--dk-tx:#EAF0FF;--dk-t2:#A9B6D6;--dk-t3:#7E8DB3;--bg:#0A1126 !important;--c-bg:#0A1126 !important;--surface:#142046 !important;--surface-alt:#1B2A5A !important;--panel-bg:#142046 !important;--card-bg:#142046 !important;--line:rgba(255,255,255,.09) !important;--border:rgba(255,255,255,.09) !important;--fx-line:rgba(255,255,255,.09) !important;--fx-fill:#142046 !important;--text:#EAF0FF !important;--text-secondary:#A9B6D6 !important;--text-muted:#7E8DB3 !important;--text-faint:#54638A !important;--skel-shine:#1B2A5A !important;--g-fill:#142046 !important;--g-fill-strong:#142046 !important;--g-solid:#142046 !important;--g-border:rgba(255,255,255,.09) !important;--g-border-hi:rgba(255,255,255,.12) !important;--accent-soft:rgba(37,87,245,.2) !important;--pca-soft:rgba(37,87,245,.18) !important;--pca-line:rgba(110,155,255,.3) !important;color-scheme:dark}
+html[data-theme="dark"] body{color:#EAF0FF !important}
+html[data-theme="dark"] ::placeholder{color:#7E8DB3 !important;opacity:1}
+html[data-theme="dark"] :is(input,textarea,select){color:#EAF0FF !important;caret-color:#6E9BFF}
+html[data-theme="dark"] .header-icon .ui-icon,html[data-theme="dark"] #pca-theme-switch svg{stroke:#EAF0FF !important;color:#EAF0FF !important}
+html[data-theme="dark"] header#app-header .header-icon{background-color:#1B2A5A !important}
+html[data-theme="dark"] body header#app-header .header-brand:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body header#app-header .header-icons-group:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body :is(.game-card,.voucher-card,.popular-card):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body :is(.game-card,.voucher-card,.popular-card) :is(.game-card-name,.voucher-card-name):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body nav#bottom-nav.bottom-nav:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5)::before{background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body #wallet-topup-payment-info .pmx-qrbox .pmx-qr:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] #wallet-topup-overlay .wallet-topup-amount-input:focus:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:transparent !important;background-image:none !important}
+html[data-theme="dark"] .order-ok-check:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] .voucher-card-stack img:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] .history-card:active:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] .detail-form-card input[type="text"]:focus:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:transparent !important;background-image:none !important}
+html[data-theme="dark"] .detail-form-card select option:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:transparent !important;background-image:none !important}
+html[data-theme="dark"] .profile-edit-field input[type="text"]:focus:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:transparent !important;background-image:none !important}
+html[data-theme="dark"] .id-fail-card:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] .wallet-topup-amount-input:focus:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:transparent !important;background-image:none !important}
+html[data-theme="dark"] #order-detail-body .od-rows:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] #wallet-topup-detail-body .detail-grid:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] #order-detail-body .od-rows .od-row>span:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"]:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body .header .header-icon:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body .package-card.selected:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body :is(.qa .qa-ic,.pt-ic,.wf-act-ic,.rdm-ic,.wbc2-ic,.auth-gate-icon,.wallet-balance-icon,.notif-order-ic,.empty-state-icon,.game-desc-head-icon):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body :is(.social-link-icon,.payment-option-icon,.upload-shot-icon,.modal-close,.pm-copy-btn,.tab-back-btn,.guide-card-close,.wallet-topup-row-icon):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body .btn-secondary:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body .btn-outline:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body :is(input,textarea,select):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:transparent !important;background-image:none !important}
+html[data-theme="dark"] body .pca-fl:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body .wbc2 .wallet-topup-btn:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body .avatar-upload-circle:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body .pc-divider:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body .pc-stat:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body .profile-hero-edit-btn:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body .onboarding-overlay:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body .onboarding-card:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body .onboarding-logo:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body .onboarding-card .ob-plate:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body .google-login-btn:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body .game-search-wrap .game-search-clear:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body :is(#toast,#order-tracker):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body :is(#toast,#order-tracker) .pv-ic:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body #order-tracker .pv-st i:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body #success-overlay .success-box.pv-bk:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] .pv-bk-badge .rp.b:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] .pv-bk-badge .rp.c:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body .pv-btn.ghost:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body .pv-res-card:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] .pv-res-meta:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body .game-search-wrap:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body .game-search-wrap.expanded:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] html[data-glass="off"] body .htab:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body .th-dot.on:not(.custom):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5)::after{background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body .th-seg:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body .th-seg button.on:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body .th-reset:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body .th-reset:active:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] html[data-glass="off"] body .title-header:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] html[data-glass="off"] body .htabs:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] html[data-glass="off"] body .htab.active:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body :is(.game-card,.popular-card,.voucher-card):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] html[data-glass="off"] body :is(.game-card,.popular-card,.voucher-card):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body :is(.game-card-img-wrap,.voucher-card-stack):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body .wbc2 .wbc2-tag:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5)::before{background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body .wbc2 .wbc2-actions .wallet-topup-btn:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body :is(.pkg-type-tab,.pay-type-tab,.history-status-tab).active:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body .slide-confirm-wrap.pca-dis:not(.completed):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body .bullet-chat-badge:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body .ch-ic:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body .hc-again:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body .od-again:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body #detail-package-list .type-currency .pc-stock-badge:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body .history-card>.hc-again:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body .history-card>.hc-again:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5)::after{background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] .pcs-t:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] .pcs-p:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] .pcs-o:active:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] .pcs-o.sel:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] #pca-steps:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] #pca-steps .st i:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] #pca-steps .ln:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body #wallet .wbc2 .wallet-topup-btn:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body #bullet-chat-wrapper .bullet-chat-badge:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body :is(#home,#voucher) .popular-scroll-wrap :is(.game-card,.voucher-card):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body #account-info-section .detail-form-card input:focus:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:transparent !important;background-image:none !important}
+html[data-theme="dark"] body #detail-pay-type-tabs .pay-type-tab:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body .modal-box:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] nav#bottom-nav:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5)::before{background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] nav#bottom-nav .nav-item-wallet .wallet-glow:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body nav#bottom-nav:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5)::before{background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body .payment-option:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5)::after{background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body .profile-card .pc-topup-btn:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body #onboarding-close-btn:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body #detail-package-list .package-card.type-pc2:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body #detail-package-list .package-card.type-pc2.selected:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body div.package-grid-scroll:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] #pca-welcome .wl-card:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] #pca-welcome .wl-x:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] #pca-welcome .wl-steps li:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] #pca-welcome .wl-login:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body #wallet .wbc2 .wbc2-tag:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body #wallet .wbc2 .wbc2-actions .wbc2-hist:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body #onboarding-overlay .onboarding-logo:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body #onboarding-overlay[data-ctx="link"] .onboarding-card:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body #onboarding-overlay[data-ctx="link"] #onboard-google-btn:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body #onboarding-overlay[data-ctx="link"] #onboard-step-login .ob-plate:last-child:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body #onboarding-overlay[data-ctx="first"]:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body #onboarding-overlay[data-ctx="first"] #onboarding-close-btn:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body #onboarding-overlay[data-ctx="first"] #onboard-step-login .ob-plate:last-child:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"].lite body header#app-header:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"].lite body nav#bottom-nav:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5)::before{background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] .pmx-qr:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] .pmx-qrpanel:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] .pmx-qrbox:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] .pmx-save:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] .pmx-tear u:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] .pmx-row:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] .pmx-qrcard:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] .pmx-b1:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"].lite body :is(.wallet-topup-row,.wtx-row):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] .pmx-B .pmx-ver:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] .pmx-A .pmx-ver:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] .acp-card:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body header#app-header.header:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body .htabs:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body .detail-form-card :is(input[type=text],input[type=number],input[type=tel],select):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:transparent !important;background-image:none !important}
+html[data-theme="dark"] body .qty-stepper:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body .qty-ctrl:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body .qty-ctrl button:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body #pca-steps.pca-steps-v2:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] #pca-steps.pca-steps-v2 .ps b:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] #tg-hdr-panel:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] #tg-hdr-panel .tg-p-item:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] #tg-hdr-panel .tg-p-item.new:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body .bk-tear i:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body .bk-shot img:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body .bk-note:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body :is(.modal-box,.success-box):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body .pca-batt:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body #onboarding-overlay:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body #onboarding-overlay .google-login-btn svg:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body #bullet-chat-wrapper .bullet-chat-badge .live-dot:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] .pcw-card:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] .pcw-row:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] #sys-hdr-pop:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body header#app-header :is(.header-brand,.header-icons-group):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body #wallet .wtabs:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body #wallet :is(.wallet-topup-row,.wtx-row):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body :is(.pc-top,.pc-stat,.detail-form-card,.modal-box,.success-box,.auth-gate,.htabs,.pkg-type-tabs,.pay-type-tabs,.prefs-tile,.notif-item,.pca-fl,#pca-pill):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body .pmx-qrbox .pmx-qr:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body .pmx-qrcard .pmx-qr:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body .nc-pill:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body .nc-pill-country:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body #onboarding-overlay .onboarding-card:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body #onboarding-overlay #onboard-step-login .ob-plate:last-child:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body :is(.pcaux-back,.tab-back-btn,.header-icon[onclick*="closeServerSelect"],.header-icon[onclick*="closeTermsPage"],.header-icon[onclick*="closeNotificationsPage"],.header-icon[onclick*="closeNotificationDetail"]):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body #wallet .wallet-topup-btn:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body #wallet .wtabs .wtabs-ind:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body #wallet .wtx-ic.wtx-shop:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body #wallet .wallet-topup-note.rejected:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body #history .history-date-chip:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body #history .history-status-tabs:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body #history .history-status-tab.active:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body #history-container .history-card:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body #history-container .history-card:active:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body #history-container .history-card>.hc-again:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body #profile .pc-top:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body #profile .profile-id-copy-btn:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body #profile .pc-topup-btn:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body #profile .pc-stat:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body #profile .profile-hero-edit-btn:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body #profile > .detail-form-card:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body #profile .social-link-btn:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body :is(#wallet,#history,#profile) .auth-gate:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] .pcsk .c:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body .pca-back-btn:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body .pca-back-btn:active:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body #name-check .mlr-panel :is(input,select):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:transparent !important;background-image:none !important}
+html[data-theme="dark"] body #name-check #nc-result .nc-clear-btn:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body #name-check #nc-result .id-fail-card:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body header#app-header .header-icons-group .header-icon:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body #wallet-topup-overlay .wallet-topup-amount-input:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:transparent !important;background-image:none !important}
+html[data-theme="dark"] body #wallet-topup-payment-info .pmx-qrbox:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body :is(header#app-header .header-brand, header#app-header .header-icons-group, nav#bottom-nav, nav#bottom-nav::before, #home-tabs, .modal-box, .success-box, .onboarding-card, .order-ok-box, #toast, #order-tracker):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body :is(#home-tabs.htabs,.pkg-type-tabs,.pay-type-tabs,.wtabs,.history-status-tabs):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body :is(.game-card,.popular-card,.package-card,.history-card,.list-card,.detail-form-card,.game-desc-card):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"].pca-flat body :is(.voucher-card,.popular-card,.game-card):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"].pca-flat body :is(.game-card,.voucher-card,.popular-card) :is(.game-card-name,.voucher-card-name):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"].pca-flat body :is(.game-card,.voucher-card,.popular-card,.topup-card).card-pin-charging:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body .rc-card:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"]:root body :is(#home-tabs.htabs,.htabs,.pkg-type-tabs,.pay-type-tabs,.wtabs,.history-status-tabs):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"]:root body #notif-page .notif-item:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"]:root body #notif-detail .notif-item:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"]:root body .notif-item:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"]:root body :is(.gsk-tile,.gsk-pop,.gsk-vpop):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"]:root body :is([data-htab="game"] #home #home-prov-tabs,#voucher #voucher-prov-tabs):empty:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"]:root body nav#bottom-nav.bottom-nav:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5)::before{background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"]:root body #name-check .rg-card:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"]:root body #name-check #nc-game:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"]:root body #name-check .rg-rows:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"]:root body #name-check #nc-result .rc-reg:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"]:root body #name-check #nc-result .nc-clear-btn:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"]:root body #name-check #nc-result .id-fail-card:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body #name-check #nc-result .rc-reg:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body .pay-type-tab.active .ptab-ic:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body #name-check #nc-result .rc-card:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"]:root body #name-check #nc-result .rc-card:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body nav#bottom-nav.bottom-nav:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body nav#bottom-nav.bottom-nav .nav-item-wallet .nav-icon-wrap-wallet:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body #home-tabs.htabs:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body header#app-header.header :is(.header-brand,.header-icons-group):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body header#app-header.header .header-icons-group .header-icon:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] #pca-support:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body #pca-pill:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body .pca-sk2 .r:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body .pca-sk2 .pm:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body .pmx-qrcard:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body .pmx-qrbox:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body :is(.pmx-qrcard,.pmx-qrbox) .pmx-qr:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body :is(.modal-box,.success-box,.pv-res-card,.onboarding-card,#toast,#order-tracker,.pcs-p,.pmx-host):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body #wallet-topup-overlay .modal-box:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5)::before{background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body :is(input[type=text],input[type=number],input[type=tel],input[type=email],input[type=password],input[type=search],textarea,select,.pcs-t,input[id$="transaction-id"],.wallet-topup-amount-input):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:transparent !important;background-image:none !important}
+html[data-theme="dark"] body :is(#home,#voucher,#server-select,.content-area) :is(.game-card,.voucher-card) :is(.game-card-name,.voucher-card-name):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:transparent !important;background-image:none !important}
+html[data-theme="dark"] body :is(.game-card-img-wrap,.voucher-card-stack,.pc-img-wrap):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s) !important;background-image:none !important}
+html[data-theme="dark"] body :is(.qa-ic,.pt-ic,.wf-act-ic,.rdm-ic,.wbc2-ic,.ch-ic,.notif-order-ic,.hdr-dep,.game-desc-head-icon,.auth-gate-icon,.empty-state-icon,.wallet-balance-icon,.upload-shot-icon):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] #wallet-topup-overlay:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] #wallet-topup-overlay .modal-close:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] #wallet-topup-overlay .payment-option.selected:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] .badge-success:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] .badge-processing:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] .game-desc-redeem-btn .rdm-ic:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] .success-check:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] .wallet-topup-row-icon.st-completed:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] .btn:not(.btn-primary):not(.btn-secondary):not(.btn-ghost):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] .bottom-nav:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5)::after{background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] .game-card:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] .package-card:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] .voucher-card:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] .popular-card:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] .list-card:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] .history-card:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] .detail-form-card:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] .profile-card:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] .btn-primary:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] .confirm-id-btn:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] .wallet-topup-btn:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] .pc-topup-btn:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] #pca-pill button:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5)::after{background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body .game-search-wrap .game-search-clear:active:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] .pv-bk-badge .rp.a:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body .htab:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5)::before{background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body .th-preview:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body .title-header:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body :is(#detail-payment-methods,#wallet-topup-payment-methods) .payment-option:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body :is(#detail-payment-methods,#wallet-topup-payment-methods) .payment-option.selected:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body #detail-package-list .package-card.type-currency:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body #detail-package-list .package-card.type-currency.selected:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body #detail-package-list .type-currency .stock-high:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body #bullet-chat-wrapper.bullet-chat-wrapper:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body #bullet-chat-wrapper.bullet-chat-wrapper:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5)::before{background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body header#app-header:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5)::before{background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body nav#bottom-nav .nav-item.active:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body :is(#home,#voucher,#server-select,.content-area) :is(.game-card,.voucher-card):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:transparent !important;background-image:none !important}
+html[data-theme="dark"] body :is(.htab.active,.pkg-type-tab.active,.history-status-tab.active):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body #profile-prefs-body .prefs-tile:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body nav#bottom-nav .nav-item-wallet .nav-icon-wrap-wallet:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body :is(.btn-primary,.auth-gate .btn,.google-login-btn,.confirm-id-btn):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body nav#bottom-nav .nav-item:not(.nav-item-wallet).active:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body nav#bottom-nav .nav-item:not(.nav-item-wallet):active:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body .modal-box:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body .success-box:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body #app-header:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body .dhero-top .dh-btn:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body .payment-option.selected:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body :is(.gc-b,.pc-tag):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5)::after{background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body .gc-p:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body .pca-osk-row:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body .pca-osk-row:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5)::after{background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body .pca-osk-chips:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5)::after{background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body :is(.htabs,.pkg-type-tabs,.pay-type-tabs,.popular-scroll-wrap,.games-grid-scroll,.history-status-tabs):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body nav#bottom-nav:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5)::before{background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body .profile-card .pc-top:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body .profile-card .pc-stat:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body .profile-card .pca-sk:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5)::after{background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body .profile-card #profile-card-balance.pca-sk:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5)::after{background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body .dhero-top .dh-btn.dh-back:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body .dhero-top .dh-btn.dh-fav:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] .dhero-top .dh-btn.dh-back:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] .dhero-top .dh-btn.dh-fav:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] .dh-btn.dh-back:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] .dh-btn.dh-fav:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] #detail-qty-box .qty-stepper:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] .qty-stepper:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] .qty-ctrl button:disabled:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body :is(.gc-b,.pc-tag):is(.gc-top,.gc-hot,.pc-tag-top,.pc-tag-hot):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5)::before{background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body #onboarding-close-btn:active:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] .ob-or:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5)::before{background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] .ob-or:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5)::after{background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body #detail-package-list .type-pc2 .pc-stock-badge:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body #wallet .wallet-balance-card.wbc2:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5)::before{background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body #wallet .wallet-balance-card.wbc2:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5)::after{background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body #onboarding-overlay .ob-or:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5)::before{background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body #onboarding-overlay .ob-or:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5)::after{background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body #onboarding-overlay[data-ctx="first"]:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5)::before{background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body #onboarding-overlay[data-ctx="first"]:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5)::after{background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body .gsk:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5)::after{background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body header#app-header.header:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body nav#bottom-nav.bottom-nav:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5)::before{background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"].lite body header#app-header.header:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"].lite body nav#bottom-nav.bottom-nav:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5)::before{background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] .pmx-host>.pmx-wrap-inner:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] .pmx-A .pmx-ver:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] .pmx-cp.soft:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body #notif-page .notif-item:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body #game-detail .game-desc-card:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body .wtabs:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body .wtabs-ind:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body :is(.wallet-topup-row,.wtx-row):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body .htab.active:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] #pca-steps.pca-steps-v2 .pl:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body header#app-header .tg-hdr:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body .bk-actions:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body :is(header#app-header .header-brand,.pc-top,.pc-stat,.detail-form-card,.modal-box,.success-box,.auth-gate,.htabs,.pkg-type-tabs,.pay-type-tabs,.prefs-tile,.notif-item,.pca-fl,#pca-pill):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body :is(.game-card,.voucher-card,.popular-card,.package-card,.history-card,.list-card,.wallet-topup-row,.wtx-row,.google-account-card):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body header#app-header .header-icon:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body #onboarding-overlay #onboard-step-login .ob-plate:last-child:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body :is(.btn-outline,.pv-btn.ghost,.google-signout-btn,.pmx-b2):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body header#app-header :is(.header-brand,.header-icons-group):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"].pca-bal-wait body #wallet-balance-amount:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] .pcw-bub:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] .pcw-body:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] #sys-hdr-pop .bar:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body header#app-header .header-icons-group .header-icon:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body #wallet .wtabs:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body #wallet .wtabs .wtabs-ind:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body #wallet :is(.wallet-topup-row,.wtx-row):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body :is(input[type=text],input[type=number],input[type=tel],input[type=email],input[type=password],input[type=search],textarea,select,.pcs-t):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:transparent !important;background-image:none !important}
+html[data-theme="dark"] body :is(input[type=text],input[type=number],input[type=tel],input[type=email],input[type=password],input[type=search],textarea,select,.pcs-t):focus:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:transparent !important;background-image:none !important}
+html[data-theme="dark"] body .pcs.open .pcs-t:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body #app-header :is(.header-brand,.header-icons-group):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body .htabs-wrap .htabs:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body #game-search-input.game-search-input:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:transparent !important;background-image:none !important}
+html[data-theme="dark"] body #wallet .wallet-topup-btn-icon:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body #wallet .wallet-topup-row-icon.st-completed:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body #wallet .wtx-ic.st-completed:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body #wallet .wallet-topup-row-icon.st-processing:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body #wallet .wtx-ic.st-processing:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body :is(#wallet,#history) .badge-success:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body :is(#wallet,#history) .badge-processing:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body #history .history-status-count:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body #history .history-status-tab.active .history-status-count:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body #history-container .history-card>.hc-again:active:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body .htabs:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body nav.bottom-nav:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5)::before{background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] .pcsk .b:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body :is(#home,#voucher,#server-select,.page-section,.content-area) :is(.game-card,.popular-card):not(.game-row) .game-card-name:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:transparent !important;background-image:none !important}
+html[data-theme="dark"] body :is(#home,#voucher,#server-select,.page-section,.content-area) :is(.game-card,.popular-card):not(.game-row) .game-card-name:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5)::before{background-color:transparent !important;background-image:none !important}
+html[data-theme="dark"] body :is(#home,#voucher,#server-select,.page-section,.content-area) :is(.voucher-card,.popular-voucher-card) .voucher-card-name:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:transparent !important;background-image:none !important}
+html[data-theme="dark"] body :is(#home,#voucher,#server-select,.page-section,.content-area) :is(.voucher-card,.popular-voucher-card) .voucher-card-name:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5)::before{background-color:transparent !important;background-image:none !important}
+html[data-theme="dark"] body #home-tabs.htabs:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body header#app-header .header-brand:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body header#app-header .header-icons-group:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body :is(.voucher-card-stack,.game-card-img-wrap):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body .dhero:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"]:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body :is(.voucher-card,.game-card,.package-card):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body #name-check .mlr-hero-ic:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body #name-check .mlr-btn-ic:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body #name-check #nc-result .id-result-card:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body :is(.wl-ic,.pv-ic,.ptab-ic,.bk-ic,.osk-ic,.pa-ic,.tg-p-ic,.wtx-ic,.pv-res-ic,.pca-ban-ic,.pc-tag-icon,.dh-btn,.header-menu-btn,.favorite-game-btn):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body :is(#toast,#order-tracker):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"].pca-flat body :is(.game-card-img-wrap,.voucher-card-stack,.pc-img-wrap):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"]:root body :is(.gsk,.game-card-img-wrap:not(.gsk-done),.pc-img-wrap:not(.gsk-done)):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"]:root body :is([data-htab="game"] #home #home-prov-tabs,#voucher #voucher-prov-tabs):empty:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5)::before{background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"]:root body .bullet-chat-container:has(#bullet-chat-track:empty):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5)::after{background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"]:root body .games-count-badge:empty:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"]:root body header#app-header .header-brand:has(#hb-logo[style*="hidden"]):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5)::after{background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"]:root body #name-check .rg-row:focus-within:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"]:root body #name-check #nc-result .rc-card:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"]:root body #name-check #nc-result .rc-card:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5)::after{background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body #name-check #nc-result .rc-card:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body #name-check #nc-result .rc-card:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5)::after{background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body #profile .social-link-icon:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body .pay-type-tab .ptab-ic:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body #pca-steps.pca-steps-v2 .ps b:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body #pca-steps.pca-steps-v2 .pl:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body .rc-reg:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body #name-check #nc-result .rc-reg:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body :is(.game-card,.voucher-card):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body :is(.game-card,.voucher-card,.popular-card) :is(.game-card-name,.voucher-card-name):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body header#app-header .header-icon.header-menu-btn:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body header#app-header .header-icon.header-menu-btn:active:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body :is(#detail-payment-methods,#wallet-topup-payment-methods) .payment-option-icon:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){background-color:var(--dk-s2) !important;background-image:none !important}
+html[data-theme="dark"] body header#app-header .header-icon .ui-icon:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] .detail-form-card select option:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] .wallet-topup-btn:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] .google-login-btn:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] .wallet-balance-icon:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] .wallet-topup-btn-icon:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] body .header .header-icon .ui-icon:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] body :is(.social-link-icon,.payment-option-icon,.upload-shot-icon,.modal-close,.pm-copy-btn,.tab-back-btn,.guide-card-close,.wallet-topup-row-icon) :is(svg,.ui-icon):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] body .game-search-wrap .game-search-input:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] body :is(#toast,#order-tracker):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] body :is(#toast,#order-tracker) .pv-title:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] body #order-tracker .pv-st.done span:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] body #order-tracker .pv-st.active span:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] body #success-overlay .pv-bk-title:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] body .pv-btn.ghost:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] body .pv-res-title:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] .pv-res-meta .v:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] body .title-header:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] body .bullet-chat:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] body #detail-package-list .type-currency .pc-amount-badge:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] body #detail-package-list .type-currency .pc-price:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] body .id-result-name:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] .pcs-t.has:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] .pcs-o:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] #pca-steps .st.on:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] #pca-intro .g:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] body #bullet-chat-wrapper .bullet-chat:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] body .dhero-top .dh-btn:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] body #account-info-section .detail-form-card label:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] body .profile-card .pc-stat b:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] #pca-welcome .wl-card:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] #pca-welcome .wl-t:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] body #onboarding-overlay .onboarding-title:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] body #onboarding-overlay .onboarding-sub b:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] body #onboarding-overlay[data-ctx="link"] #onboard-google-btn:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] body #onboarding-overlay[data-ctx="first"] #onboarding-close-btn:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] body .wtx-title:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] body .wtx-amt:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] .acp-card:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] body .detail-form-card select.has-value:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] body .qty-ctrl #qty-num:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] #tg-hdr-panel:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] body .bk-amt b:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] body .bk-prod-tx b:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] body .od-rows .od-row>b:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] body .bk-note:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] body .pca-batt:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] .pcw-row b:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] .pcw-cdr b:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] #sys-hdr-pop:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] body #wallet .wallet-topup-amount:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] body .nc-pill:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] body .game-card .game-card-name:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] body #wallet :is(.wallet-topup-amount,.wtx-amt):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] body #wallet .wtx-title:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] body #history-container .list-info h5:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] body #history-container .list-amount h5:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] body #profile .profile-hero-name:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] body #profile .pc-stat b:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] body #profile .collapsible-header>label:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] body #profile .prefs-tile .pt-label:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] body :is(#home,#voucher,#server-select,.content-area) :is(.game-card,.voucher-card,.popular-card) :is(.game-card-name,.voucher-card-name):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] body :is(#all-games-grid,#voucher-games-grid) .empty-state-title:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] body #home-tabs .htab:not(.active) .htab-t:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] body #name-check .mlr-title:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] body #name-check .mlr-panel :is(input,select):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] body #name-check #nc-result .nc-name-row:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] body #wallet .wbc2 .wallet-topup-btn:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] body .rc-name:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"]:root body #name-check #nc-game:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"]:root body #name-check .rg-row :is(input,select):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] body #name-check .rg-title:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] body #name-check #nc-game:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] body #name-check .rg-row :is(input,select):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] body #name-check #nc-result .rc-name:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] body header#app-header .header-icon.header-menu-btn :is(svg,.ui-icon):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] body #pca-pill>span b:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-tx) !important}
+html[data-theme="dark"] .voucher-copy-btn.copy-maxed:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] .voucher-copy-btn:disabled:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] body .game-search-wrap .game-search-clear:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] body :is(#toast,#order-tracker) .pv-msg:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] body #toast .pv-x:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] body #order-tracker .pv-st span:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] body #success-overlay .pv-bk-sub:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] body .pv-res-sub:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] body .th-seg button:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] body .th-reset:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] body :is(.pkg-type-tab,.pay-type-tab,.history-status-tab):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] body .admin-status-bar:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] body #detail-package-list .type-currency .pc-stock-badge:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] body #detail-package-list .type-currency .pc-cur:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] body .profile-card .pc-stat .pc-label:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] body #onboarding-close-btn:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] #pca-welcome .wl-x:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] #pca-welcome .wl-s:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] #pca-welcome .wl-tx span:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] body #wallet .wbc2 .wallet-min-hint:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] body #onboarding-overlay .onboarding-logo-status:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] body #onboarding-overlay .onboarding-sub span:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] body .voucher-copy-btn:is(.copy-maxed,:disabled):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] body .wtab:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] body .wtx-date:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] .acp-sub:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] body .detail-form-card select:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] #tg-hdr-panel .tg-p-tx span:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] #tg-hdr-panel .tg-p-empty:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] body .bk-amt small:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] body .bk-prod-tx span:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] body .od-rows .od-row>span:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] body .bk-sec:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] .pcw-cd:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] #sys-hdr-pop .k:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] body #wallet .wtabs .wtab:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] body .nc-pill em:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] body #onboarding-overlay .ob-or:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] body #voucher>.empty-msg:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] body #wallet .wtab:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] body #wallet :is(.wallet-topup-meta,.wtx-meta):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] body #history .history-date-chip:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] body #history .history-status-tab:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] body #history .history-status-count:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] body #history .history-date-header:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] body #history-container .list-info p:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] body #profile .profile-hero-id:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] body #profile .pc-stat .pc-label:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] body :is(#all-games-grid,#voucher-games-grid) .empty-state-sub:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] body .nc-name-row .nc-region:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] body #name-check .mlr-sub:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] body #name-check .mlr-note:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] body #name-check #nc-result .nc-server:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"]:root body #order-tracker .pv-x:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"]:root body .hc-eta .e-el:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"]:root body #name-check .rg-card .mlr-empty:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"]:root body #name-check .rg-k:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"]:root body #name-check .rg-note:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"]:root body #name-check #nc-result .rc-reg:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5)::before{color:var(--dk-t2) !important}
+html[data-theme="dark"] body #name-check .rg-sub:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] body #name-check .rg-card .mlr-empty:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] body #name-check .rg-k:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] body #name-check #nc-result .rc-reg:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5)::before{color:var(--dk-t2) !important}
+html[data-theme="dark"] body #name-check .rg-note:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] body #pca-steps.pca-steps-v2 .ps:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] body #pca-steps.pca-steps-v2 .ps b:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] body .rc-reg:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5)::before{color:var(--dk-t2) !important}
+html[data-theme="dark"] body nav#bottom-nav.bottom-nav .nav-item:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] body #home-tabs.htabs .htab:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t2) !important}
+html[data-theme="dark"] body input[id$="transaction-id"]:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5)::placeholder{color:var(--dk-t2) !important}
+html[data-theme="dark"] .prefs-tile .pt-state:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t3) !important}
+html[data-theme="dark"] body :is(input,textarea):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5)::placeholder{color:var(--dk-t3) !important}
+html[data-theme="dark"] .pv-bk-label:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t3) !important}
+html[data-theme="dark"] .pv-res-meta .k:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t3) !important}
+html[data-theme="dark"] body .slide-confirm-wrap.pca-dis:not(.completed) .btn:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t3) !important}
+html[data-theme="dark"] body #detail-package-list .type-currency .pc-cur:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t3) !important}
+html[data-theme="dark"] .pcs-t:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t3) !important}
+html[data-theme="dark"] .pcs-t svg:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t3) !important}
+html[data-theme="dark"] #pca-steps .st:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t3) !important}
+html[data-theme="dark"] #pca-steps .st i:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t3) !important}
+html[data-theme="dark"] body #account-info-section .detail-form-card input:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5)::placeholder{color:var(--dk-t3) !important}
+html[data-theme="dark"] body #profile-prefs-body .prefs-group-title:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t3) !important}
+html[data-theme="dark"] .ob-or:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t3) !important}
+html[data-theme="dark"] body #onboarding-overlay .ob-or:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t3) !important}
+html[data-theme="dark"] body .wtx-amt.void:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t3) !important}
+html[data-theme="dark"] body .wtx-meta:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t3) !important}
+html[data-theme="dark"] body .detail-form-card :is(input,select):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5)::placeholder{color:var(--dk-t3) !important}
+html[data-theme="dark"] body .qty-total:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t3) !important}
+html[data-theme="dark"] #pca-steps.pca-steps-v2 .ps:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t3) !important}
+html[data-theme="dark"] #pca-steps.pca-steps-v2 .ps b:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t3) !important}
+html[data-theme="dark"] #tg-hdr-panel .tg-p-tx time:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t3) !important}
+html[data-theme="dark"] body .bk-when:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t3) !important}
+html[data-theme="dark"] body #wallet .wallet-topup-meta:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t3) !important}
+html[data-theme="dark"] body #wallet .wtx-amt.void:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t3) !important}
+html[data-theme="dark"] body #profile .collapsible-chevron:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t3) !important}
+html[data-theme="dark"] body #profile .prefs-group-title:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t3) !important}
+html[data-theme="dark"] body #profile .prefs-tile .pt-state:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){color:var(--dk-t3) !important}
+html[data-theme="dark"] body :is(.game-card,.voucher-card,.popular-card):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body :is(.game-card,.voucher-card,.popular-card) :is(.game-card-name,.voucher-card-name):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] .google-login-btn:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] .package-card.selected:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] #order-detail-body .od-rows:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] #wallet-topup-detail-body .detail-grid:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] #order-detail-body .od-rows .od-row:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] #order-detail-body .od-rows .od-row>span:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body :is(input,textarea,select):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body .pca-fl:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body .avatar-upload-badge:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body .onboarding-card:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body .onboarding-logo:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body .onboarding-card .ob-plate:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body :is(#toast,#order-tracker):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body .game-search-wrap:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body .game-search-wrap.expanded:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body .prefs-group + .prefs-group:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] html[data-glass="off"] body .htab:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body .th-dot:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body .th-reset:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] html[data-glass="off"] body .title-header:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] html[data-glass="off"] body .htabs:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] html[data-glass="off"] body :is(.game-card,.popular-card,.voucher-card):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body .wbc2 .wbc2-actions .wallet-topup-btn:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body .package-card .pc-selected-check:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body #detail-package-list .package-card.type-currency:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body #detail-package-list .type-currency .pc-img-wrap:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] .pcs-t:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] #pca-steps:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body :is(.htab.active,.pkg-type-tab.active,.history-status-tab.active):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body #profile-prefs-body .prefs-tile:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body nav#bottom-nav .nav-item:not(.nav-item-wallet).active:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body nav#bottom-nav .nav-item:not(.nav-item-wallet):active:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body .dhero-top .dh-fav.active:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body .profile-card .avatar-upload-circle:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body .profile-card .avatar-upload-badge:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body .id-result-check:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5)::after{border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body .onboarding-card .google-login-btn:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body #detail-package-list .package-card.type-pc2:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body div.package-grid-scroll:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body header#app-header #notif-badge-header.show:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body #onboarding-overlay[data-ctx="link"] .onboarding-logo:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body #onboarding-overlay[data-ctx="link"] #onboard-google-btn:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"].lite body header#app-header:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"].lite body nav#bottom-nav:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5)::before{border-color:var(--dk-bd) !important}
+html[data-theme="dark"] .pmx-tear:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body .detail-form-card :is(input[type=text],input[type=number],input[type=tel],select):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body .qty-stepper:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body #pca-steps.pca-steps-v2:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body header#app-header .tg-hdr .tg-hdr-dot:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body header#app-header .tg-hdr .tg-hdr-count:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] #tg-hdr-panel:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body .bk-shot img:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] #sys-hdr-pop:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] #sys-hdr-pop .r+.r:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body #wallet :is(.wallet-topup-row,.wtx-row):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body #history .history-date-chip:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body #history-container .history-card:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body #profile .pc-top:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body #profile .pc-stat:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body #profile > .detail-form-card:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body #profile .prefs-group+.prefs-group:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body #profile .prefs-tile+.prefs-tile:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body :is(#wallet,#history,#profile) .auth-gate:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body .pca-back-btn:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body .package-card.selected:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body #name-check .mlr-hero-ic:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body #name-check #nc-result .id-result-card:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body #name-check #nc-result .id-result-avatar:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body #name-check #nc-result .nc-clear-btn:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body #name-check #nc-result .id-fail-card:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body header#app-header .header-icon:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body :is(.wl-ic,.pv-ic,.ptab-ic,.bk-ic,.osk-ic,.pa-ic,.tg-p-ic,.wtx-ic,.pv-res-ic,.pca-ban-ic,.pc-tag-icon,.dh-btn,.header-menu-btn,.favorite-game-btn):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body :is(.game-card,.popular-card,.package-card,.history-card,.list-card,.detail-form-card,.game-desc-card):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"].pca-flat body :is(.voucher-card,.popular-card,.game-card):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body .rc-card:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"]:root body #name-check .rg-card:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"]:root body #name-check .rg-row+.rg-row:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body #name-check #nc-result .rc-card:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"]:root body #name-check #nc-result .rc-card:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body header#app-header .header-icons-group:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body nav#bottom-nav.bottom-nav .nav-item-wallet .nav-icon-wrap-wallet:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body #pca-pill:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body .pca-sk2 .r:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body .pca-sk2 .pm:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){border-color:var(--dk-bd) !important}
+html[data-theme="dark"] body .header .header-icon .ui-icon:not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){stroke:var(--dk-tx) !important;color:var(--dk-tx) !important}
+html[data-theme="dark"] body :is(.social-link-icon,.payment-option-icon,.upload-shot-icon,.modal-close,.pm-copy-btn,.tab-back-btn,.guide-card-close,.wallet-topup-row-icon) :is(svg,.ui-icon):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){stroke:var(--dk-tx) !important;color:var(--dk-tx) !important}
+html[data-theme="dark"] body header#app-header .header-icon.header-menu-btn :is(svg,.ui-icon):not(#dz1):not(#dz2):not(#dz3):not(#dz4):not(#dz5){stroke:var(--dk-tx) !important;color:var(--dk-tx) !important}
+/* dark: page + header + tabs fixes (high specificity) */
+html[data-theme="dark"] body #pca-bgfix:not(#dy1):not(#dy2):not(#dy3):not(#dy4):not(#dy5):not(#dy6):not(#dy7):not(#dy8){background-color:#0A1126 !important;background-image:radial-gradient(520px 420px at 8% 4%,rgba(60,100,230,.30),transparent 70%),radial-gradient(480px 400px at 96% 30%,rgba(110,70,210,.20),transparent 70%),linear-gradient(180deg,#0A1126,#0D1838) !important}
+html[data-theme="light"] body #pca-bgfix:not(#dy1):not(#dy2):not(#dy3):not(#dy4):not(#dy5):not(#dy6):not(#dy7):not(#dy8){background-color:#F5F7FC !important;background-image:linear-gradient(180deg,#F5F7FC,#EEF2FA) !important}
+html[data-theme="dark"] body header#app-header:not(#dy1):not(#dy2):not(#dy3):not(#dy4):not(#dy5):not(#dy6):not(#dy7):not(#dy8){background:transparent !important;background-image:none !important;box-shadow:none !important;border:0 !important}
+html[data-theme="dark"] body header#app-header .header-icon:not(#dy1):not(#dy2):not(#dy3):not(#dy4):not(#dy5):not(#dy6):not(#dy7):not(#dy8){background:#1B2A5A !important;background-image:none !important;border:1px solid rgba(255,255,255,.1) !important;box-shadow:none !important}
+html[data-theme="dark"] body header#app-header .header-icon :is(svg,.ui-icon):not(#dy1):not(#dy2):not(#dy3):not(#dy4):not(#dy5):not(#dy6):not(#dy7):not(#dy8){stroke:#EAF0FF !important;color:#EAF0FF !important}
+html[data-theme="dark"] body #home-tabs .htab:not(#dy1):not(#dy2):not(#dy3):not(#dy4):not(#dy5):not(#dy6):not(#dy7):not(#dy8){background:transparent !important;background-image:none !important;box-shadow:none !important}
+html[data-theme="dark"] body .skel:not(#dy1):not(#dy2):not(#dy3):not(#dy4):not(#dy5):not(#dy6):not(#dy7):not(#dy8){background-image:linear-gradient(100deg,rgba(255,255,255,.05) 30%,rgba(255,255,255,.13) 50%,rgba(255,255,255,.05) 70%) !important}
+
+:root{--fl-bg:linear-gradient(180deg,#FFFFFF 0%,#F5F7FD 100%);--fl-bd:rgba(255,255,255,.95);--fl-sh:0 1px 2px rgba(30,50,110,.05),0 10px 22px -8px rgba(30,50,110,.20),0 24px 36px -22px rgba(37,87,245,.22);--fl-sh-up:0 2px 4px rgba(30,50,110,.06),0 16px 28px -8px rgba(30,50,110,.26),0 30px 44px -22px rgba(37,87,245,.30);--fl-in:0 0 0 0 transparent;--fl-sel:#F2F6FF;--fl-acc:#2557F5;--fl-page:linear-gradient(180deg,#F5F7FC,#EEF2FA);--fl-ease:cubic-bezier(.22,.8,.3,1)}
+html[data-theme="dark"]{--fl-bg:#142046;--fl-bd:rgba(255,255,255,.07);--fl-sh:0 1px 1px rgba(0,0,0,.3),0 4px 12px -6px rgba(0,0,0,.5),0 8px 18px -8px rgba(0,0,0,.5);--fl-sh-up:0 2px 2px rgba(0,0,0,.3),0 14px 24px -6px rgba(0,0,0,.55),0 22px 40px -14px rgba(0,0,0,.6);--fl-in:0 0 0 0 transparent;--fl-sel:#1E3380;--fl-page:linear-gradient(180deg,#0A1126,#0E1A3A)}
+/* page background */
+/* floating cards */
+html body :is(.game-card,.voucher-card,.popular-card,.game-row,.gsk-tile,.gsk-pop,.gsk-vpop,.package-card,.history-card,.list-card,.notif-item,.detail-form-card,.game-desc-card,.wallet-topup-row,.wtx-row,.payment-option,.upload-shot-box,.qty-stepper,.bullet-chat-wrapper,.google-account-card,.wallet-pay-info-card,.id-result-card,.id-fail-card,.empty-state,.wbc2,.profile-card,.pc-stats>*,.detail-grid>*):not(#z1):not(#z2):not(#z3){background:var(--fl-bg) !important;background-image:var(--fl-bg) !important;border:1px solid var(--fl-bd) !important;box-shadow:var(--fl-sh),var(--fl-in) !important;transition:transform .22s var(--fl-ease),box-shadow .22s var(--fl-ease) !important}
+html body :is(.package-card.selected,.payment-option.selected,#detail-package-list .package-card.selected,#detail-package-list .package-card.type-currency.selected):not(#z1):not(#z2):not(#z3){background:var(--fl-sel) !important;background-image:var(--fl-sel) !important;border:1px solid var(--fl-acc) !important;box-shadow:0 0 0 2px rgba(37,87,245,.18),var(--fl-sh) !important}
+/* 2-column floating grids */
+/* tabs */
+html body :is(.htabs,.pkg-type-tabs,.pay-type-tabs,.history-status-tabs,.wtabs,.game-search-wrap,header#app-header .header-brand,header#app-header .header-icons-group):not(#z1):not(#z2):not(#z3){background:var(--fl-bg) !important;background-image:var(--fl-bg) !important;border:1px solid var(--fl-bd) !important;box-shadow:var(--fl-sh),var(--fl-in) !important}
+html body :is(.htabs,.pkg-type-tabs,.pay-type-tabs,.history-status-tabs,.wtabs) :is(.active,.selected,[aria-selected="true"]):not(#z1):not(#z2):not(#z3){background:linear-gradient(160deg,#4A82FF,#2557F5) !important;color:#fff !important;box-shadow:0 8px 16px -6px rgba(37,87,245,.65),inset 0 1px 0 rgba(255,255,255,.4) !important}
+html body :is(.htabs,.pkg-type-tabs,.pay-type-tabs,.history-status-tabs,.wtabs) :is(.active,.selected,[aria-selected="true"]) *{color:#fff !important}
+html body .wtabs-ind:not(#z1):not(#z2):not(#z3){background:linear-gradient(160deg,#4A82FF,#2557F5) !important;box-shadow:0 8px 16px -6px rgba(37,87,245,.65),inset 0 1px 0 rgba(255,255,255,.4) !important}
+/* nav + modals */
+html body nav#bottom-nav::before{background:var(--fl-bg) !important;border:1px solid var(--fl-bd) !important;box-shadow:var(--fl-sh-up),var(--fl-in) !important}
+html body :is(.modal-box,.success-box,.pv-res-card,.onboarding-card,#toast,#order-tracker,.pcs-p,.pmx-host):not(#z1):not(#z2):not(#z3){background:var(--fl-bg) !important;background-image:var(--fl-bg) !important;border:1px solid var(--fl-bd) !important;box-shadow:var(--fl-sh-up),var(--fl-in) !important}
+/* inputs */
+/* buttons: primary */
+html body :is(.btn-primary,.confirm-id-btn,.wallet-topup-btn,.pc-topup-btn,.game-desc-redeem-btn,.load-more-games-btn,.pv-btn,.google-login-btn):not(#z1):not(#z2):not(#z3){background:linear-gradient(160deg,#4A82FF 0%,#2557F5 100%) !important;color:#fff !important;border:1px solid rgba(255,255,255,.45) !important;box-shadow:0 2px 2px rgba(30,50,110,.1),0 12px 22px -8px rgba(37,87,245,.7),inset 0 1px 0 rgba(255,255,255,.4) !important}
+/* buttons: secondary + icon buttons */
+html body :is(.btn-secondary,.btn-outline,.btn-ghost,.header-icon,.pm-copy-btn,.modal-close,.tab-back-btn,.guide-card-close,.profile-hero-edit-btn,.voucher-copy-btn,.profile-id-copy-btn,.social-link-btn,.favorite-game-btn,.lang-toggle-btn,.empty-clear-btn,.nc-clear-btn):not(#z1):not(#z2):not(#z3){background:var(--fl-bg) !important;background-image:var(--fl-bg) !important;border:1px solid var(--fl-bd) !important;box-shadow:var(--fl-sh),var(--fl-in) !important}
+html body :is(.btn,.btn-primary,.btn-secondary,.btn-outline,.btn-ghost,.confirm-id-btn,.wallet-topup-btn,.pc-topup-btn,.pv-btn,.dh-btn,.psb-btn,.wl-btn,.rg-btn,.mlr-btn,.load-more-games-btn,.game-desc-redeem-btn,.google-login-btn,.header-icon,.pm-copy-btn,.modal-close,.tab-back-btn,.voucher-copy-btn,.social-link-btn,.lang-toggle-btn):not(#z1):not(#z2):not(#z3){transition:transform .2s var(--fl-ease),box-shadow .2s var(--fl-ease),filter .2s !important}
+html body :is(.header-icon,.modal-close,.tab-back-btn,.pm-copy-btn):not(#z1):not(#z2):not(#z3){}
+/* hover + press */
+@media (hover:hover){
+html body :is(.game-card,.voucher-card,.popular-card,.game-row,.package-card,.history-card,.list-card,.notif-item,.payment-option,.wbc2,.social-link-btn):hover:not(#z1):not(#z2):not(#z3){transform:translateY(-4px) !important;box-shadow:var(--fl-sh-up),var(--fl-in) !important}
+html body :is(.btn,.btn-primary,.btn-secondary,.btn-outline,.confirm-id-btn,.wallet-topup-btn,.pc-topup-btn,.pv-btn,.dh-btn,.load-more-games-btn,.game-desc-redeem-btn,.header-icon):hover:not(#z1):not(#z2):not(#z3){transform:translateY(-2px) !important;filter:brightness(1.04)}}
+html body :is(.game-card,.voucher-card,.popular-card,.game-row,.package-card,.history-card,.list-card,.notif-item,.payment-option,.wbc2,.btn,.btn-primary,.btn-secondary,.btn-outline,.confirm-id-btn,.wallet-topup-btn,.pc-topup-btn,.pv-btn,.dh-btn,.load-more-games-btn,.game-desc-redeem-btn,.header-icon,.modal-close,.tab-back-btn,.pm-copy-btn,.htabs>*,.pkg-type-tabs>*,.pay-type-tabs>*,.wtabs>*):active:not(#z1):not(#z2):not(#z3){transform:scale(.96) !important;transition-duration:.1s !important}
+@media (prefers-reduced-motion:reduce){html body *{transition-duration:.01ms !important}}
+/* frosted tuning: no glossy edges, no see-through */
+html body :is(#home,#voucher,#server-select,.page-section,.content-area) :is(.game-card,.popular-card,.voucher-card) :is(.game-card-name,.voucher-card-name)::before,html body :is(#home,#voucher,#server-select,.page-section,.content-area) :is(.game-card,.popular-card) .game-card-name:not(#z1):not(#z2):not(#z3)::before{content:none !important;display:none !important}
+html body :is(#home,#voucher,#server-select,.content-area) :is(.game-card,.voucher-card) :is(.game-card-name,.voucher-card-name):not(#z1):not(#z2):not(#z3){background:transparent !important;background-image:none !important;border:0 !important;box-shadow:none !important}
+html body :is(.game-card,.voucher-card,.popular-card,.package-card,.gsk-tile)::before,html body :is(.game-card,.voucher-card,.popular-card,.package-card,.gsk-tile)::after{box-shadow:none !important;border:0 !important}
+html body :is(.game-card-img-wrap,.voucher-card-stack,.pc-img-wrap):not(#z1):not(#z2):not(#z3){background-color:transparent !important;border:0 !important;box-shadow:none !important}
+/* one flat page background (fixes split background) */
+html{background-color:#F5F7FC !important;background-image:var(--fl-page) !important;background-attachment:scroll !important;min-height:100%}
+html[data-theme="dark"]{background-color:#0A1126 !important}
+html body:not(#z1):not(#z2):not(#z3){background:transparent !important}
+html body::before,html body::after{display:none !important;content:none !important;animation:none !important}
+/* pause motion while scrolling */
+html.pca-scrolling *,html.pca-scrolling *::before,html.pca-scrolling *::after{animation-play-state:paused !important;transition:none !important}
+}
+</style>
+<script id="pca-scroll-pause">(function(){var d=document.documentElement,t=0,on=false;function e(){on=false;d.classList.remove('pca-scrolling')}document.addEventListener('scroll',function(){if(!on){on=true;d.classList.add('pca-scrolling')}clearTimeout(t);t=setTimeout(e,160)},{capture:true,passive:true});})();</script>
+<script id="pca-theme-toggle">(function(){var D=document.documentElement,K='pca_theme';
+function cur(){return D.getAttribute('data-theme')==='dark'?'dark':'light'}
+function meta(t){var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#0A1126':'#F7F8FA')}
+function apply(t){D.setAttribute('data-theme',t);try{localStorage.setItem(K,t)}catch(e){}meta(t);ic()}
+var SUN='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',MOON='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+function ic(){var b=document.getElementById('pca-theme-switch');if(b){b.innerHTML=cur()==='dark'?SUN:MOON;b.setAttribute('aria-label','Theme')}}
+function mount(){var g=document.querySelector('header#app-header .header-icons-group');if(!g||document.getElementById('pca-theme-switch'))return !!document.getElementById('pca-theme-switch');var b=document.createElement('button');b.id='pca-theme-switch';b.type='button';b.className='header-icon';b.onclick=function(){apply(cur()==='dark'?'light':'dark')};g.appendChild(b);ic();return true}
+meta(cur());
+})();</script>
+<style id="pca-htab-slider">
+@layer pcaFinal{
+html body #home-tabs.htabs:not(#z1):not(#z2):not(#z3){position:relative !important}
+html body #home-tabs .htabs-ind:not(#z1):not(#z2):not(#z3){position:absolute !important;left:0;top:0;width:0;height:0;border-radius:999px !important;background:rgba(37,87,245,.13) !important;pointer-events:none;z-index:0;transform:translate3d(0,0,0);transition:transform .3s cubic-bezier(.22,.9,.3,1),width .3s cubic-bezier(.22,.9,.3,1),height .3s,opacity .2s;opacity:0}
+html body #home-tabs .htabs-ind.on:not(#z1):not(#z2):not(#z3){opacity:1}
+html body #home-tabs .htab:not(#z1):not(#z2):not(#z3){position:relative !important;z-index:1}
+html body #home-tabs .htab.active:not(#z1):not(#z2):not(#z3){background:transparent !important;background-image:none !important;box-shadow:none !important;border-color:transparent !important;color:#2557F5 !important}
+html body #home-tabs .htab.active *:not(#z1):not(#z2):not(#z3){color:#2557F5 !important}
+html body #home-tabs .htab.pca-drag-over:not(#z1):not(#z2):not(#z3){transform:none !important;background:transparent !important}
+html[data-theme="dark"] body #home-tabs .htabs-ind:not(#z1):not(#z2):not(#z3){background:rgba(110,155,255,.22) !important}
+html[data-theme="dark"] body #home-tabs .htab.active,html[data-theme="dark"] body #home-tabs .htab.active *:not(#z1):not(#z2):not(#z3){color:#8FB2FF !important}
+html.pca-scrolling #home-tabs .htabs-ind{transition:none !important}
+}
+</style>
+<script id="pca-htab-slider-js">(function(){
+var bar=document.getElementById('home-tabs');if(!bar)return;
+var ind=document.createElement('span');ind.className='htabs-ind';ind.setAttribute('aria-hidden','true');bar.insertBefore(ind,bar.firstChild);
+function tabs(){return [].slice.call(bar.querySelectorAll('.htab'))}
+function place(t){if(!t||!t.offsetWidth)return;ind.style.width=t.offsetWidth+'px';ind.style.height=t.offsetHeight+'px';ind.style.transform='translate3d('+t.offsetLeft+'px,'+t.offsetTop+'px,0)';ind.classList.add('on')}
+function sync(){place(bar.querySelector('.htab.active')||tabs()[0])}
+var raf=0;function later(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;sync()})}
+new MutationObserver(later).observe(bar,{attributes:true,subtree:true,attributeFilter:['class','aria-selected']});
+addEventListener('resize',later);addEventListener('orientationchange',later);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(later);
+var shown=null;
+function nearest(x){var best=null,d=1e9;tabs().forEach(function(e){var r=e.getBoundingClientRect(),k=Math.abs(x-(r.left+r.width/2));if(k<d){d=k;best=e}});return best}
+bar.addEventListener('touchstart',function(){shown=null;if(navigator.vibrate)try{navigator.vibrate(8)}catch(_){}},{passive:true,capture:true});
+bar.addEventListener('touchmove',function(e){var t=nearest(e.touches[0].clientX);if(t&&t!==shown){shown=t;place(t)}},{passive:true,capture:true});
+function done(){shown=null;setTimeout(sync,80)}
+bar.addEventListener('touchend',done,{passive:true,capture:true});bar.addEventListener('touchcancel',done,{passive:true,capture:true});
+sync();setTimeout(sync,400);setTimeout(sync,1500);
+})();</script>
+<style id="pca-v17">
+@layer pcaFinal{
+/* =====================================================================
+   v17 — dark tiers · tab states · pkg grid · badge · skeleton · floating
+   ===================================================================== */
+:root{--v-ease:cubic-bezier(.22,1,.36,1);--v-spring:cubic-bezier(.34,1.4,.5,1)}
+
+/* ---------- 1. DARK MODE: 4 clear tiers instead of one flat colour ---------- */
+html[data-theme="dark"]:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){
+ --p0:#050914;--p1:#0B1226;--p2:#101A33;--p3:#18254A;--p4:#223466;
+ --pl:rgba(150,175,255,.13);--pl2:rgba(150,175,255,.24);
+ --pt:#EEF2FF;--pt2:#AAB6DA;--pt3:#7886AE;
+ --pa1:#6A97FF;--pa2:#2F5BFF;
+ --dk-s:#101A33;--dk-s2:#18254A;--dk-bd:rgba(150,175,255,.13);
+ --dk-tx:#EEF2FF;--dk-t2:#AAB6DA;--dk-t3:#7886AE;
+ --bg:#050914 !important;--c-bg:#050914 !important;
+ --surface:#101A33 !important;--surface-alt:#18254A !important;--panel-bg:#101A33 !important;--card-bg:#101A33 !important;
+ --fx-fill:#101A33 !important;--g-fill:#101A33 !important;--g-fill-strong:#101A33 !important;--g-solid:#101A33 !important;
+ --line:rgba(150,175,255,.13) !important;--border:rgba(150,175,255,.13) !important;--fx-line:rgba(150,175,255,.13) !important;
+ --g-border:rgba(150,175,255,.13) !important;--g-border-hi:rgba(150,175,255,.2) !important;
+ --nd-bg:#050914 !important;--nd-sf:#101A33 !important;--nd-bd:rgba(150,175,255,.13) !important;--nd-tx:#EEF2FF !important;--nd-mu:#7886AE !important;
+ --skel-shine:#223466 !important;
+ --fl-bg:rgba(20,31,62,.78);--fl-line:rgba(150,175,255,.2);--fl-hi:rgba(255,255,255,.09);
+}
+html[data-theme="dark"]:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){background-color:#050914 !important;background-image:none !important}
+html[data-theme="dark"] body:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){background:transparent !important}
+html[data-theme="dark"] body #pca-bgfix:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){background-color:#050914 !important;background-image:radial-gradient(120% 55% at 50% -8%,rgba(47,91,255,.22),transparent 62%),radial-gradient(70% 40% at 100% 100%,rgba(106,77,255,.12),transparent 70%) !important}
+
+/* bands / wrappers that made rectangles of a different shade behind cards */
+html[data-theme="dark"] body :is(.popular-scroll-wrap,.game-list,.cards-grid,.package-grid-scroll,.gsk-grid,.htabs-wrap,.content-area,.page-section):not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){background-color:transparent !important;background-image:none !important;box-shadow:none !important}
+html[data-theme="dark"] body :is(.title-header,.detail-section-title):not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){background:transparent !important;color:var(--pt) !important}
+html[data-theme="dark"] body :is(.title-header,.detail-section-title) *:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){background:transparent !important}
+
+/* cards = tier 2 */
+html[data-theme="dark"] body :is(.game-card,.voucher-card,.popular-card,.package-card,.history-card,.detail-form-card,.profile-card,.auth-gate,.wallet-balance-card,.list-card,.game-desc-card,.prefs-tile,.gsk-tile,.gsk-pop,.gsk-vpop,.gsk-row):not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){
+ background-color:var(--p2) !important;background-image:linear-gradient(180deg,rgba(255,255,255,.035),transparent 38%) !important;
+ border:1px solid var(--pl) !important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 10px 22px -14px rgba(0,0,0,.85) !important}
+html[data-theme="dark"] body :is(.game-card,.voucher-card,.popular-card) :is(.game-card-name,.voucher-card-name):not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){background:transparent !important;color:var(--pt) !important}
+html[data-theme="dark"] body :is(.game-card-img-wrap,.voucher-card-stack,.pc-img-wrap):not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){background-color:var(--p3) !important;background-image:none !important;border-radius:12px}
+html[data-theme="dark"] body :is(.pkg-type-tabs,.pay-type-tabs):not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){background:var(--p1) !important;border:1px solid var(--pl) !important;box-shadow:none !important}
+html[data-theme="dark"] body :is(input,textarea,select,.game-search-wrap):not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){background-color:var(--p1) !important;border-color:var(--pl2) !important;color:var(--pt) !important}
+html[data-theme="dark"] body :is(input,textarea,select):focus:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){border-color:var(--pa1) !important;box-shadow:0 0 0 3px rgba(106,151,255,.22) !important}
+html[data-theme="dark"] body :is(.qa-ic,.pt-ic,.wf-act-ic,.rdm-ic,.wbc2-ic,.auth-gate-icon,.wallet-balance-icon,.notif-order-ic,.empty-state-icon,.game-desc-head-icon,.social-link-icon,.payment-option-icon,.pm-copy-btn,.modal-close,.tab-back-btn,.profile-hero-edit-btn,.btn-secondary,.btn-outline,.pc-stat):not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){background-color:var(--p3) !important;border:1px solid var(--pl) !important;color:var(--pt) !important}
+
+/* ---------- 2. TAB / BUTTON "pressed" state — obvious in dark ---------- */
+html[data-theme="dark"] body #home-tabs.htabs:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){background:var(--fl-bg) !important;border:1px solid var(--fl-line) !important;box-shadow:inset 0 1px 0 var(--fl-hi),0 16px 30px -16px rgba(0,0,0,.85),0 2px 6px rgba(0,0,0,.4) !important}
+html[data-theme="dark"] body #home-tabs .htab:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){color:var(--pt3) !important;opacity:1 !important}
+html[data-theme="dark"] body #home-tabs .htab *:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){color:var(--pt3) !important}
+html[data-theme="dark"] body #home-tabs .htabs-ind:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){background:linear-gradient(135deg,var(--pa1),var(--pa2)) !important;box-shadow:0 8px 20px -6px rgba(47,91,255,.75),inset 0 1px 0 rgba(255,255,255,.35) !important;opacity:1 !important}
+html[data-theme="dark"] body #home-tabs .htab.active:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8),html[data-theme="dark"] body #home-tabs .htab.active *:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){color:#fff !important}
+html[data-theme="dark"] body #home-tabs .htab.active .htab-t:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){font-weight:700 !important}
+html[data-theme="dark"] body :is(.pay-type-tab,.pkg-type-tab,.prov-tab,.notif-tab):not(.active):not(.selected):not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){background:transparent !important;color:var(--pt3) !important}
+html[data-theme="dark"] body :is(.pay-type-tab,.pkg-type-tab,.prov-tab,.notif-tab):is(.active,.selected,[aria-selected="true"]):not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){background:linear-gradient(135deg,var(--pa1),var(--pa2)) !important;color:#fff !important;border-color:transparent !important;box-shadow:0 8px 18px -8px rgba(47,91,255,.8),inset 0 1px 0 rgba(255,255,255,.3) !important}
+html[data-theme="dark"] body :is(.pay-type-tab,.pkg-type-tab,.prov-tab,.notif-tab):is(.active,.selected,[aria-selected="true"]) *:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){color:#fff !important}
+html[data-theme="dark"] body .pkg-view-toggle:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){background:var(--p1) !important;border:1px solid var(--pl) !important}
+html[data-theme="dark"] body .pkg-view-toggle button:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){background:transparent !important;border-color:transparent !important;color:var(--pt3) !important}
+html[data-theme="dark"] body .pkg-view-toggle button.active:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){background:linear-gradient(135deg,var(--pa1),var(--pa2)) !important;color:#fff !important;box-shadow:0 6px 14px -6px rgba(47,91,255,.85) !important}
+html[data-theme="dark"] body #detail-package-list .package-card.selected:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){background-color:rgba(47,91,255,.20) !important;border:1.5px solid var(--pa1) !important;box-shadow:0 0 0 3px rgba(106,151,255,.18),0 14px 26px -12px rgba(47,91,255,.7) !important}
+html[data-theme="dark"] body :is(.btn,.btn-primary):not(.btn-secondary):not(.btn-outline):not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){background:linear-gradient(135deg,var(--pa1),var(--pa2)) !important;color:#fff !important;border-color:transparent !important}
+
+/* ---------- 3. Floating bars — premium glass (light + dark) ---------- */
+html body header#app-header :is(.header-brand,.header-icons-group):not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){
+ -webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);
+ border:1px solid var(--fl-line,rgba(255,255,255,.85)) !important;
+ box-shadow:inset 0 1px 0 var(--fl-hi,rgba(255,255,255,.95)),0 14px 28px -14px rgba(20,35,90,.38),0 3px 8px -3px rgba(20,35,90,.14) !important}
+html[data-theme="dark"] body header#app-header :is(.header-brand,.header-icons-group):not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){background:var(--fl-bg) !important;box-shadow:inset 0 1px 0 var(--fl-hi),0 16px 30px -14px rgba(0,0,0,.9),0 2px 6px rgba(0,0,0,.45) !important}
+html[data-theme="dark"] body header#app-header .header-icon:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){background:var(--p3) !important;border:1px solid var(--pl) !important}
+html[data-theme="dark"] body header#app-header .header-icon :is(.ui-icon,svg):not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){color:#DCE6FF !important;stroke:#DCE6FF !important}
+html body #pca-theme-switch{display:none !important}
+
+html body nav#bottom-nav.bottom-nav:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){-webkit-backdrop-filter:none;filter:none}
+html body nav#bottom-nav.bottom-nav:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8)::before{
+ -webkit-backdrop-filter:blur(24px) saturate(1.8);backdrop-filter:blur(24px) saturate(1.8);
+ border:1px solid var(--fl-line,rgba(255,255,255,.9)) !important;
+ box-shadow:inset 0 1px 0 var(--fl-hi,rgba(255,255,255,.95)),0 -2px 0 rgba(255,255,255,0),0 20px 38px -14px rgba(20,35,90,.45),0 4px 10px -4px rgba(20,35,90,.18) !important}
+html[data-theme="dark"] body nav#bottom-nav.bottom-nav:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8)::before{background:var(--fl-bg) !important;box-shadow:inset 0 1px 0 var(--fl-hi),0 22px 40px -12px rgba(0,0,0,.95),0 3px 8px rgba(0,0,0,.5) !important}
+html body nav#bottom-nav.bottom-nav:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){animation:vFloatIn .7s var(--v-ease) both}
+@keyframes vFloatIn{from{opacity:0;transform:translate3d(0,26px,0) scale(.97)}to{opacity:1;transform:none}}
+html body nav#bottom-nav .nav-item:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){transition:transform .35s var(--v-spring)}
+html body nav#bottom-nav .nav-item:active:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){transform:scale(.92)}
+html body nav#bottom-nav .nav-item .nav-icon-wrap:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){transition:transform .45s var(--v-spring),background-color .3s,box-shadow .3s}
+html body nav#bottom-nav .nav-item.active:not(.nav-item-wallet) .nav-icon-wrap:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){transform:translate3d(0,-2px,0) scale(1.08)}
+html[data-theme="dark"] body nav#bottom-nav .nav-item:not(.active) :is(.nav-label,.ui-icon):not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){color:var(--pt3) !important}
+html[data-theme="dark"] body nav#bottom-nav .nav-item.active:not(.nav-item-wallet):not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){background:linear-gradient(180deg,rgba(106,151,255,.26),rgba(47,91,255,.14)) !important;border:1px solid rgba(130,165,255,.38) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 8px 18px -8px rgba(47,91,255,.7) !important}
+html[data-theme="dark"] body nav#bottom-nav .nav-item.active:not(.nav-item-wallet) :is(.nav-label,.ui-icon):not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){color:#fff !important}
+html[data-theme="dark"] body nav#bottom-nav .nav-item.active:not(.nav-item-wallet) .ui-icon:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){filter:drop-shadow(0 0 6px rgba(106,151,255,.75)) !important}
+
+/* support FAB */
+html body a#pca-support:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){border-radius:18px !important;background:linear-gradient(145deg,#2A3F86,#0F1A3C) !important;border:1px solid rgba(255,255,255,.22) !important;color:#fff !important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 16px 28px -10px rgba(15,26,60,.75),0 0 0 4px rgba(47,91,255,.10) !important;transition:transform .4s var(--v-spring)}
+html body a#pca-support:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8):active{transform:scale(.9)}
+html body a#pca-support :is(svg,path):not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){color:#fff !important}
+html body :is(#pca-top,#pca-pill).pca-fl:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6)}
+html[data-theme="dark"] body :is(#pca-top,#pca-pill).pca-fl:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){background:var(--fl-bg) !important;border:1px solid var(--fl-line) !important;color:var(--pt) !important}
+
+/* ---------- 4. package + price: faint grid ---------- */
+html body #detail-package-list .package-card.type-pc2:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){
+ background-image:linear-gradient(rgba(37,87,245,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(37,87,245,.055) 1px,transparent 1px) !important;
+ background-size:14px 14px !important;background-position:-1px -1px !important}
+html body #detail-package-list .package-card.type-pc2 .pc-price-bar:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){
+ background-image:linear-gradient(rgba(37,87,245,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(37,87,245,.10) 1px,transparent 1px) !important;
+ background-size:10px 10px !important;background-color:rgba(37,87,245,.05) !important;border-radius:12px}
+html[data-theme="dark"] body #detail-package-list .package-card.type-pc2:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){
+ background-image:linear-gradient(rgba(140,170,255,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(140,170,255,.075) 1px,transparent 1px) !important}
+html[data-theme="dark"] body #detail-package-list .package-card.type-pc2 .pc-price-bar:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){
+ background-image:linear-gradient(rgba(140,170,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(140,170,255,.12) 1px,transparent 1px) !important;background-color:rgba(106,151,255,.08) !important}
+html[data-theme="dark"] body #detail-package-list .package-card .pc-label:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){color:var(--pt) !important}
+html[data-theme="dark"] body #detail-package-list .package-card .pc-price:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){color:#9FBBFF !important}
+html body #detail-package-list .package-card:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){will-change:transform}
+
+/* ---------- 5. Verified badge — smooth path, ONE cheap animation ---------- */
+html body svg.verified-badge:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){filter:none !important;shape-rendering:geometricPrecision;transform-origin:50% 50%;backface-visibility:hidden;
+ animation:vbPop .5s cubic-bezier(.2,1.3,.4,1) both !important}
+html body svg.verified-badge .vb-tick:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){fill:none !important;stroke:#fff !important;stroke-width:2.7 !important;stroke-linecap:round !important;stroke-linejoin:round !important;
+ stroke-dasharray:1 !important;stroke-dashoffset:1;animation:vbTick .36s .2s cubic-bezier(.5,0,.2,1) forwards !important}
+@keyframes vbPop{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes vbTick{to{stroke-dashoffset:0}}
+html body :is(#wallet,#wallet-topup-overlay) svg.verified-badge .vb-tick:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){animation:none !important;stroke-dashoffset:0 !important}
+
+/* ---------- 6. Skeleton: tile stays solid, only the IMAGE sheens (never stops) ---------- */
+html body :is(.gsk-tile,.gsk-pop,.gsk-vpop,.gsk-row):not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){animation:none !important}
+html body .gsk:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){position:relative;overflow:hidden;animation:none !important;background:#E8EBF3 !important}
+html[data-theme="dark"] body .gsk:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){background:var(--p3) !important}
+html body .gsk::after:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){display:none !important;animation:none !important}
+html body .gsk.gsk-img::after:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8),html body .gsk.gsk-ric::after:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){display:block !important;content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(105deg,rgba(255,255,255,0) 28%,rgba(255,255,255,.78) 50%,rgba(255,255,255,0) 72%);
+ transform:translate3d(-110%,0,0);will-change:transform;
+ animation:vSheen 1.5s cubic-bezier(.45,0,.25,1) infinite !important;animation-iteration-count:infinite !important}
+html[data-theme="dark"] body .gsk.gsk-img::after:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8),html[data-theme="dark"] body .gsk.gsk-ric::after:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){background:linear-gradient(105deg,rgba(150,175,255,0) 28%,rgba(150,175,255,.30) 50%,rgba(150,175,255,0) 72%)}
+@keyframes vSheen{to{transform:translate3d(110%,0,0)}}
+html body .pca-pk-skel .gsk:not(:first-child)::after:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){display:none !important}
+html body .pca-pk-skel .gsk:first-child::after:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){display:block !important;content:"";position:absolute;inset:0;background:linear-gradient(105deg,rgba(255,255,255,0) 28%,rgba(255,255,255,.78) 50%,rgba(255,255,255,0) 72%);transform:translate3d(-110%,0,0);animation:vSheen 1.5s cubic-bezier(.45,0,.25,1) infinite !important;animation-iteration-count:infinite !important}
+@media (prefers-reduced-motion:reduce){html body .gsk::after:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){animation:none !important}}
+
+/* ---------- 7. Wallet icon: two-colour disc ---------- */
+html body nav#bottom-nav.bottom-nav .nav-item-wallet .nav-icon-wrap-wallet:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){background:linear-gradient(160deg,#FFFFFF,#EEF1F8) !important;box-shadow:inset 0 1px 0 #fff,0 6px 14px -4px rgba(20,35,90,.45) !important}
+html[data-theme="dark"] body nav#bottom-nav.bottom-nav .nav-item-wallet .nav-icon-wrap-wallet:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){background:linear-gradient(160deg,#FFFFFF,#DDE4F7) !important;border-color:rgba(255,255,255,.2) !important}
+html body nav#bottom-nav .nav-item-wallet .nav-icon-wrap-wallet .ui-icon:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){width:30px !important;height:30px !important;filter:none !important}
+html body nav#bottom-nav .nav-item.nav-item-wallet:not(.x1):not(.x2) .nav-label:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8),html[data-theme="dark"] body nav#bottom-nav .nav-item.nav-item-wallet:not(.x1):not(.x2) .nav-label:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){color:#F26A24 !important;font-weight:700}
+
+/* ---------- 8. Profile: floating squircle, photo or default glyph ---------- */
+html body nav#bottom-nav #btn-profile:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){position:relative}
+html body nav#bottom-nav #btn-profile .nav-icon-wrap:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){overflow:visible !important;background:transparent !important;box-shadow:none !important;border:0 !important}
+html body nav#bottom-nav #btn-profile .nav-icon-wrap>.ui-icon:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){opacity:0 !important}
+.pca-ava{position:absolute;left:calc(50% - 19px);top:calc(50% - 21px);width:38px;height:38px;margin:0;border-radius:14px;overflow:hidden;display:grid;place-items:center;background:#EEF1F6;
+ transform:translate3d(0,-6px,0);transition:transform .45s var(--v-spring),box-shadow .35s;pointer-events:none;
+ box-shadow:5px 8px 14px -4px rgba(15,25,60,.38),-3px -3px 9px rgba(255,255,255,.9),inset 0 0 0 1px rgba(255,255,255,.75)}
+html[data-theme="dark"] .pca-ava{box-shadow:5px 9px 16px -4px rgba(0,0,0,.85),-2px -2px 8px rgba(120,150,255,.16),inset 0 0 0 1px rgba(255,255,255,.4)}
+html body nav#bottom-nav #btn-profile.active .pca-ava{transform:translate3d(0,-9px,0) scale(1.07);box-shadow:5px 12px 18px -4px rgba(47,91,255,.55),-3px -3px 9px rgba(255,255,255,.9),0 0 0 2px #2F5BFF}
+.pca-ava svg{width:56%;height:56%;display:block}
+.pca-ava svg *{fill:#0A0A0A !important}
+.pca-ava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;border-radius:inherit}
+.pca-ava.has-img img{display:block}
+.pca-ava.has-img svg{display:none}
+html body #profile .avatar-upload-circle:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){border-radius:30% !important;overflow:hidden !important}
+html body #profile .avatar-upload-circle img:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){border-radius:0 !important;object-fit:cover}
+html body #profile #avatar-upload-placeholder:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){background:#EEF1F6 !important;display:grid;place-items:center;width:100%;height:100%;box-shadow:inset 6px 6px 12px rgba(150,160,185,.35),inset -6px -6px 12px rgba(255,255,255,.9) !important}
+html body #profile #avatar-upload-placeholder>.ui-icon:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){display:none !important}
+html body #profile #avatar-upload-placeholder svg.pca-glyph{width:54%;height:54%;display:block}
+html body #profile #avatar-upload-placeholder svg.pca-glyph *{fill:#0A0A0A !important}
+
+/* ---------- 9. Appearance card (dark toggle lives in Profile) ---------- */
+#pca-appear-card{margin-top:14px;padding:16px !important}
+#pca-appear-card .pa-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#pca-appear-card .pa-title{font-size:13.5px;font-weight:700}
+#pca-appear-card .pa-sub{font-size:11.5px;opacity:.65;margin-top:2px}
+.pa-switch{position:relative;flex:none;width:76px;height:40px;border-radius:999px;border:0;padding:0;cursor:pointer;overflow:hidden;
+ background:linear-gradient(180deg,#8FD0FF,#CFEBFF);transition:background .9s ease;box-shadow:inset 0 2px 5px rgba(0,60,120,.25),0 6px 14px -8px rgba(0,60,120,.5);-webkit-tap-highlight-color:transparent}
+.pa-switch::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0B1536,#1C2B66);opacity:0;transition:opacity .9s ease}
+.pa-switch[aria-checked="true"]::before{opacity:1}
+.pa-switch .pa-stars{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;background:radial-gradient(1.5px 1.5px at 18% 30%,#fff,transparent),radial-gradient(1px 1px at 34% 68%,#fff,transparent),radial-gradient(1.5px 1.5px at 52% 24%,#fff,transparent),radial-gradient(1px 1px at 44% 50%,#fff,transparent)}
+.pa-switch[aria-checked="true"] .pa-stars{opacity:1}
+.pa-switch .pa-cloud{position:absolute;right:10px;bottom:6px;width:22px;height:9px;border-radius:9px;background:#fff;opacity:.9;box-shadow:-9px -4px 0 -1px #fff;transition:opacity .9s,transform .9s var(--v-ease)}
+.pa-switch[aria-checked="true"] .pa-cloud{opacity:0;transform:translateY(10px)}
+.pa-knob{position:absolute;left:4px;top:4px;width:32px;height:32px;transition:transform .9s cubic-bezier(.65,0,.25,1)}
+.pa-switch[aria-checked="true"] .pa-knob{transform:translateX(36px)}
+.pa-arc{position:absolute;inset:0;animation:none}
+.pa-switch.go .pa-arc{animation:paArc .9s cubic-bezier(.45,0,.55,1)}
+@keyframes paArc{0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)}}
+.pa-knob svg{width:100%;height:100%;display:block;overflow:visible}
+.pa-sun{fill:#FFC93C;transition:fill .9s ease}
+.pa-switch[aria-checked="true"] .pa-sun{fill:#DDE5FF}
+.pa-rays{transform-origin:16px 16px;transition:transform .9s cubic-bezier(.65,0,.25,1),opacity .6s;stroke:#FFB300;stroke-width:2;stroke-linecap:round}
+.pa-switch[aria-checked="true"] .pa-rays{transform:rotate(90deg) scale(.5);opacity:0}
+.pa-bite{fill:#000;transition:transform .9s cubic-bezier(.65,0,.25,1);transform:translate(26px,-14px)}
+.pa-switch[aria-checked="true"] .pa-bite{transform:translate(0,0)}
+.pa-seg{position:relative;display:grid;grid-template-columns:repeat(3,1fr);align-items:center;height:44px;margin-top:14px;padding:4px;border-radius:14px;background:rgba(120,140,200,.14);box-sizing:border-box}
+.pa-seg button{position:relative;z-index:1;border:0 !important;background:transparent !important;color:inherit;font-family:inherit;font-size:12.5px;font-weight:600;height:36px !important;min-height:0 !important;line-height:36px;padding:0 !important;margin:0 !important;border-radius:11px;cursor:pointer;opacity:.7;transition:opacity .3s,color .3s;box-shadow:none !important}
+.pa-seg button.on{opacity:1;color:#fff !important}
+.pa-seg .pa-ind{position:absolute;z-index:0;top:4px;height:36px;left:4px;width:calc((100% - 8px)/3);border-radius:11px;background:linear-gradient(135deg,#6A97FF,#2F5BFF);box-shadow:0 8px 16px -8px rgba(47,91,255,.9);transition:transform .45s var(--v-spring)}
+.pa-note{margin:10px 2px 0;font-size:11.5px;line-height:1.5;opacity:.65}
+html[data-theme="dark"] body #pca-appear-card .pa-title{color:var(--pt)}
+html[data-theme="dark"] body #pca-appear-card .pa-seg{background:var(--p1);border:1px solid var(--pl)}
+html[data-theme="dark"] body #pca-appear-card .pa-seg button:not(.on){color:var(--pt2)}
+
+html.logged-out body #profile>#pca-appear-card:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){display:block !important}
+/* ---------- 10. Theme change: slow circular reveal / colour fade ---------- */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-old(root){z-index:1}
+::view-transition-new(root){z-index:2}
+html.pca-tfade *,html.pca-tfade *::before,html.pca-tfade *::after{transition:background-color .8s ease,color .8s ease,border-color .8s ease,fill .8s ease,stroke .8s ease,box-shadow .8s ease !important}
+
+/* ---------- 11. Package list ↔ row morph helper ---------- */
+html body #detail-package-list.pca-morph .package-card:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){transition:none !important}
+@media (prefers-reduced-motion:reduce){html body nav#bottom-nav.bottom-nav:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){animation:none}.pa-knob,.pa-switch,.pa-switch::before,.pa-ind{transition-duration:.01s !important}}
+}
+
+</style>
+<script id="pca-v17-js">
+(function(){
+var D=document.documentElement,KM='pca_theme_mode',KT='pca_theme';
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function $(s,r){return (r||document).querySelector(s)}
+function hourLight(){var h=new Date().getHours();return h>=6&&h<19}           /* 06:00-19:00 = Light */
+function getMode(){var m=null;try{m=localStorage.getItem(KM)}catch(e){}if(m==='auto'||m==='light'||m==='dark')return m;var t=null;try{t=localStorage.getItem(KT)}catch(e){}return t==='dark'?'dark':'light'}
+function resolve(m){return m==='auto'?(hourLight()?'light':'dark'):m}
+function meta(t){var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#050914':'#F7F8FA')}
+function paint(t){D.setAttribute('data-theme',t);D.setAttribute('data-theme-mode',getMode());try{localStorage.setItem(KT,t)}catch(e){}meta(t);sync()}
+/* ---- apply with slow circular reveal from (x,y) ---- */
+function applyTheme(t,x,y){
+  if(D.getAttribute('data-theme')===t){sync();return}
+  if(reduce){paint(t);return}
+  if(document.startViewTransition&&x!=null){
+    var r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    try{
+      var vt=document.startViewTransition(function(){paint(t)});
+      vt.ready.then(function(){D.animate({clipPath:['circle(0px at '+x+'px '+y+'px)','circle('+r+'px at '+x+'px '+y+'px)']},{duration:900,easing:'cubic-bezier(.45,0,.2,1)',pseudoElement:'::view-transition-new(root)'})}).catch(function(){});
+      return;
+    }catch(e){}
+  }
+  D.classList.add('pca-tfade');paint(t);setTimeout(function(){D.classList.remove('pca-tfade')},950);
+}
+function setMode(m,x,y){
+  try{localStorage.setItem(KM,m)}catch(e){}
+  applyTheme(resolve(m),x,y);D.setAttribute('data-theme-mode',m);sync();
+}
+/* ---- Appearance card UI ---- */
+var SW,SEG,IND,NOTE;
+function sync(){
+  if(!SW)return;
+  var m=getMode(),t=D.getAttribute('data-theme')==='dark'?'dark':'light';
+  SW.setAttribute('aria-checked',t==='dark'?'true':'false');
+  var i=['light','auto','dark'].indexOf(m);
+  if(IND)IND.style.transform='translateX('+(i*100)+'%)';
+  if(SEG)[].forEach.call(SEG.querySelectorAll('button'),function(b){b.classList.toggle('on',b.getAttribute('data-m')===m)});
+  var s=$('#pa-state');if(s)s.textContent=m==='auto'?'Auto · '+(t==='dark'?'Dark':'Light'):(t==='dark'?'Dark':'Light');
+}
+function build(){
+  var anchor=$('#profile-prefs-card');if(!anchor||$('#pca-appear-card'))return !!$('#pca-appear-card');
+  var c=document.createElement('div');c.className='detail-form-card profile-card-anim';c.id='pca-appear-card';
+  c.innerHTML='<div class="pa-top"><div><div class="pa-title">Appearance</div><div class="pa-sub" id="pa-state">Light</div></div>'+
+  '<button type="button" class="pa-switch" id="pa-switch" role="switch" aria-checked="false" aria-label="Dark mode"><span class="pa-stars"></span><span class="pa-cloud"></span>'+
+  '<span class="pa-knob"><span class="pa-arc"><svg viewBox="0 0 32 32"><defs><mask id="pa-m"><rect width="32" height="32" fill="#fff"/><circle class="pa-bite" cx="21" cy="13" r="9" fill="#000"/></mask></defs>'+
+  '<g class="pa-rays"><path d="M16 1.5v3M16 27.5v3M1.5 16h3M27.5 16h3M5.7 5.7l2.1 2.1M24.2 24.2l2.1 2.1M5.7 26.3l2.1-2.1M24.2 7.8l2.1-2.1"/></g>'+
+  '<circle class="pa-sun" cx="16" cy="16" r="9" mask="url(#pa-m)"/></svg></span></span></button></div>'+
+  '<div class="pa-seg" id="pa-seg" role="radiogroup" aria-label="Theme mode"><i class="pa-ind"></i><button type="button" data-m="light">Light</button><button type="button" data-m="auto">Auto</button><button type="button" data-m="dark">Dark</button></div>'+
+  '<p class="pa-note">Auto: မနက် ၆ နာရီ မှ ည ၇ နာရီအထိ Light Mode၊ ကျန်အချိန် Dark Mode ဖြစ်ပါမယ်။</p>';
+  anchor.parentNode.insertBefore(c,anchor);
+  SW=$('#pa-switch',c);SEG=$('#pa-seg',c);IND=$('.pa-ind',c);
+  SW.addEventListener('click',function(){
+    var r=SW.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+    SW.classList.remove('go');void SW.offsetWidth;SW.classList.add('go');
+    var next=D.getAttribute('data-theme')==='dark'?'light':'dark';
+    setMode(next,x,y);
+  });
+  SEG.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-m]');if(!b)return;
+    var r=b.getBoundingClientRect();setMode(b.getAttribute('data-m'),r.left+r.width/2,r.top+r.height/2);
+    SW.classList.remove('go');void SW.offsetWidth;SW.classList.add('go');
+  });
+  sync();return true;
+}
+/* ---- Auto mode clock ---- */
+function tick(){if(getMode()!=='auto')return;var t=resolve('auto');if(D.getAttribute('data-theme')!==t){D.classList.add('pca-tfade');paint(t);setTimeout(function(){D.classList.remove('pca-tfade')},950)}}
+setInterval(tick,30000);document.addEventListener('visibilitychange',function(){if(!document.hidden)tick()});
+paint(resolve(getMode()));
+/* old header toggle is retired */
+(function(){var o=document.getElementById('pca-theme-switch');if(o)o.remove()})();
+var n=0,iv=setInterval(function(){build();var o=document.getElementById('pca-theme-switch');if(o)o.remove();if(++n>60||$('#pca-appear-card'))clearInterval(iv)},400);
+window.pcaSetThemeMode=setMode;
+
+/* ---- default person glyph (neumorphic picture) + nav squircle avatar ---- */
+var GLYPH='<svg class="pca-glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.8 20.2c0-4.1 3.2-6.4 8.2-6.4s8.2 2.3 8.2 6.4c0 .9-.7 1.4-1.5 1.4H5.3c-.8 0-1.5-.5-1.5-1.4z"/></svg>';
+function photoSrc(){var p=document.getElementById('profile-photo-preview');if(!p)return '';var s=p.getAttribute('src')||'';if(!s||p.style.display==='none')return '';return s}
+function avatars(){
+  var w=$('#btn-profile .nav-icon-wrap');
+  if(w&&!w.querySelector('.pca-ava')){var a=document.createElement('span');a.className='pca-ava';a.innerHTML=GLYPH+'<img alt="" decoding="async">';w.appendChild(a)}
+  var ph=document.getElementById('avatar-upload-placeholder');
+  if(ph&&!ph.querySelector('.pca-glyph')){ph.insertAdjacentHTML('beforeend',GLYPH)}
+  var s=photoSrc(),a2=$('#btn-profile .pca-ava');
+  if(a2){var im=a2.querySelector('img');if(s){if(im.getAttribute('src')!==s)im.setAttribute('src',s);a2.classList.add('has-img')}else{a2.classList.remove('has-img')}}
+}
+avatars();
+var ap=document.getElementById('profile-photo-preview');
+if(ap)new MutationObserver(avatars).observe(ap,{attributes:true,attributeFilter:['src','style']});
+var q=0;var aiv=setInterval(function(){avatars();if(++q>40)clearInterval(aiv)},500);
+
+/* ---- package list <-> grid : cards glide to their new place ---- */
+function wrapPkg(){
+  var orig=window.setPkgView;if(!orig||orig.__v17)return false;
+  var w=function(v){
+    v=v==='grid'?'grid':'row';
+    var list=document.getElementById('detail-package-list');
+    if(!list||reduce||list.getAttribute('data-view')===v||!list.animate){orig(v);return}
+    var cards=[].slice.call(list.querySelectorAll('.package-card')).slice(0,36);
+    var from=cards.map(function(c){return c.getBoundingClientRect()});
+    orig(v);
+    list.classList.add('pca-morph');
+    cards.forEach(function(c,i){
+      var r=c.getBoundingClientRect(),f=from[i];
+      var dx=f.left-r.left,dy=f.top-r.top;
+      try{c.animate([
+        {translate:dx+'px '+dy+'px',scale:v==='grid'?'1.06 .9':'.92 1.08',opacity:.35},
+        {translate:'0px 0px',scale:'1 1',opacity:1}
+      ],{duration:560,delay:Math.min(i,10)*22,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'})}catch(e){}
+    });
+    setTimeout(function(){list.classList.remove('pca-morph')},900);
+  };
+  w.__v17=true;window.setPkgView=w;return true;
+}
+if(!wrapPkg()){var k=0,piv=setInterval(function(){if(wrapPkg()||++k>30)clearInterval(piv)},300)}
+})();
+
+</script>
 </body>
 </html>
