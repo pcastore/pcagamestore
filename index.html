@@ -1239,7 +1239,6 @@ html body nav#bottom-nav.bottom-nav:not(#gf1):not(#gf2)::before{background:linea
 html body #profile .prefs-tile:not(#gf1):not(#gf2){background:none !important;box-shadow:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;border:0 !important;border-radius:0 !important}
 html body #profile .prefs-tile+.prefs-tile:not(#gf1):not(#gf2){border-top:1px solid rgba(120,130,150,.16) !important}
 }
-html body .pca-rip-wrap,html body .pca-rip{display:none !important}
 html body .pc-balance,html body .profile-card .pc-balance{font-size:19px !important;font-weight:700 !important;letter-spacing:-.2px !important}
 html body #wallet .wallet-balance-amount,html body .wbc2 .wallet-balance-amount{font-size:22px !important}
 html body .profile-hero-edit-btn,html body .profile-card .pc-top .profile-hero-edit-btn{background:#2557F5 !important;background-image:none !important;color:#fff !important;border:0 !important;box-shadow:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;opacity:1 !important}
@@ -3414,6 +3413,34 @@ html body :is(.games-grid-scroll,.cards-grid,#detail-package-list,#history-conta
 html body :is(.game-card,.voucher-card,.popular-card,.history-card,.wtx-row,.notif-item,.order-card):not(#mo1):not(#mo2){transition:scale .28s cubic-bezier(.34,1.56,.64,1),background-color .15s,border-color .15s,box-shadow .15s !important}
 html body :is(.game-card,.voucher-card,.popular-card,.history-card,.wtx-row,.notif-item,.order-card,.htab,.nav-item,.pkg-type-tab,.pay-type-tab,.history-status-tab):active:not(#mo1):not(#mo2){scale:.94;transition:scale .09s ease-out !important}
 }
+}
+</style>
+<style id="pca-dec10-fix">
+@layer pcaFinal{
+/* 1) Payment cards: smaller (3 per row) */
+html body :is(#detail-payment-methods,#wallet-topup-payment-methods):not(#pf1):not(#pf2):not(#pf3):not(#pf4):not(#pf5):not(#pf6):not(#pf7):not(#pf8):not(#pf9):not(#pf10):not(#pf11):not(#pf12):not(#pf13):not(#pf14):not(#pf15):not(#pf16):not(#pf17):not(#pf18):not(#pf19):not(#pf20):not(#pf21):not(#pf22):not(#pf23):not(#pf24):not(#pf25):not(#pf26):not(#pf27):not(#pf28):not(#pf29):not(#pf30):not(#pf31):not(#pf32):not(#pf33):not(#pf34):not(#pf35):not(#pf36):not(#pf37):not(#pf38):not(#pf39):not(#pf40):not(#pf41):not(#pf42):not(#pf43):not(#pf44):not(#pf45):not(#pf46):not(#pf47):not(#pf48):not(#pf49):not(#pf50):not(#pf51):not(#pf52):not(#pf53):not(#pf54):not(#pf55):not(#pf56):not(#pf57):not(#pf58):not(#pf59):not(#pf60){grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:8px !important}
+html body :is(#detail-payment-methods,#wallet-topup-payment-methods) .payment-option:not(#pf1):not(#pf2):not(#pf3):not(#pf4):not(#pf5):not(#pf6):not(#pf7):not(#pf8):not(#pf9):not(#pf10):not(#pf11):not(#pf12):not(#pf13):not(#pf14):not(#pf15):not(#pf16):not(#pf17):not(#pf18):not(#pf19):not(#pf20):not(#pf21):not(#pf22):not(#pf23):not(#pf24):not(#pf25):not(#pf26):not(#pf27):not(#pf28):not(#pf29):not(#pf30):not(#pf31):not(#pf32):not(#pf33):not(#pf34):not(#pf35):not(#pf36):not(#pf37):not(#pf38):not(#pf39):not(#pf40):not(#pf41):not(#pf42):not(#pf43):not(#pf44):not(#pf45):not(#pf46):not(#pf47):not(#pf48):not(#pf49):not(#pf50):not(#pf51):not(#pf52):not(#pf53):not(#pf54):not(#pf55):not(#pf56):not(#pf57):not(#pf58):not(#pf59):not(#pf60){padding:10px 6px 9px !important;gap:6px !important;border-radius:16px !important;min-height:0 !important}
+html body :is(#detail-payment-methods,#wallet-topup-payment-methods) .payment-option-icon:not(#pf1):not(#pf2):not(#pf3):not(#pf4):not(#pf5):not(#pf6):not(#pf7):not(#pf8):not(#pf9):not(#pf10):not(#pf11):not(#pf12):not(#pf13):not(#pf14):not(#pf15):not(#pf16):not(#pf17):not(#pf18):not(#pf19):not(#pf20):not(#pf21):not(#pf22):not(#pf23):not(#pf24):not(#pf25):not(#pf26):not(#pf27):not(#pf28):not(#pf29):not(#pf30):not(#pf31):not(#pf32):not(#pf33):not(#pf34):not(#pf35):not(#pf36):not(#pf37):not(#pf38):not(#pf39):not(#pf40):not(#pf41):not(#pf42):not(#pf43):not(#pf44):not(#pf45):not(#pf46):not(#pf47):not(#pf48):not(#pf49):not(#pf50):not(#pf51):not(#pf52):not(#pf53):not(#pf54):not(#pf55):not(#pf56):not(#pf57):not(#pf58):not(#pf59):not(#pf60){width:48px !important;height:48px !important;min-width:48px !important;border-radius:13px !important}
+html body :is(#detail-payment-methods,#wallet-topup-payment-methods) .payment-option-name:not(#pf1):not(#pf2):not(#pf3):not(#pf4):not(#pf5):not(#pf6):not(#pf7):not(#pf8):not(#pf9):not(#pf10):not(#pf11):not(#pf12):not(#pf13):not(#pf14):not(#pf15):not(#pf16):not(#pf17):not(#pf18):not(#pf19):not(#pf20):not(#pf21):not(#pf22):not(#pf23):not(#pf24):not(#pf25):not(#pf26):not(#pf27):not(#pf28):not(#pf29):not(#pf30):not(#pf31):not(#pf32):not(#pf33):not(#pf34):not(#pf35):not(#pf36):not(#pf37):not(#pf38):not(#pf39):not(#pf40):not(#pf41):not(#pf42):not(#pf43):not(#pf44):not(#pf45):not(#pf46):not(#pf47):not(#pf48):not(#pf49):not(#pf50):not(#pf51):not(#pf52):not(#pf53):not(#pf54):not(#pf55):not(#pf56):not(#pf57):not(#pf58):not(#pf59):not(#pf60){font-size:11.5px !important;line-height:1.2 !important}
+html body :is(#detail-payment-methods,#wallet-topup-payment-methods) .payment-option-availability:not(#pf1):not(#pf2):not(#pf3):not(#pf4):not(#pf5):not(#pf6):not(#pf7):not(#pf8):not(#pf9):not(#pf10):not(#pf11):not(#pf12):not(#pf13):not(#pf14):not(#pf15):not(#pf16):not(#pf17):not(#pf18):not(#pf19):not(#pf20):not(#pf21):not(#pf22):not(#pf23):not(#pf24):not(#pf25):not(#pf26):not(#pf27):not(#pf28):not(#pf29):not(#pf30):not(#pf31):not(#pf32):not(#pf33):not(#pf34):not(#pf35):not(#pf36):not(#pf37):not(#pf38):not(#pf39):not(#pf40):not(#pf41):not(#pf42):not(#pf43):not(#pf44):not(#pf45):not(#pf46):not(#pf47):not(#pf48):not(#pf49):not(#pf50):not(#pf51):not(#pf52):not(#pf53):not(#pf54):not(#pf55):not(#pf56):not(#pf57):not(#pf58):not(#pf59):not(#pf60){font-size:10px !important}
+html[data-theme="dark"] body :is(#detail-payment-methods,#wallet-topup-payment-methods) .payment-option-name:not(#pf1):not(#pf2):not(#pf3):not(#pf4):not(#pf5):not(#pf6):not(#pf7):not(#pf8):not(#pf9):not(#pf10):not(#pf11):not(#pf12):not(#pf13):not(#pf14):not(#pf15):not(#pf16):not(#pf17):not(#pf18):not(#pf19):not(#pf20):not(#pf21):not(#pf22):not(#pf23):not(#pf24):not(#pf25):not(#pf26):not(#pf27):not(#pf28):not(#pf29):not(#pf30):not(#pf31):not(#pf32):not(#pf33):not(#pf34):not(#pf35):not(#pf36):not(#pf37):not(#pf38):not(#pf39):not(#pf40):not(#pf41):not(#pf42):not(#pf43):not(#pf44):not(#pf45):not(#pf46):not(#pf47):not(#pf48):not(#pf49):not(#pf50):not(#pf51):not(#pf52):not(#pf53):not(#pf54):not(#pf55):not(#pf56):not(#pf57):not(#pf58):not(#pf59):not(#pf60){color:#EEF2FF !important}
+html[data-theme="dark"] body :is(#detail-payment-methods,#wallet-topup-payment-methods) .payment-option-availability:not(#pf1):not(#pf2):not(#pf3):not(#pf4):not(#pf5):not(#pf6):not(#pf7):not(#pf8):not(#pf9):not(#pf10):not(#pf11):not(#pf12):not(#pf13):not(#pf14):not(#pf15):not(#pf16):not(#pf17):not(#pf18):not(#pf19):not(#pf20):not(#pf21):not(#pf22):not(#pf23):not(#pf24):not(#pf25):not(#pf26):not(#pf27):not(#pf28):not(#pf29):not(#pf30):not(#pf31):not(#pf32):not(#pf33):not(#pf34):not(#pf35):not(#pf36):not(#pf37):not(#pf38):not(#pf39):not(#pf40):not(#pf41):not(#pf42):not(#pf43):not(#pf44):not(#pf45):not(#pf46):not(#pf47):not(#pf48):not(#pf49):not(#pf50):not(#pf51):not(#pf52):not(#pf53):not(#pf54):not(#pf55):not(#pf56):not(#pf57):not(#pf58):not(#pf59):not(#pf60){color:#A9B6E0 !important}
+/* 2) Name check result: no white boxes in dark mode */
+html[data-theme="dark"] body #name-check #nc-result .rc-card:not(#pf1):not(#pf2):not(#pf3):not(#pf4):not(#pf5):not(#pf6):not(#pf7):not(#pf8):not(#pf9):not(#pf10):not(#pf11):not(#pf12):not(#pf13):not(#pf14):not(#pf15):not(#pf16):not(#pf17):not(#pf18):not(#pf19):not(#pf20):not(#pf21):not(#pf22):not(#pf23):not(#pf24):not(#pf25):not(#pf26):not(#pf27):not(#pf28):not(#pf29):not(#pf30):not(#pf31):not(#pf32):not(#pf33):not(#pf34):not(#pf35):not(#pf36):not(#pf37):not(#pf38):not(#pf39):not(#pf40):not(#pf41):not(#pf42):not(#pf43):not(#pf44):not(#pf45):not(#pf46):not(#pf47):not(#pf48):not(#pf49):not(#pf50):not(#pf51):not(#pf52):not(#pf53):not(#pf54):not(#pf55):not(#pf56):not(#pf57):not(#pf58):not(#pf59):not(#pf60){background:#18254A !important;border-color:rgba(160,185,255,.18) !important}
+html[data-theme="dark"] body #name-check #nc-result .rc-name:not(#pf1):not(#pf2):not(#pf3):not(#pf4):not(#pf5):not(#pf6):not(#pf7):not(#pf8):not(#pf9):not(#pf10):not(#pf11):not(#pf12):not(#pf13):not(#pf14):not(#pf15):not(#pf16):not(#pf17):not(#pf18):not(#pf19):not(#pf20):not(#pf21):not(#pf22):not(#pf23):not(#pf24):not(#pf25):not(#pf26):not(#pf27):not(#pf28):not(#pf29):not(#pf30):not(#pf31):not(#pf32):not(#pf33):not(#pf34):not(#pf35):not(#pf36):not(#pf37):not(#pf38):not(#pf39):not(#pf40):not(#pf41):not(#pf42):not(#pf43):not(#pf44):not(#pf45):not(#pf46):not(#pf47):not(#pf48):not(#pf49):not(#pf50):not(#pf51):not(#pf52):not(#pf53):not(#pf54):not(#pf55):not(#pf56):not(#pf57):not(#pf58):not(#pf59):not(#pf60),html[data-theme="dark"] body #name-check #nc-result .nc-name-row:not(#pf1):not(#pf2):not(#pf3):not(#pf4):not(#pf5):not(#pf6):not(#pf7):not(#pf8):not(#pf9):not(#pf10):not(#pf11):not(#pf12):not(#pf13):not(#pf14):not(#pf15):not(#pf16):not(#pf17):not(#pf18):not(#pf19):not(#pf20):not(#pf21):not(#pf22):not(#pf23):not(#pf24):not(#pf25):not(#pf26):not(#pf27):not(#pf28):not(#pf29):not(#pf30):not(#pf31):not(#pf32):not(#pf33):not(#pf34):not(#pf35):not(#pf36):not(#pf37):not(#pf38):not(#pf39):not(#pf40):not(#pf41):not(#pf42):not(#pf43):not(#pf44):not(#pf45):not(#pf46):not(#pf47):not(#pf48):not(#pf49):not(#pf50):not(#pf51):not(#pf52):not(#pf53):not(#pf54):not(#pf55):not(#pf56):not(#pf57):not(#pf58):not(#pf59):not(#pf60){color:#F1F4FF !important}
+html[data-theme="dark"] body #name-check #nc-result .rc-reg:not(#pf1):not(#pf2):not(#pf3):not(#pf4):not(#pf5):not(#pf6):not(#pf7):not(#pf8):not(#pf9):not(#pf10):not(#pf11):not(#pf12):not(#pf13):not(#pf14):not(#pf15):not(#pf16):not(#pf17):not(#pf18):not(#pf19):not(#pf20):not(#pf21):not(#pf22):not(#pf23):not(#pf24):not(#pf25):not(#pf26):not(#pf27):not(#pf28):not(#pf29):not(#pf30):not(#pf31):not(#pf32):not(#pf33):not(#pf34):not(#pf35):not(#pf36):not(#pf37):not(#pf38):not(#pf39):not(#pf40):not(#pf41):not(#pf42):not(#pf43):not(#pf44):not(#pf45):not(#pf46):not(#pf47):not(#pf48):not(#pf49):not(#pf50):not(#pf51):not(#pf52):not(#pf53):not(#pf54):not(#pf55):not(#pf56):not(#pf57):not(#pf58):not(#pf59):not(#pf60){background:rgba(255,255,255,.07) !important;border-color:rgba(160,185,255,.2) !important;color:#8FB0FF !important}
+html[data-theme="dark"] body #name-check #nc-result .rc-reg:not(#pf1):not(#pf2):not(#pf3):not(#pf4):not(#pf5):not(#pf6):not(#pf7):not(#pf8):not(#pf9):not(#pf10):not(#pf11):not(#pf12):not(#pf13):not(#pf14):not(#pf15):not(#pf16):not(#pf17):not(#pf18):not(#pf19):not(#pf20):not(#pf21):not(#pf22):not(#pf23):not(#pf24):not(#pf25):not(#pf26):not(#pf27):not(#pf28):not(#pf29):not(#pf30):not(#pf31):not(#pf32):not(#pf33):not(#pf34):not(#pf35):not(#pf36):not(#pf37):not(#pf38):not(#pf39):not(#pf40):not(#pf41):not(#pf42):not(#pf43):not(#pf44):not(#pf45):not(#pf46):not(#pf47):not(#pf48):not(#pf49):not(#pf50):not(#pf51):not(#pf52):not(#pf53):not(#pf54):not(#pf55):not(#pf56):not(#pf57):not(#pf58):not(#pf59):not(#pf60)::before{color:#A9B6E0 !important}
+html[data-theme="dark"] body #name-check #nc-result .rc-card:not(#pf1):not(#pf2):not(#pf3):not(#pf4):not(#pf5):not(#pf6):not(#pf7):not(#pf8):not(#pf9):not(#pf10):not(#pf11):not(#pf12):not(#pf13):not(#pf14):not(#pf15):not(#pf16):not(#pf17):not(#pf18):not(#pf19):not(#pf20):not(#pf21):not(#pf22):not(#pf23):not(#pf24):not(#pf25):not(#pf26):not(#pf27):not(#pf28):not(#pf29):not(#pf30):not(#pf31):not(#pf32):not(#pf33):not(#pf34):not(#pf35):not(#pf36):not(#pf37):not(#pf38):not(#pf39):not(#pf40):not(#pf41):not(#pf42):not(#pf43):not(#pf44):not(#pf45):not(#pf46):not(#pf47):not(#pf48):not(#pf49):not(#pf50):not(#pf51):not(#pf52):not(#pf53):not(#pf54):not(#pf55):not(#pf56):not(#pf57):not(#pf58):not(#pf59):not(#pf60)::after{background:rgba(46,242,160,.14) !important;color:#4ADE80 !important}
+html[data-theme="dark"] body #name-check #nc-result .nc-clear-btn:not(#pf1):not(#pf2):not(#pf3):not(#pf4):not(#pf5):not(#pf6):not(#pf7):not(#pf8):not(#pf9):not(#pf10):not(#pf11):not(#pf12):not(#pf13):not(#pf14):not(#pf15):not(#pf16):not(#pf17):not(#pf18):not(#pf19):not(#pf20):not(#pf21):not(#pf22):not(#pf23):not(#pf24):not(#pf25):not(#pf26):not(#pf27):not(#pf28):not(#pf29):not(#pf30):not(#pf31):not(#pf32):not(#pf33):not(#pf34):not(#pf35):not(#pf36):not(#pf37):not(#pf38):not(#pf39):not(#pf40):not(#pf41):not(#pf42):not(#pf43):not(#pf44):not(#pf45):not(#pf46):not(#pf47):not(#pf48):not(#pf49):not(#pf50):not(#pf51):not(#pf52):not(#pf53):not(#pf54):not(#pf55):not(#pf56):not(#pf57):not(#pf58):not(#pf59):not(#pf60){background:rgba(255,255,255,.08) !important;color:#9DB8FF !important}
+html[data-theme="dark"] body #name-check #nc-result .nc-clear-btn:not(#pf1):not(#pf2):not(#pf3):not(#pf4):not(#pf5):not(#pf6):not(#pf7):not(#pf8):not(#pf9):not(#pf10):not(#pf11):not(#pf12):not(#pf13):not(#pf14):not(#pf15):not(#pf16):not(#pf17):not(#pf18):not(#pf19):not(#pf20):not(#pf21):not(#pf22):not(#pf23):not(#pf24):not(#pf25):not(#pf26):not(#pf27):not(#pf28):not(#pf29):not(#pf30):not(#pf31):not(#pf32):not(#pf33):not(#pf34):not(#pf35):not(#pf36):not(#pf37):not(#pf38):not(#pf39):not(#pf40):not(#pf41):not(#pf42):not(#pf43):not(#pf44):not(#pf45):not(#pf46):not(#pf47):not(#pf48):not(#pf49):not(#pf50):not(#pf51):not(#pf52):not(#pf53):not(#pf54):not(#pf55):not(#pf56):not(#pf57):not(#pf58):not(#pf59):not(#pf60) .ui-icon{stroke:#9DB8FF !important}
+html[data-theme="dark"] body #name-check #nc-result .id-fail-card:not(#pf1):not(#pf2):not(#pf3):not(#pf4):not(#pf5):not(#pf6):not(#pf7):not(#pf8):not(#pf9):not(#pf10):not(#pf11):not(#pf12):not(#pf13):not(#pf14):not(#pf15):not(#pf16):not(#pf17):not(#pf18):not(#pf19):not(#pf20):not(#pf21):not(#pf22):not(#pf23):not(#pf24):not(#pf25):not(#pf26):not(#pf27):not(#pf28):not(#pf29):not(#pf30):not(#pf31):not(#pf32):not(#pf33):not(#pf34):not(#pf35):not(#pf36):not(#pf37):not(#pf38):not(#pf39):not(#pf40):not(#pf41):not(#pf42):not(#pf43):not(#pf44):not(#pf45):not(#pf46):not(#pf47):not(#pf48):not(#pf49):not(#pf50):not(#pf51):not(#pf52):not(#pf53):not(#pf54):not(#pf55):not(#pf56):not(#pf57):not(#pf58):not(#pf59):not(#pf60){background:rgba(255,107,139,.12) !important;border-color:rgba(255,107,139,.3) !important;color:#FF8FA8 !important}
+html[data-theme="dark"] body #name-check #nc-result .id-result-card:not(#pf1):not(#pf2):not(#pf3):not(#pf4):not(#pf5):not(#pf6):not(#pf7):not(#pf8):not(#pf9):not(#pf10):not(#pf11):not(#pf12):not(#pf13):not(#pf14):not(#pf15):not(#pf16):not(#pf17):not(#pf18):not(#pf19):not(#pf20):not(#pf21):not(#pf22):not(#pf23):not(#pf24):not(#pf25):not(#pf26):not(#pf27):not(#pf28):not(#pf29):not(#pf30):not(#pf31):not(#pf32):not(#pf33):not(#pf34):not(#pf35):not(#pf36):not(#pf37):not(#pf38):not(#pf39):not(#pf40):not(#pf41):not(#pf42):not(#pf43):not(#pf44):not(#pf45):not(#pf46):not(#pf47):not(#pf48):not(#pf49):not(#pf50):not(#pf51):not(#pf52):not(#pf53):not(#pf54):not(#pf55):not(#pf56):not(#pf57):not(#pf58):not(#pf59):not(#pf60){background:#18254A !important;border-color:rgba(160,185,255,.18) !important}
+html[data-theme="dark"] body #name-check #nc-result .nc-server:not(#pf1):not(#pf2):not(#pf3):not(#pf4):not(#pf5):not(#pf6):not(#pf7):not(#pf8):not(#pf9):not(#pf10):not(#pf11):not(#pf12):not(#pf13):not(#pf14):not(#pf15):not(#pf16):not(#pf17):not(#pf18):not(#pf19):not(#pf20):not(#pf21):not(#pf22):not(#pf23):not(#pf24):not(#pf25):not(#pf26):not(#pf27):not(#pf28):not(#pf29):not(#pf30):not(#pf31):not(#pf32):not(#pf33):not(#pf34):not(#pf35):not(#pf36):not(#pf37):not(#pf38):not(#pf39):not(#pf40):not(#pf41):not(#pf42):not(#pf43):not(#pf44):not(#pf45):not(#pf46):not(#pf47):not(#pf48):not(#pf49):not(#pf50):not(#pf51):not(#pf52):not(#pf53):not(#pf54):not(#pf55):not(#pf56):not(#pf57):not(#pf58):not(#pf59):not(#pf60){color:#A9B6E0 !important}
+/* 3) Game list: remove the big square background behind the cards */
+html body :is(#home,#voucher) .games-grid-scroll:not(#pf1):not(#pf2):not(#pf3):not(#pf4):not(#pf5):not(#pf6):not(#pf7):not(#pf8):not(#pf9):not(#pf10):not(#pf11):not(#pf12):not(#pf13):not(#pf14):not(#pf15):not(#pf16):not(#pf17):not(#pf18):not(#pf19):not(#pf20):not(#pf21):not(#pf22):not(#pf23):not(#pf24):not(#pf25):not(#pf26):not(#pf27):not(#pf28):not(#pf29):not(#pf30):not(#pf31):not(#pf32):not(#pf33):not(#pf34):not(#pf35):not(#pf36):not(#pf37):not(#pf38):not(#pf39):not(#pf40):not(#pf41):not(#pf42):not(#pf43):not(#pf44):not(#pf45):not(#pf46):not(#pf47):not(#pf48):not(#pf49):not(#pf50):not(#pf51):not(#pf52):not(#pf53):not(#pf54):not(#pf55):not(#pf56):not(#pf57):not(#pf58):not(#pf59):not(#pf60),html[data-theme="dark"] body :is(#home,#voucher) .games-grid-scroll:not(#pf1):not(#pf2):not(#pf3):not(#pf4):not(#pf5):not(#pf6):not(#pf7):not(#pf8):not(#pf9):not(#pf10):not(#pf11):not(#pf12):not(#pf13):not(#pf14):not(#pf15):not(#pf16):not(#pf17):not(#pf18):not(#pf19):not(#pf20):not(#pf21):not(#pf22):not(#pf23):not(#pf24):not(#pf25):not(#pf26):not(#pf27):not(#pf28):not(#pf29):not(#pf30):not(#pf31):not(#pf32):not(#pf33):not(#pf34):not(#pf35):not(#pf36):not(#pf37):not(#pf38):not(#pf39):not(#pf40):not(#pf41):not(#pf42):not(#pf43):not(#pf44):not(#pf45):not(#pf46):not(#pf47):not(#pf48):not(#pf49):not(#pf50):not(#pf51):not(#pf52):not(#pf53):not(#pf54):not(#pf55):not(#pf56):not(#pf57):not(#pf58):not(#pf59):not(#pf60){background:transparent !important;background-image:none !important;border-color:transparent !important;box-shadow:none !important}
+/* 4) Price cards: smooth, enter from the LEFT only (no scale, no right-side entry) */
+html body #detail-package-list .package-card.pk-pre:not(#pf1):not(#pf2):not(#pf3):not(#pf4):not(#pf5):not(#pf6):not(#pf7):not(#pf8):not(#pf9):not(#pf10):not(#pf11):not(#pf12):not(#pf13):not(#pf14):not(#pf15):not(#pf16):not(#pf17):not(#pf18):not(#pf19):not(#pf20):not(#pf21):not(#pf22):not(#pf23):not(#pf24):not(#pf25):not(#pf26):not(#pf27):not(#pf28):not(#pf29):not(#pf30):not(#pf31):not(#pf32):not(#pf33):not(#pf34):not(#pf35):not(#pf36):not(#pf37):not(#pf38):not(#pf39):not(#pf40):not(#pf41):not(#pf42):not(#pf43):not(#pf44):not(#pf45):not(#pf46):not(#pf47):not(#pf48):not(#pf49):not(#pf50):not(#pf51):not(#pf52):not(#pf53):not(#pf54):not(#pf55):not(#pf56):not(#pf57):not(#pf58):not(#pf59):not(#pf60){opacity:0 !important;transform:translate3d(-42px,0,0) !important;transition:none !important}
+html body #detail-package-list .package-card.pk-in:not(#pf1):not(#pf2):not(#pf3):not(#pf4):not(#pf5):not(#pf6):not(#pf7):not(#pf8):not(#pf9):not(#pf10):not(#pf11):not(#pf12):not(#pf13):not(#pf14):not(#pf15):not(#pf16):not(#pf17):not(#pf18):not(#pf19):not(#pf20):not(#pf21):not(#pf22):not(#pf23):not(#pf24):not(#pf25):not(#pf26):not(#pf27):not(#pf28):not(#pf29):not(#pf30):not(#pf31):not(#pf32):not(#pf33):not(#pf34):not(#pf35):not(#pf36):not(#pf37):not(#pf38):not(#pf39):not(#pf40):not(#pf41):not(#pf42):not(#pf43):not(#pf44):not(#pf45):not(#pf46):not(#pf47):not(#pf48):not(#pf49):not(#pf50):not(#pf51):not(#pf52):not(#pf53):not(#pf54):not(#pf55):not(#pf56):not(#pf57):not(#pf58):not(#pf59):not(#pf60){opacity:1 !important;transform:none !important;transition:opacity .36s ease var(--pk-d,0ms),transform .5s cubic-bezier(.22,1,.36,1) var(--pk-d,0ms) !important}
 }
 </style>
 </head>
@@ -7079,8 +7106,8 @@ try { localStorage.setItem('gz_pca_key', memoryPcaKey); } catch (e) {}
 let pcaKeyRenewal = null;
 function renewPcaKey(u) {
 if (!pcaKeyRenewal) pcaKeyRenewal = (async () => {
-const cfToken = await pcaTsToken('register-user');
-if (PCA_TURNSTILE_SITEKEY && !cfToken) return;
+const cfToken = pcaSkipTs(u) ? '' : await pcaTsToken('register-user');
+if (PCA_TURNSTILE_SITEKEY && !cfToken && !pcaSkipTs(u)) return;
 const res = await fetch(REGISTER_USER_URL, {
 method: 'POST', headers: { 'Content-Type': 'application/json', ...(await pcaAcHeaders()) },
 body: JSON.stringify({ idToken: await u.getIdToken(true), ...(cfToken ? { cfToken } : {}) })
@@ -7093,6 +7120,8 @@ return pcaKeyRenewal;
 const PCA_TURNSTILE_SITEKEY = '0x4AAAAAAGhNniqg9oZxxbM4'; // <-- put your Cloudflare Turnstile SITE key here (public). Empty = widget off.
 // Cloudflare check now only runs on login/register (register-user), never on ID check / orders / top-ups.
 const PCA_TS_PATHS = new Set([]); // Turnstile is login-only (register-user, handled directly). Never on orders / top-ups / name check.
+// Telegram sign-in (Mini App / Telegram login) is already verified by Telegram itself (uid starts with tg_) -> no Turnstile.
+function pcaSkipTs(u) { try { return !!(u && String(u.uid || '').indexOf('tg_') === 0); } catch (e) { return false; } }
 let _pcaTsLoad = null;
 function pcaTsReady() {
 if (!PCA_TURNSTILE_SITEKEY) return Promise.resolve(false);
@@ -8303,8 +8332,8 @@ let data = null, lastErr = null;
 for (let attempt = 0; attempt < 3; attempt++) {
 try {
 const idToken = await user.getIdToken(attempt > 0);
-const cfToken = await pcaTsToken('register-user');
-if (PCA_TURNSTILE_SITEKEY && !cfToken) { const te = new Error('Security check not completed'); te.status = 400; te.noTs = true; throw te; }
+const cfToken = pcaSkipTs(user) ? '' : await pcaTsToken('register-user');
+if (PCA_TURNSTILE_SITEKEY && !cfToken && !pcaSkipTs(user)) { const te = new Error('Security check not completed'); te.status = 400; te.noTs = true; throw te; }
 const ctl = new AbortController();
 const tmo = setTimeout(() => ctl.abort(), 15000);
 let res;
@@ -13881,9 +13910,9 @@ function wrapPkg(){
       var r=c.getBoundingClientRect(),f=from[i];
       var dx=f.left-r.left,dy=f.top-r.top;
       try{c.animate([
-        {translate:dx+'px '+dy+'px',scale:v==='grid'?'1.06 .9':'.92 1.08',opacity:.35},
-        {translate:'0px 0px',scale:'1 1',opacity:1}
-      ],{duration:560,delay:Math.min(i,10)*22,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'})}catch(e){}
+        {translate:'-26px 0px',opacity:0},
+        {translate:'0px 0px',opacity:1}
+      ],{duration:360,delay:Math.min(i,10)*30,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'})}catch(e){}
     });
     setTimeout(function(){list.classList.remove('pca-morph')},900);
   };
@@ -14004,11 +14033,7 @@ function setup(){
     });
   },{threshold:0});
   cards.forEach(function(c,i){
-    var col=i%cols,row=Math.floor(i/cols),x;
-    if(cols===1)x=(i%2===0)?-64:64;
-    else if(col===0)x=-62;
-    else if(col===cols-1)x=62;
-    else x=(row%2===0)?-44:44;
+    var x=-42; /* always enter from the left */
     c.style.setProperty('--pk-x',x+'px');
     c.classList.remove('pk-in');c.classList.add('pk-pre');
     enter.observe(c);exit.observe(c);
@@ -14026,6 +14051,44 @@ if(list.firstElementChild)sched();
 }catch(e){}
 })();
 
+</script>
+<style id="pca-wave-css">
+html body .pca-wv-wrap{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none;z-index:7;display:block}
+html body .pca-wv{position:absolute;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%) scale(0);opacity:.9;will-change:transform,opacity;
+background:radial-gradient(circle,rgba(var(--g10-rgb,37,87,245),.34) 0,rgba(var(--g10-rgb,37,87,245),.20) 45%,rgba(var(--g10-rgb,37,87,245),0) 70%);
+animation:pcaWv 650ms cubic-bezier(.25,.6,.3,1) forwards}
+html body .pca-wv.wv-light{background:radial-gradient(circle,rgba(255,255,255,.55) 0,rgba(255,255,255,.30) 45%,rgba(255,255,255,0) 70%)}
+@keyframes pcaWv{0%{transform:translate(-50%,-50%) scale(0);opacity:.95}70%{opacity:.55}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
+@media(prefers-reduced-motion:reduce){html body .pca-wv{animation-duration:.01ms !important}}
+</style>
+<script id="pca-wave-js">
+(function(){
+var SEL='.htab,.pkg-type-tab,.pay-type-tab,.history-status-tab,.history-date-chip,.wallet-preset-chip,.nav-item,'+
+'.btn,.confirm-id-btn,.wallet-topup-btn,.pc-topup-btn,.load-more-games-btn,.pv-btn,.dh-btn,.qa,.profile-hero-edit-btn,.tg-hdr,'+
+'.game-card,.popular-card,.package-card,.voucher-card,.game-row,.list-card,.history-card,.payment-option,.pcs-o,.prefs-tile';
+var LIGHT='.btn,.confirm-id-btn,.wallet-topup-btn,.profile-hero-edit-btn,.pv-btn.main,.btn-primary,'+
+'.pkg-type-tab.active,.pay-type-tab.active,.pay-type-tab.selected,.history-status-tab.active,.history-date-chip.active,.history-date-chip.selected,.wallet-preset-chip.active,.wallet-preset-chip.selected';
+var SKIP='.slide-confirm-wrap,.out-of-stock,[disabled],.is-loading';
+function wave(e){
+  var t=e.target;if(!t||!t.closest)return;
+  var el=t.closest(SEL);if(!el||el.closest(SKIP))return;
+  var r=el.getBoundingClientRect();if(r.width<8||r.height<8)return;
+  var x=e.clientX,y=e.clientY;
+  if(!x&&!y){x=r.left+r.width/2;y=r.top+r.height/2}
+  x-=r.left;y-=r.top;
+  var d=2*Math.sqrt(Math.max(x,r.width-x)*Math.max(x,r.width-x)+Math.max(y,r.height-y)*Math.max(y,r.height-y));
+  try{if(getComputedStyle(el).position==='static')el.style.position='relative'}catch(_){}
+  var w=null,k=el.children;
+  for(var i=k.length-1;i>=0;i--){if(k[i].classList&&k[i].classList.contains('pca-wv-wrap')){w=k[i];break}}
+  if(!w){w=document.createElement('span');w.className='pca-wv-wrap';el.appendChild(w)}
+  var s=document.createElement('i');s.className='pca-wv'+(el.matches(LIGHT)?' wv-light':'');
+  s.style.cssText='left:'+x+'px;top:'+y+'px;width:'+d+'px;height:'+d+'px';
+  w.appendChild(s);
+  var done=function(){if(s.parentNode)s.parentNode.removeChild(s);if(w.parentNode&&!w.firstChild)w.parentNode.removeChild(w)};
+  s.addEventListener('animationend',done);setTimeout(done,900);
+}
+document.addEventListener('click',wave,true);
+})();
 </script>
 </body>
 </html>
