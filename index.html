@@ -1324,6 +1324,34 @@ var s=document.createElement('style');s.id='pca-cls-style';s.textContent=c;docum
 }catch(e){}})();
 </script>
 
+
+<style id="pca-smooth">
+/* pca-smooth: one calm, GPU-friendly motion set. Layer pcaFinal is declared first in <head>,
+   so these !important rules win over every other layer and over the un-layered hacks. */
+@layer pcaFinal{
+/* 1) Package / game / history cards: no stagger, no swing-in, no hidden start-state.
+      Switching List <-> Grid only re-lays out the cards, nothing animates. */
+html body :is(.pca-rv,.pca-rv.pca-in,.pca-k-pkg,.pca-k-game,.pca-k-row,.pca-k-pop,#detail-package-list .package-card,#detail-package-list .package-card.pc-h-bot,#detail-package-list .package-card.pc-h-top,#detail-package-list .package-card.pc-in,#detail-package-list.pkg-enter .package-card):not(#sm1):not(#sm2):not(:active){
+  opacity:1 !important;animation:none !important;animation-delay:0s !important;transition-delay:0s !important;
+  transition-property:background-color,border-color,box-shadow !important;transition-duration:.15s !important}
+html body :is(.pca-rv,.pca-rv.pca-in,#detail-package-list .package-card.pc-h-bot,#detail-package-list .package-card.pc-h-top,#detail-package-list .package-card.pc-in):not(#sm1):not(#sm2):not(:active){transform:none !important}
+html body #detail-package-list .package-card:not(#sm1):not(#sm2){content-visibility:visible !important;contain-intrinsic-size:none !important;will-change:auto !important}
+html body #detail-package-list .package-card:active:not(#sm1):not(#sm2){transform:scale(.97) !important;transition:transform .12s ease-out !important}
+/* 2) Page switch / misc entrances: instant */
+html body .page-section.active:not(#sm1):not(#sm2){animation:none !important}
+html body #bullet-chat-wrapper.bullet-chat-wrapper.bc-enter:not(#sm1):not(#sm2){animation:none !important;clip-path:none !important}
+html body .htabs-wrap:not(#sm1):not(#sm2),html body #home.htab-swap>*:not(#sm1):not(#sm2){animation:none !important;transition:none !important}
+/* 3) Header / bottom-nav hide-on-scroll: one short, even slide (no 0.45s-1.1s mix) */
+html body header#app-header.header:not(#sm1):not(#sm2):not(#sm3),html body nav#bottom-nav.bottom-nav:not(#sm1):not(#sm2):not(#sm3){
+  transition:transform .26s cubic-bezier(.22,.8,.2,1),opacity .15s linear !important}
+/* 4) Start-up: no skeleton placeholders / shimmer, no header intro text, logo shown straight away */
+html body :is(.gsk-grid,.gsk-rows,.pca-osk,.pca-sk-wrap,.pca-pk-skel,.skel-game-card,.skel-popular-card,.skel-popular-voucher-card):not(#sm1):not(#sm2){display:none !important}
+html body :is(.gsk,.game-card-img-wrap,.popular-card .game-card-img-wrap,.pc-img-wrap,.dhero.pca-load):not(#sm1):not(#sm2){animation:none !important}
+html body :is(.gsk,.dhero.pca-load):not(#sm1)::after{animation:none !important}
+html body #pca-intro .pi-over:not(#sm1):not(#sm2){display:none !important}
+html body #pca-intro .hb-logo:not(#sm1):not(#sm2){transform:none !important;opacity:1 !important;transition:none !important}
+}
+</style>
 </head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="pcaG" gradientUnits="userSpaceOnUse" x1="3" y1="3" x2="21" y2="21"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#EAF1FF"/><stop offset="1" stop-color="#CFE0FF"/></linearGradient><linearGradient id="pcaG2" gradientUnits="userSpaceOnUse" x1="21" y1="3" x2="3" y2="21"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#EAF1FF"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="pcaF" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="22"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".55"/><stop offset=".45" stop-color="#EAF1FF" stop-opacity=".38"/><stop offset="1" stop-color="#CFE0FF" stop-opacity=".28"/></linearGradient><linearGradient id="pcaGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--pca-acc,#2557F5)" stop-opacity=".30"/><stop offset="1" style="stop-color:var(--pca-acc,#2557F5)" stop-opacity=".07"/></linearGradient><linearGradient id="pcaLogoBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#36D6FF"/><stop offset=".5" stop-color="#2F7BFF"/><stop offset="1" stop-color="#6D3BFF"/></linearGradient><radialGradient id="pcaLogoGlow"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><linearGradient id="pcaLogoSheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="pcaGame" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FA2FF"/><stop offset="1" stop-color="#1B45D6"/></linearGradient></defs></svg>
 
@@ -10069,7 +10097,7 @@ setTimeout(function(){if(p.parentNode)p.parentNode.removeChild(p)},1400);
 })();
 (function(){var d=document;function mv(){var b=d.getElementById('profile-edit-toggle-btn'),t=d.querySelector('.profile-card .pc-top');if(b&&t&&b.parentNode!==t)t.appendChild(b)}
 if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',mv);else mv();setTimeout(mv,800)})();
-(function(){var d=document,w=window;if(!('IntersectionObserver'in w))return;
+(function(){var d=document,w=window;return;
 var SEL='.package-card,.game-card,.history-order-card,.order-card,.history-date-header,.prefs-tile,.detail-form-card,.pca-osk-row,.collapsible-header';
 var batch=0,bt=0;
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var t=e.target;io.unobserve(t);
@@ -10127,7 +10155,7 @@ at(1500,function(){set('dots');});
 at(3100,function(){set('spin');});
 at(4300,function(){set(''); running=false;});
 }
-if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches){set('');return;}
+if(true){set('');return;}
 if(document.documentElement.classList.contains('brand-ready')) setTimeout(play,150);
 else window.addEventListener('pca-brand-ready',function(){ setTimeout(play,150); },{once:true});
 setTimeout(function(){ if(!running && el.getAttribute('data-ph')==='pre') set(''); },20000);
@@ -10208,7 +10236,7 @@ c.classList.remove('pc-h-top','pc-h-bot'); c.classList.add('pc-in');
 });
 }
 function attach(){
-if(reduce||!('IntersectionObserver' in window)||!list) return;
+if(true||reduce||!('IntersectionObserver' in window)||!list) return;
 if(io) io.disconnect();
 io=new IntersectionObserver(onIO,{threshold:0.1});
 var cards=list.querySelectorAll('.package-card');
@@ -10661,7 +10689,7 @@ var had=false,t=0;
 new MutationObserver(function(){
 if(!list.firstElementChild){had=false;list.classList.remove('pkg-enter');return}
 if(had)return; had=true;
-list.classList.add('pkg-enter'); clearTimeout(t);
+clearTimeout(t);
 t=setTimeout(function(){list.classList.remove('pkg-enter')},900);
 }).observe(list,{childList:true});
 return true;
@@ -13984,7 +14012,7 @@ addEventListener('resize',place);
 if(window.ResizeObserver)new ResizeObserver(place).observe(nav);
 place();setTimeout(place,300);setTimeout(place,1200);
 }
-if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+return;
 var S={game:'.game-card,.voucher-card,.popular-card',pkg:'#detail-package-list .package-card',row:'#history-container .history-card,.wtx-row,.wallet-topup-row,.notif-item',pop:'.prefs-tile,.pc-stat'};
 var ALL=[S.game,S.pkg,S.row,S.pop].join(',');
 function kind(el){return el.matches(S.pkg)?'pkg':el.matches(S.row)?'row':el.matches(S.pop)?'pop':'game'}
