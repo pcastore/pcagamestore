@@ -3,7 +3,7 @@
 <head><script id="pca-noop-class-guard">(function(){try{var P=DOMTokenList.prototype,a=P.add,r=P.remove;
 P.add=function(){for(var i=0;i<arguments.length;i++)if(!this.contains(arguments[i]))return a.apply(this,arguments)};
 P.remove=function(){for(var i=0;i<arguments.length;i++)if(this.contains(arguments[i]))return r.apply(this,arguments)}}catch(e){}})();</script>
-<style id="pca-final-first">@layer pcaFinal;</style><style id="pca-perf-first">
+<style id="pca-final-first">@layer pcaZ,pcaFinal;</style><style id="pca-perf-first">
 /* Lag fix: earliest cascade layer so its !important rules beat every later layer.
    1) no backdrop-filter anywhere (fixed header re-blurred the page on every scroll frame)
    2) no fixed-attachment root background (forces full repaint each scroll frame on Android)
@@ -14002,6 +14002,7 @@ try{
 if(!('IntersectionObserver' in window)||!window.MutationObserver)return;
 if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 var list=document.getElementById('detail-package-list');if(!list)return;
+return; /* reveal animation removed: smooth, no re-animate while scrolling */
 var enter=null,exit=null,raf=0;
 function colsOf(){
   try{var g=getComputedStyle(list);if(g.display==='grid'){var n=g.gridTemplateColumns.split(' ').filter(Boolean).length;return n>0?n:1}}catch(e){}
@@ -14052,42 +14053,137 @@ if(list.firstElementChild)sched();
 })();
 
 </script>
-<style id="pca-wave-css">
-html body .pca-wv-wrap{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none;z-index:7;display:block}
-html body .pca-wv{position:absolute;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%) scale(0);opacity:.9;will-change:transform,opacity;
-background:radial-gradient(circle,rgba(var(--g10-rgb,37,87,245),.34) 0,rgba(var(--g10-rgb,37,87,245),.20) 45%,rgba(var(--g10-rgb,37,87,245),0) 70%);
-animation:pcaWv 650ms cubic-bezier(.25,.6,.3,1) forwards}
-html body .pca-wv.wv-light{background:radial-gradient(circle,rgba(255,255,255,.55) 0,rgba(255,255,255,.30) 45%,rgba(255,255,255,0) 70%)}
-@keyframes pcaWv{0%{transform:translate(-50%,-50%) scale(0);opacity:.95}70%{opacity:.55}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
-@media(prefers-reduced-motion:reduce){html body .pca-wv{animation-duration:.01ms !important}}
-</style>
-<script id="pca-wave-js">
-(function(){
-var SEL='.htab,.pkg-type-tab,.pay-type-tab,.history-status-tab,.history-date-chip,.wallet-preset-chip,.nav-item,'+
-'.btn,.confirm-id-btn,.wallet-topup-btn,.pc-topup-btn,.load-more-games-btn,.pv-btn,.dh-btn,.qa,.profile-hero-edit-btn,.tg-hdr,'+
-'.game-card,.popular-card,.package-card,.voucher-card,.game-row,.list-card,.history-card,.payment-option,.pcs-o,.prefs-tile';
-var LIGHT='.btn,.confirm-id-btn,.wallet-topup-btn,.profile-hero-edit-btn,.pv-btn.main,.btn-primary,'+
-'.pkg-type-tab.active,.pay-type-tab.active,.pay-type-tab.selected,.history-status-tab.active,.history-date-chip.active,.history-date-chip.selected,.wallet-preset-chip.active,.wallet-preset-chip.selected';
-var SKIP='.slide-confirm-wrap,.out-of-stock,[disabled],.is-loading';
-function wave(e){
-  var t=e.target;if(!t||!t.closest)return;
-  var el=t.closest(SEL);if(!el||el.closest(SKIP))return;
-  var r=el.getBoundingClientRect();if(r.width<8||r.height<8)return;
-  var x=e.clientX,y=e.clientY;
-  if(!x&&!y){x=r.left+r.width/2;y=r.top+r.height/2}
-  x-=r.left;y-=r.top;
-  var d=2*Math.sqrt(Math.max(x,r.width-x)*Math.max(x,r.width-x)+Math.max(y,r.height-y)*Math.max(y,r.height-y));
-  try{if(getComputedStyle(el).position==='static')el.style.position='relative'}catch(_){}
-  var w=null,k=el.children;
-  for(var i=k.length-1;i>=0;i--){if(k[i].classList&&k[i].classList.contains('pca-wv-wrap')){w=k[i];break}}
-  if(!w){w=document.createElement('span');w.className='pca-wv-wrap';el.appendChild(w)}
-  var s=document.createElement('i');s.className='pca-wv'+(el.matches(LIGHT)?' wv-light':'');
-  s.style.cssText='left:'+x+'px;top:'+y+'px;width:'+d+'px;height:'+d+'px';
-  w.appendChild(s);
-  var done=function(){if(s.parentNode)s.parentNode.removeChild(s);if(w.parentNode&&!w.firstChild)w.parentNode.removeChild(w)};
-  s.addEventListener('animationend',done);setTimeout(done,900);
+<style id="pca-final-z">
+@keyframes pwFade{from{opacity:0}to{opacity:1}}
+@keyframes pwvFill{0%{transform:scale(0);opacity:.95}55%{opacity:.55}100%{transform:scale(1);opacity:0}}
+@keyframes pwvRing{0%{transform:scale(.1);opacity:0}18%{opacity:.8}100%{transform:scale(1);opacity:0}}
+@layer pcaZ{
+/* ===== A. press = water ripple, no sink-in ===== */
+html body :is(.btn,.btn-primary,.btn-outline,.confirm-id-btn,.wallet-topup-btn,.pc-topup-btn,.pv-btn,.load-more-games-btn,.game-open-app-btn,.game-desc-redeem-btn,.profile-hero-edit-btn,.hc-again,.od-again,.pmx-wrap-inner button,.qty-ctrl button,.lang-toggle-btn,.voucher-copy-btn,.pm-copy-btn,.nc-clear-btn,.tab-back-btn,.pca-back-btn,.header-icon,.dh-btn,.hdr-install,.empty-clear-btn,.wallet-preset-chip,.history-date-chip,.history-status-tab,.pkg-type-tab,.pay-type-tab,.wtab,.htab,.nav-item,.th-dot,.game-card,.voucher-card,.popular-card,.game-row,.package-card,.history-card,.wallet-topup-row,.wtx-row,.notif-item,.payment-option,.qa,.prefs-tile,.prefs-row,.social-link-btn,.header-profile,.tg-hdr,.wl-btn,#pca-support,#onboard-google-btn,.gis-fallback,.hdr-bal,.wbc2-eye,.nav-item-wallet .nav-icon-wrap-wallet):active{transform:none !important;scale:none !important}
+html body :is(.header-icon,.qa,.htab,.prefs-tile,.prefs-row,.wtab,.nav-item,.btn,.pv-btn,[role=button]):active :is(.ui-icon,svg,.nav-icon-wrap,.htab-ic){transform:none !important;scale:none !important}
+html body .nav-item-wallet:active .nav-icon-wrap-wallet .ui-icon{transform:none !important}
+html body .pwv-box{position:fixed;left:0;top:0;overflow:hidden;pointer-events:none;z-index:2147483000;contain:strict;opacity:1;transition:opacity .18s ease;--pw1:rgba(37,87,245,.30);--pw2:rgba(37,87,245,.15)}
+html body .pwv-box.lt{--pw1:rgba(255,255,255,.60);--pw2:rgba(255,255,255,.28)}
+html body .pwv-box.out{opacity:0}
+html body .pwv-box i{position:absolute;display:block;border-radius:50%;pointer-events:none;opacity:0}
+html body .pwv-box i.f{background:var(--pw2);animation:pwvFill 450ms ease-out forwards}
+html body .pwv-box i.r{border:2px solid var(--pw1);box-sizing:border-box;animation:pwvRing 760ms cubic-bezier(.2,.65,.3,1) 70ms forwards}
+@media (prefers-reduced-motion:reduce){html body .pwv-box i{animation-duration:.01ms !important}}
+
+/* ===== B. wallet eye: one thing at a time (number OR dots), round button ===== */
+html body .wbc2 .wallet-balance-amount::before{content:none !important;display:none !important}
+html body .wbc2 .wallet-balance-amount::after{content:none !important;display:none !important}
+html body .wbc2.bal-hid .wallet-balance-amount{font-size:0 !important;line-height:0 !important;color:transparent !important;-webkit-text-fill-color:transparent !important;text-shadow:none !important;overflow:visible !important;min-height:38px}
+html body .wbc2.bal-hid .wallet-balance-amount::after{content:"\2022\2022\2022\2022\2022\2022" !important;display:block !important;position:static !important;font-size:30px !important;line-height:38px !important;letter-spacing:5px !important;font-weight:700 !important;color:#fff !important;-webkit-text-fill-color:#fff !important}
+html body .wbc2 .wbc2-eye{flex:none !important;box-sizing:border-box !important;width:40px !important;height:40px !important;min-width:40px !important;min-height:40px !important;aspect-ratio:1/1 !important;padding:0 !important;margin:0 !important;border-radius:50% !important;border:1.5px solid rgba(255,255,255,.55) !important;background:rgba(255,255,255,.12) !important;color:#fff !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;overflow:hidden !important;line-height:0 !important}
+html body .wbc2 .wbc2-eye svg{width:20px !important;height:20px !important;margin:0 !important;stroke:#fff !important;fill:none !important;filter:none !important}
+html body .wbc2 .wbc2-eye .eye-on{display:block !important}
+html body .wbc2 .wbc2-eye .eye-off{display:none !important}
+html body .wbc2.bal-hid .wbc2-eye .eye-on{display:none !important}
+html body .wbc2.bal-hid .wbc2-eye .eye-off{display:block !important}
+
+/* ===== C. wallet / order receipt: never squeezed, full details ===== */
+html body :is(.bk-rcpt,.bk-sec,.bk-shot,.bk-note,.bk-actions){flex:none !important;flex-shrink:0 !important}
+html body .bk-rcpt{box-sizing:border-box !important;width:100% !important;height:auto !important;min-height:0 !important;max-height:none !important;padding:22px 18px 6px !important;overflow:hidden}
+html body .bk-rcpt .bk-hero{background:none !important;border:0 !important;box-shadow:none !important;border-radius:0 !important;padding:0 !important;margin:0 !important}
+html body .bk-rcpt .od-rows{background:none !important;border:0 !important;box-shadow:none !important;border-radius:0 !important;padding:0 !important;margin:0 !important;overflow:visible !important}
+html body .bk-rcpt .od-rows .od-row{padding:11px 0 !important}
+html body .bk-rcpt .bk-ic{background:var(--bk-soft) !important;border:0 !important;box-shadow:0 0 0 8px var(--bk-soft) !important}
+html body .bk-rcpt .bk-ic svg{stroke:var(--bk-c) !important;color:var(--bk-c) !important;filter:none !important}
+html body :is(#wallet-topup-detail-body,#order-detail-body){overflow-y:auto !important;-webkit-overflow-scrolling:touch}
+
+/* ===== D. verify badges: sized to the text, same brand blue ===== */
+html body .verified-badge{width:16px !important;height:16px !important;flex:none !important}
+html body #profile-hero-verified-badge{width:17px !important;height:17px !important}
+html body .rc-card .rc-name::after,html body #detail-id-status .rc-name::after,html body #name-check #nc-result .rc-name::after{width:.92em !important;height:.92em !important;min-width:13px !important;margin:0 0 0 .35em !important;vertical-align:-.12em !important;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='12' r='11' fill='%232557F5'/><path d='M7 12.5l3.2 3.2L17 8.8' fill='none' stroke='white' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/contain no-repeat !important}
+html body .rc-card .rc-av{background:linear-gradient(145deg,#5B8CFF,#2557F5) !important}
+html body .id-result-check{width:18px !important;height:18px !important;min-width:18px !important;box-shadow:none !important}
+
+/* ===== E. appear-motion: opacity only, no stagger, no scroll re-trigger ===== */
+html body :is(.card-pop,.card-wave,.card-zoom,.game-card-anim,.pca-rv,.pca-k-game,.pca-k-row,.pca-k-pop,.pca-k-pkg){animation:none !important;transform:none !important;opacity:1 !important}
+html body #detail-package-list .package-card:is(.pk-pre,.pk-in,.pc-h-top,.pc-h-bot,.pc-in){opacity:1 !important;transform:none !important;animation:none !important;transition-delay:0s !important}
+html body :is(.game-card,.voucher-card,.popular-card,.game-row,.package-card){will-change:auto !important;animation:none !important;transition:border-color .15s ease,background-color .15s ease,box-shadow .15s ease !important}
+html body :is(.games-grid-scroll.pcaux-swap,.page-section.pca-pgm,.pca-tabfade){animation:pwFade .2s ease-out both !important;translate:none !important}
+html body :is(.page-section.pca-pgm,.pca-tabfade)>*{animation:none !important}
+html.pca-gliding body *{transition:none !important}
 }
-document.addEventListener('click',wave,true);
+</style>
+<script id="pca-final-z-js">
+(function(){
+var w=window,d=document,html=d.documentElement,root=d.scrollingElement||html;
+var reduced=false;try{reduced=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+/* ---------- 1. one smooth auto-scroll (replaces the stacked glide scripts) ---------- */
+var G=w.__pcaGlide=w.__pcaGlide||{on:false},raf=0,tok=0;
+function maxY(){return Math.max(0,root.scrollHeight-w.innerHeight)}
+function end(){tok++;if(raf){cancelAnimationFrame(raf);raf=0}if(G.on){G.on=false;html.classList.remove('pca-gliding');try{w.dispatchEvent(new Event('pca-glide-end'))}catch(e){}}}
+['touchstart','wheel','mousedown','keydown'].forEach(function(ev){w.addEventListener(ev,end,{passive:true,capture:true})});
+function calc(el,mode,off){var r=el.getBoundingClientRect(),h=w.innerHeight,y0=root.scrollTop,t;
+if(mode==='center')t=y0+r.top-Math.max(off,(h-r.height)/2);else if(mode==='end')t=y0+r.bottom-h+off;else t=y0+r.top-off;
+return Math.max(0,Math.min(maxY(),t))}
+function ease(p){return p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2}
+w.pcaGlideTo=function(el,opts){
+if(!el||!el.getBoundingClientRect)return;opts=opts||{};
+var off=opts.offset==null?18:opts.offset,mode=opts.block||'start';
+end();var my=tok;
+var from=root.scrollTop,tg0=calc(el,mode,off);
+if(Math.abs(tg0-from)<6)return;
+if(reduced){root.scrollTop=tg0;return}
+G.on=true;html.classList.add('pca-gliding');
+var dist=Math.abs(tg0-from),dur=Math.min(640,Math.max(360,240+Math.sqrt(dist)*14)),t0=0,y=from,pe=0,fr=0,tt=tg0;
+function step(ts){
+if(my!==tok)return;
+if(!t0)t0=ts;
+var p=Math.min(1,(ts-t0)/dur),e=ease(p);if(!(fr++%10))tt=calc(el,mode,off);var t=tt;
+y=pe>=1?t:y+(t-y)*((e-pe)/(1-pe));pe=e;
+if(p>=1){root.scrollTop=calc(el,mode,off);raf=0;end();return}
+root.scrollTop=y;raf=requestAnimationFrame(step)}
+raf=requestAnimationFrame(step)};
+var IDS={pkg:'detail-pkg-title',pay:'detail-payment-section',info:'detail-payment-info'};
+w.pcaAutoScroll=function(kind){
+var page=d.getElementById('game-detail');if(!page||!page.classList.contains('active'))return;
+clearTimeout(w.__pcaAS);
+w.__pcaAS=setTimeout(function(){
+var el=d.getElementById(IDS[kind]||IDS.pkg);if(!el||el.offsetParent===null)return;
+var r=el.getBoundingClientRect(),h=w.innerHeight;
+if(kind==='pkg'&&r.top>=0&&r.top<160)return;
+if(kind==='info'&&r.top>=0&&r.top<120)return;
+if(kind==='pay'&&r.top>=0&&r.top<h*.6)return;
+w.pcaGlideTo(el,{offset:kind==='info'?14:18})},kind==='pay'?90:60)};
+
+/* ---------- 2. ripple wave on every press ---------- */
+var SEL='button,[role=button],.btn,.confirm-id-btn,.wallet-topup-btn,.pc-topup-btn,.load-more-games-btn,.pv-btn,.dh-btn,.qa,.profile-hero-edit-btn,.tg-hdr,.header-icon,.header-profile,.hdr-bal,.htab,.pkg-type-tab,.pay-type-tab,.history-status-tab,.history-date-chip,.wallet-preset-chip,.wtab,.nav-item,.game-card,.popular-card,.voucher-card,.game-row,.package-card,.list-card,.history-card,.wallet-topup-row,.wtx-row,.notif-item,.payment-option,.prefs-tile,.prefs-row,.social-link-btn,.recent-id-chip,.pcs-t,.pcs-o,.collapsible-header,.favorite-game-btn,.th-dot';
+var SKIP='.slide-confirm-wrap,.slide-confirm-thumb,.out-of-stock,[disabled],.is-loading,.pwv-off,input,textarea,select,label';
+var LIGHT='.btn-primary,.confirm-id-btn,.pkg-type-tab.active,.pay-type-tab.active,.pay-type-tab.selected,.history-status-tab.active,.history-date-chip.active,.wallet-preset-chip.active,.pv-btn.main';
+function lum(c){var m=(c||'').match(/[\d.]+/g);return m&&m.length>2?.299*m[0]+.587*m[1]+.114*m[2]:0}
+function fire(el,cx,cy){
+if(!el||!el.isConnected)return;
+var r=el.getBoundingClientRect();if(r.width<10||r.height<10||r.bottom<0||r.top>w.innerHeight)return;
+var cs=getComputedStyle(el),light=lum(cs.color)>215||el.matches(LIGHT);
+var box=d.createElement('div');box.className='pwv-box'+(light?' lt':'');
+box.style.cssText='width:'+r.width+'px;height:'+r.height+'px;transform:translate3d('+r.left+'px,'+r.top+'px,0);border-radius:'+cs.borderTopLeftRadius+' '+cs.borderTopRightRadius+' '+cs.borderBottomRightRadius+' '+cs.borderBottomLeftRadius;
+var x=cx-r.left,y=cy-r.top;if(!(x>=0&&x<=r.width&&y>=0&&y<=r.height)){x=r.width/2;y=r.height/2}
+var dx=Math.max(x,r.width-x),dy=Math.max(y,r.height-y),dia=Math.round(2*Math.sqrt(dx*dx+dy*dy))+4;
+['f'].forEach(function(k){var i=d.createElement('i');i.className=k;i.style.cssText='left:'+x+'px;top:'+y+'px;width:'+dia+'px;height:'+dia+'px;margin:'+(-dia/2)+'px 0 0 '+(-dia/2)+'px';box.appendChild(i)});
+d.body.appendChild(box);
+var alive=true,lx=r.left,ly=r.top,tr=0;
+function kill(){if(!alive)return;alive=false;cancelAnimationFrame(tr);box.classList.add('out');setTimeout(function(){if(box.parentNode)box.parentNode.removeChild(box)},200)}
+var sy0=w.pageYOffset;function chk(){if(alive&&(!el.isConnected||Math.abs(w.pageYOffset-sy0)>2))kill()}
+w.addEventListener('scroll',chk,{passive:true,once:true});
+setTimeout(kill,480)}
+var pend=null;
+function clearPend(){if(pend){clearTimeout(pend.t);pend=null}}
+d.addEventListener('pointerdown',function(e){
+if(e.pointerType==='mouse'&&e.button!==0)return;
+var t=e.target;if(!t||!t.closest)return;
+var el=t.closest(SEL);if(!el||el.closest(SKIP))return;
+clearPend();
+var p={el:el,x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY};
+p.t=setTimeout(function(){if(pend===p){pend=null;fire(p.el,p.x,p.y)}},55);
+pend=p},true);
+d.addEventListener('pointermove',function(e){if(pend&&(Math.abs(e.clientX-pend.sx)>8||Math.abs(e.clientY-pend.sy)>8))clearPend()},true);
+d.addEventListener('pointerup',function(){if(pend){var p=pend;clearPend();fire(p.el,p.x,p.y)}},true);
+d.addEventListener('pointercancel',clearPend,true);
+d.addEventListener('scroll',clearPend,true);
 })();
 </script>
 </body>
