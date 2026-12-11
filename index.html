@@ -1311,7 +1311,7 @@ html body .htab{position:relative;overflow:hidden;display:flex;flex-direction:co
 html body .htab::before{position:absolute;left:0;right:0;top:0;height:48%;background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,255,255,0));pointer-events:none}
 html body .htab-ic{position:relative;place-items:center;transition:background .25s ease}
 html body .htab-t{position:relative;line-height:1;white-space:nowrap}
-html body:not([data-htab="game"]) #home :is(#all-games-title-row,.games-grid-scroll,#home-games-load-more-btn,#home-prov-tabs){display:none!important}
+html body:not([data-htab="game"]) #home :is(#all-games-title-row,.games-grid-scroll,#home-games-load-more-btn){display:none!important}
 html body[data-htab="game"] #home :is(#popular-games-section,#popular-vouchers-section,#favorite-games-section){display:none!important}
 html body .game-list>.empty-msg,html body .game-list>p{grid-column:1/-1!important}
 html body .game-row{position:relative!important;flex-direction:column!important;align-items:stretch!important;overflow:hidden}
@@ -1545,8 +1545,6 @@ html body .od-again .ui-icon{width:16px!important;height:16px!important;stroke:v
 html body #pca-pill.show:not(.pca-hold){opacity:1;pointer-events:auto}
 html body #pca-pill.pca-hold{transform:translateY(24px) scale(.96)!important;opacity:0!important;pointer-events:none!important}
 html body #pca-pill>span b{overflow:hidden;text-overflow:ellipsis}
-#home-prov-tabs,#voucher-prov-tabs{overflow-x:auto;scrollbar-width:none}
-#home-prov-tabs .pkg-type-tab,#voucher-prov-tabs .pkg-type-tab{white-space:nowrap}
 .vp-n{opacity:.6;font-weight:500;font-size:.9em}
 .gc-badges{position:absolute;left:5px;bottom:5px;z-index:3;display:flex;gap:3px;pointer-events:none}
 html body :is(.gc-b,.pc-tag){align-items:center;gap:3px;line-height:1}
@@ -2376,8 +2374,8 @@ html body #pca-pill.pca-down:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not
 @layer pcamine{html body .htabs:not(#a0):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10):not(#a11){max-width:460px;margin-left:auto!important;margin-right:auto!important}
 html body .htabs-wrap:not(#a0):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10):not(#a11){-webkit-backface-visibility:hidden}
 @keyframes pcaTabsFadeIn{from{opacity:0}to{opacity:1}}
-html body :is(.htabs-wrap,#pkg-type-tabs,#home-prov-tabs,#voucher-prov-tabs):not(#a0):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10):not(#a11){animation:pcaTabsFadeIn .9s ease-out both!important}
-@media (prefers-reduced-motion:reduce){html body :is(.htabs-wrap,#pkg-type-tabs,#home-prov-tabs,#voucher-prov-tabs):not(#a0):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10):not(#a11){animation:none!important}}
+html body :is(.htabs-wrap,#pkg-type-tabs):not(#a0):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10):not(#a11){animation:pcaTabsFadeIn .9s ease-out both!important}
+@media (prefers-reduced-motion:reduce){html body :is(.htabs-wrap,#pkg-type-tabs):not(#a0):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10):not(#a11){animation:none!important}}
 html body .page-section.tab-dragging{-webkit-backface-visibility:hidden}}
 @layer pcamine{html body .pmx-wrap-inner:not(#q1#q2#q3#q4){border-radius:26px!important}
 html body .pmx-intro:not(#q1#q2#q3#q4){font-weight:400!important;margin:0 4px 12px!important}
@@ -2891,9 +2889,7 @@ html body .pmx-ph:not(#uy1#uy2#uy3#uy4#uy5#uy6#uy7#uy8#uy9#uy10#uy11#uy12){flex:
 @layer pcadarkfix{html body main.content-area:not(#uh1#uh2#uh3#uh4#uh5#uh6#uh7#uh8#uh9#uh10#uh11#uh12){padding-top:0!important}
 html body #app-header :is(.header-brand,.header-icons-group):not(#uh1#uh2#uh3#uh4#uh5#uh6#uh7#uh8#uh9#uh10#uh11#uh12){background:linear-gradient(rgba(255,255,255,.92),rgba(246,249,255,.9))!important}
 html body .game-card .game-card-name:not(#uh1#uh2#uh3#uh4#uh5#uh6#uh7#uh8#uh9#uh10#uh11#uh12){border-radius:0!important;padding:6px 4px 2px!important;margin:0!important;min-height:0!important;font-size:12.5px!important;line-height:1.25!important}}
-@layer pcadarkfix{html body :is(#home-prov-tabs,#voucher-prov-tabs).pcaux-more:not(#uj1#uj2#uj3#uj4#uj5#uj6#uj7#uj8#uj9#uj10#uj11#uj12){mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent)!important}
-html body :is(#home-prov-tabs,#voucher-prov-tabs):not(#uj1#uj2#uj3#uj4#uj5#uj6#uj7#uj8#uj9#uj10#uj11#uj12){scroll-behavior:smooth;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
-html body #voucher>.empty-msg:not(#uj1#uj2#uj3#uj4#uj5#uj6#uj7#uj8#uj9#uj10#uj11#uj12){font-size:13px!important;line-height:1.5!important;color:#5B6478!important;padding:0 2px 10px!important}}
+@layer pcadarkfix{html body #voucher>.empty-msg:not(#uj1#uj2#uj3#uj4#uj5#uj6#uj7#uj8#uj9#uj10#uj11#uj12){font-size:13px!important;line-height:1.5!important;color:#5B6478!important;padding:0 2px 10px!important}}
 @layer pcatabs{html body :is(#wallet,#history,#profile) .title-header{margin:4px 2px 14px!important}
 html body #wallet .wbc2-top{display:flex!important;justify-content:space-between!important}
 html body #wallet .wbc2-tag{display:inline-flex!important;align-items:center!important;gap:6px!important;padding:6px 12px!important;border-radius:999px!important;border:0!important;background:rgba(255,255,255,.18)!important;color:#fff!important;font-size:12px!important;font-weight:600!important}
@@ -3219,9 +3215,6 @@ html body #home-tabs.htabs:not(#fz1#fz2#fz3#fz4#fz5#fz6){overflow:hidden!importa
 html body :is(#home-tabs-wrap,.htabs-wrap):not(#fz1#fz2#fz3#fz4#fz5#fz6){border-radius:24px!important;background:transparent!important;border:0!important;box-shadow:none!important}
 html body nav#bottom-nav .nav-item .nav-label:not(#fz1#fz2#fz3#fz4#fz5#fz6){font-size:9px!important}}</style>
 
-<script id="pca-pt-pre">
-(function(){try{var k=JSON.parse(localStorage.getItem('pca_pt_v1')||'{}'),r=document.documentElement,c='';['home','voucher'].forEach(function(x){if(k[x]){r.classList.add('cls-pt-'+x);c+='html.cls-pt-'+x+' #'+x+'-prov-tabs+.games-grid-scroll::before{content:"";display:block;height:50px}'}});if(c){var s=document.createElement('style');s.textContent=c;document.head.appendChild(s);setTimeout(function(){r.classList.remove('cls-pt-home','cls-pt-voucher')},6000)}}catch(e){}})();
-</script>
 <script id="pca-cls-pre">
 (function(){try{
 var d=JSON.parse(localStorage.getItem('pca_cls_v1')||'null');
@@ -3346,12 +3339,12 @@ html:root body :is(#toast,.toast,.pca-toast,[id*="toast"]):not(#pz1){border-radi
 html:root body :is(.gsk,.game-card-img-wrap:not(.gsk-done),.pc-img-wrap:not(.gsk-done)):not(#pz1){background:#E2E8F5!important;background-image:none!important;animation:none!important}
 html:root body :is(.gsk-img,.gsk-vpop .gsk-img):not(#pz1){border-radius:14px!important}
 html:root body .gsk-line:not(#pz1){border-radius:10px!important}
-html:root body :is([data-htab="game"] #home #home-prov-tabs,#voucher #voucher-prov-tabs):empty{display:block!important;height:50px!important;margin:10px 0!important;position:relative;animation:pcaPulse 1.4s ease-in-out infinite!important}
-html:root body :is([data-htab="game"] #home #home-prov-tabs,#voucher #voucher-prov-tabs):empty::before{content:""!important;display:block!important;position:absolute;inset:4px;border-radius:999px;background:#E2E8F5!important}
+
+
 html:root body .games-count-badge:empty{display:inline-block!important;width:30px;height:18px;background:#E2E8F5!important;vertical-align:middle}
 html:root body header#app-header .header-brand.hb-wait:not(#hbz){position:relative}
 html:root body header#app-header .header-brand.hb-wait:not(#hbz)::after{content:"";position:absolute;left:22px;top:50%;width:90px;height:22px;margin-top:-11px;border-radius:11px;background:#E2E8F5;animation:pcaPulse 1.4s ease-in-out infinite}
-html:root body :is([data-htab="game"] #home #home-prov-tabs,#voucher #voucher-prov-tabs):empty{border:1px solid rgba(255,255,255,.95)!important;background:rgba(255,255,255,.80)!important;border-radius:999px!important;box-shadow:0 1px 3px rgba(40,60,130,.10)!important;padding:0!important}
+
 html:root body #order-tracker .pv-x{flex:none;align-self:flex-start;width:24px!important;height:24px!important;margin:-2px -2px 0 0!important;padding:0!important;display:grid;place-items:center;border:0!important;background:transparent!important;color:#6B7480!important;border-radius:50%!important;cursor:pointer}
 html:root body #order-tracker.show .pv-x{pointer-events:auto!important}
 html:root body #order-tracker .pv-x:active{background:rgba(17,19,24,.08)!important}
@@ -3754,7 +3747,7 @@ html[data-theme="dark"].pca-flat body :is(.game-card,.voucher-card,.popular-card
 html[data-theme="dark"].pca-flat body :is(.game-card,.voucher-card,.popular-card,.topup-card).card-pin-charging:not(#dz1#dz2#dz3#dz4#dz5){background-color:var(--dk-s)!important;background-image:none!important}
 html[data-theme="dark"] body .rc-card:not(#dz1#dz2#dz3#dz4#dz5){background-color:var(--dk-s)!important;background-image:none!important}
 html[data-theme="dark"]:root body :is(.gsk-tile,.gsk-pop,.gsk-vpop):not(#dz1#dz2#dz3#dz4#dz5){background-color:var(--dk-s)!important;background-image:none!important}
-html[data-theme="dark"]:root body :is([data-htab="game"] #home #home-prov-tabs,#voucher #voucher-prov-tabs):empty:not(#dz1#dz2#dz3#dz4#dz5){background-color:var(--dk-s)!important;background-image:none!important}
+
 html[data-theme="dark"]:root body #name-check #nc-game:not(#dz1#dz2#dz3#dz4#dz5){background-color:var(--dk-s)!important;background-image:none!important}
 html[data-theme="dark"] body .pay-type-tab.active .ptab-ic:not(#dz1#dz2#dz3#dz4#dz5){background-color:var(--dk-s)!important;background-image:none!important}
 html[data-theme="dark"] body nav#bottom-nav.bottom-nav:not(#dz1#dz2#dz3#dz4#dz5){background-image:none!important}
@@ -3883,7 +3876,7 @@ html[data-theme="dark"]:not(#dz1#dz2#dz3#dz4#dz5){background-image:none!importan
 html[data-theme="dark"] body :is(.wl-ic,.pv-ic,.ptab-ic,.bk-ic,.osk-ic,.pa-ic,.tg-p-ic,.wtx-ic,.pv-res-ic,.pca-ban-ic,.pc-tag-icon,.dh-btn,.header-menu-btn,.favorite-game-btn):not(#dz1#dz2#dz3#dz4#dz5){background-color:var(--dk-s2)!important;background-image:none!important}
 html[data-theme="dark"] body :is(#toast,#order-tracker):not(#dz1#dz2#dz3#dz4#dz5){background-color:var(--dk-s2)!important;background-image:none!important}
 html[data-theme="dark"]:root body :is(.gsk,.game-card-img-wrap:not(.gsk-done),.pc-img-wrap:not(.gsk-done)):not(#dz1#dz2#dz3#dz4#dz5){background-color:var(--dk-s2)!important;background-image:none!important}
-html[data-theme="dark"]:root body :is([data-htab="game"] #home #home-prov-tabs,#voucher #voucher-prov-tabs):empty:not(#dz1#dz2#dz3#dz4#dz5)::before{background-color:var(--dk-s2)!important;background-image:none!important}
+
 html[data-theme="dark"]:root body .bullet-chat-container.bc-empty:not(#bcz#dz1#dz2#dz3#dz4#dz5)::after{background-color:var(--dk-s2)!important;background-image:none!important}
 html[data-theme="dark"]:root body .games-count-badge:empty:not(#dz1#dz2#dz3#dz4#dz5){background-color:var(--dk-s2)!important;background-image:none!important}
 html[data-theme="dark"]:root body header#app-header .header-brand.hb-wait:not(#hbz#dz1#dz2#dz3#dz4#dz5)::after{background-color:var(--dk-s2)!important;background-image:none!important}
@@ -4117,6 +4110,7 @@ html body :is(.package-card.selected,.payment-option.selected,#detail-package-li
 html body :is(.htabs,.pkg-type-tabs,.pay-type-tabs,.history-status-tabs,.wtabs,.game-search-wrap,header#app-header .header-brand,header#app-header .header-icons-group):not(#z1#z2#z3){background:var(--fl-bg)!important;background-image:var(--fl-bg)!important;border:1px solid var(--fl-bd)!important;box-shadow:var(--fl-sh),var(--fl-in)!important}
 html body :is(.htabs,.pkg-type-tabs,.pay-type-tabs,.history-status-tabs,.wtabs) :is(.active,.selected,[aria-selected="true"]):not(#z1#z2#z3){background:linear-gradient(160deg,#4A82FF,#2557F5)!important;color:#fff!important;box-shadow:0 8px 16px -6px rgba(37,87,245,.65),inset 0 1px 0 rgba(255,255,255,.4)!important}
 html body :is(.htabs,.pkg-type-tabs,.pay-type-tabs,.history-status-tabs,.wtabs) :is(.active,.selected,[aria-selected="true"]) *{color:#fff!important}
+html body #detail-pay-type-tabs .pay-type-tab.active .ptab-ic :is(svg,.ui-icon,use):not(#z1#z2#z3){color:#1877F2!important;stroke:#1877F2!important}
 html body .wtabs-ind:not(#z1#z2#z3){background:linear-gradient(160deg,#4A82FF,#2557F5)!important;box-shadow:0 8px 16px -6px rgba(37,87,245,.65),inset 0 1px 0 rgba(255,255,255,.4)!important}
 html body nav#bottom-nav::before{background:var(--fl-bg)!important;border:1px solid var(--fl-bd)!important;box-shadow:var(--fl-sh-up),var(--fl-in)!important}
 html body :is(.modal-box,.success-box,.pv-res-card,.onboarding-card,#toast,#order-tracker,.pcs-p,.pmx-host):not(#z1#z2#z3){background:var(--fl-bg)!important;background-image:var(--fl-bg)!important;border:1px solid var(--fl-bd)!important;box-shadow:var(--fl-sh-up),var(--fl-in)!important}
@@ -4225,7 +4219,7 @@ html body #profile>.title-header.pca-has-back{margin-top:-8px!important;align-it
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 ::view-transition-old(root){z-index:1}
 ::view-transition-new(root){z-index:2}
-html.pca-tfade *,html.pca-tfade *::before,html.pca-tfade *::after{transition:background-color .8s ease,color .8s ease,border-color .8s ease,fill .8s ease,stroke .8s ease,box-shadow .8s ease!important}
+html.pca-tfade *,html.pca-tfade *::before,html.pca-tfade *::after{transition:background-color 1.5s ease,color 1.5s ease,border-color 1.5s ease,fill 1.5s ease,stroke 1.5s ease,box-shadow 1.5s ease!important}
 @media (prefers-reduced-motion:reduce){html body nav#bottom-nav.bottom-nav:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){animation:none}
 .pa-knob,.pa-switch,.pa-switch::before{transition-duration:.01s!important}}}
 @layer pcaFinal{html[data-theme="dark"]{--dm-s:#172449;--dm-s2:#1E2E5C;--dm-s3:#2A3C74;--dm-line:rgba(160,185,255,.16);--dm-line2:rgba(160,185,255,.30);--dm-t:#EEF2FF;--dm-t2:#B6C2E2;--dm-t3:#8C9BC6;--dm-a1:#6A97FF;--dm-sh:0 8px 18px -12px rgba(2,6,20,.55);--p1:#142041;--p2:#172449;--p3:#1E2E5C;--pl:rgba(160,185,255,.16);--pl2:rgba(160,185,255,.30);--pt:#EEF2FF;--pt3:#8C9BC6;--dk-s:#172449;--dk-s2:#1E2E5C;--dk-bd:rgba(160,185,255,.16);--dk-tx:#EEF2FF;--dk-t2:#B6C2E2;--dk-t3:#8C9BC6;--fl-bg:rgba(24,38,78,.94);--fl-line:rgba(160,185,255,.26);--fl-hi:rgba(255,255,255,.08);--bg:#0E1730!important;--surface:#172449!important;--surface-alt:#1E2E5C!important;--panel-bg:#172449!important;--card-bg:#172449!important;--fx-fill:#172449!important;--g-fill:#172449!important;--g-fill-strong:#172449!important;--nd-sf:#172449!important;--line:rgba(160,185,255,.16)!important;--border:rgba(160,185,255,.16)!important;--fx-line:rgba(160,185,255,.16)!important;--g-border:rgba(160,185,255,.16)!important;--g-border-hi:rgba(160,185,255,.26)!important;--nd-bd:rgba(160,185,255,.16)!important;--text:#EEF2FF!important;--text-secondary:#B6C2E2!important;--text-muted:#8C9BC6!important;--nd-tx:#EEF2FF!important;--nd-mu:#8C9BC6!important}
@@ -4746,7 +4740,6 @@ html body :is(#home,#voucher) .games-grid-scroll:not(#pf1#pf2#pf3#pf4#pf5#pf6#pf
                     <svg class="ui-icon game-search-clear" id="game-search-clear" style="display:none;" onclick="clearGameSearch()"><use href="#icon-close"></use></svg>
                 </div>
             </div>
-            <div class="pkg-type-tabs" id="home-prov-tabs"></div>
             <div class="games-grid-scroll">
                 <div class="game-list" id="all-games-grid"><div class="gsk-grid"><div class="gsk-tile"><div class="gsk gsk-img"></div><div class="gsk gsk-line"></div></div><div class="gsk-tile"><div class="gsk gsk-img"></div><div class="gsk gsk-line"></div></div><div class="gsk-tile"><div class="gsk gsk-img"></div><div class="gsk gsk-line"></div></div><div class="gsk-tile"><div class="gsk gsk-img"></div><div class="gsk gsk-line"></div></div><div class="gsk-tile"><div class="gsk gsk-img"></div><div class="gsk gsk-line"></div></div><div class="gsk-tile"><div class="gsk gsk-img"></div><div class="gsk gsk-line"></div></div><div class="gsk-tile"><div class="gsk gsk-img"></div><div class="gsk gsk-line"></div></div><div class="gsk-tile"><div class="gsk gsk-img"></div><div class="gsk gsk-line"></div></div><div class="gsk-tile"><div class="gsk gsk-img"></div><div class="gsk gsk-line"></div></div><div class="gsk-tile"><div class="gsk gsk-img"></div><div class="gsk gsk-line"></div></div><div class="gsk-tile"><div class="gsk gsk-img"></div><div class="gsk gsk-line"></div></div><div class="gsk-tile"><div class="gsk gsk-img"></div><div class="gsk gsk-line"></div></div></div></div>
             </div>
@@ -4760,7 +4753,6 @@ html body :is(#home,#voucher) .games-grid-scroll:not(#pf1#pf2#pf3#pf4#pf5#pf6#pf
         <div id="voucher" class="page-section">
             <h2 class="title-header">All Vouchers</h2>
             <p class="empty-msg" style="text-align:left;padding:0 2px 12px;">Instant-delivery gift cards & top-up vouchers.</p>
-            <div class="pkg-type-tabs" id="voucher-prov-tabs"></div>
             <div class="games-grid-scroll">
                 <div class="cards-grid" id="voucher-games-grid"><div class="gsk-grid"><div class="gsk-tile"><div class="gsk gsk-img"></div><div class="gsk gsk-line"></div></div><div class="gsk-tile"><div class="gsk gsk-img"></div><div class="gsk gsk-line"></div></div><div class="gsk-tile"><div class="gsk gsk-img"></div><div class="gsk gsk-line"></div></div><div class="gsk-tile"><div class="gsk gsk-img"></div><div class="gsk gsk-line"></div></div><div class="gsk-tile"><div class="gsk gsk-img"></div><div class="gsk gsk-line"></div></div><div class="gsk-tile"><div class="gsk gsk-img"></div><div class="gsk gsk-line"></div></div><div class="gsk-tile"><div class="gsk gsk-img"></div><div class="gsk gsk-line"></div></div><div class="gsk-tile"><div class="gsk gsk-img"></div><div class="gsk gsk-line"></div></div><div class="gsk-tile"><div class="gsk gsk-img"></div><div class="gsk gsk-line"></div></div><div class="gsk-tile"><div class="gsk gsk-img"></div><div class="gsk gsk-line"></div></div><div class="gsk-tile"><div class="gsk gsk-img"></div><div class="gsk gsk-line"></div></div><div class="gsk-tile"><div class="gsk gsk-img"></div><div class="gsk gsk-line"></div></div></div></div>
             </div>
@@ -5576,7 +5568,7 @@ html body :is(#home,#voucher) .games-grid-scroll:not(#pf1#pf2#pf3#pf4#pf5#pf6#pf
 
     <!-- Main tab bar (sits just under the header): Top Up / Voucher / Wallet / History. showPage() toggles .active on #btn-<page>
          and hides the bar on sub-pages (see MAIN_TAB_PAGES). Everything else is in the drawer. -->
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="pcaNavG" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" style="stop-color:var(--pca-lt,#6cc3ff)"/><stop offset=".55" style="stop-color:var(--pca-acc,#2f7bff)"/><stop offset="1" style="stop-color:#8F6BFF"/></linearGradient><symbol id="nav-home" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><path d="M12 2.8 2.6 10.9c-.5.4-.2 1.2.4 1.2h1.4v7.4A2.5 2.5 0 0 0 6.9 22h2.7v-6.2a1 1 0 0 1 1-1h2.8a1 1 0 0 1 1 1V22h2.7a2.5 2.5 0 0 0 2.5-2.5v-7.4H21c.6 0 .9-.8.4-1.2z"/></g></symbol><symbol id="nav-history" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><path fill-rule="evenodd" d="M20.24 21.6 19.74 21.64 18.55 21.39 18.12 21.07 17.55 20.81 17.04 20.1 16.9 19.74 16.9 19.34 16.76 18.84 16.79 15.03 16.61 14.14 16.04 13.49 15.25 13.35 7.49 13.35 7.17 13.24 7.14 3.04 7.24 2.68 7.53 2.43 7.71 2.36 8.14 2.43 8.61 2.72 9.15 2.83 9.68 2.72 10.12 2.43 10.65 2.36 11.12 2.47 11.48 2.72 12.02 2.83 12.84 2.47 13.45 2.4 13.88 2.58 14.24 2.58 14.67 2.97 16.04 2.36 16.58 2.47 17.01 2.72 17.48 2.83 17.83 2.72 18.3 2.47 18.98 2.4 19.34 2.58 19.7 2.58 20.1 2.97 21.24 2.43 21.86 2.4 22.11 2.58 22.25 3.11 22.25 19.63 22.07 20.17 21.78 20.56 21.6 20.96 21.14 21.28ZM18.88 7.85 19.45 7.49 19.52 7.14 19.34 6.78 18.55 6.42 10.9 6.42 10.58 6.49 10.12 6.81 9.97 7.14 10.01 7.35 10.22 7.67 10.65 7.89ZM19.02 11.19 19.45 10.83 19.52 10.4 19.38 10.15 18.84 9.86 13.6 9.86 12.92 10.12 12.74 10.29 12.66 10.55 12.99 11.08 13.53 11.23ZM16.33 21.6 5.99 21.64 5.45 21.53 4.44 21.53 3.01 20.81 2.11 19.7 2 19.02 1.75 18.55 1.75 15.54 2.32 14.89 3.04 14.71 14.5 14.71 15.03 14.82 15.21 14.96 15.46 15.39 15.43 19.2 15.54 19.92 15.93 20.78 16.4 21.32 16.43 21.5Z"/></g></symbol><symbol id="nav-wallet" viewBox="0 0 24 24"><rect x="5.6" y="3.4" width="12.6" height="5.2" rx="2.1" fill="#F4651F" stroke="none"/><rect x="2.4" y="6.2" width="17.2" height="14.6" rx="4.2" fill="#34373D" stroke="none"/><path d="M6.6 6.2h9.8a4.2 4.2 0 0 1 4.2 4.2v.3H2.4v-.3a4.2 4.2 0 0 1 4.2-4.2z" fill="#fff" fill-opacity=".07" stroke="none"/><rect x="15.2" y="11.2" width="7.6" height="5.6" rx="2.8" fill="#F4651F" stroke="#fff" stroke-width="1.3"/><circle cx="18.7" cy="14" r="1.15" fill="#fff" stroke="none"/></symbol><symbol id="nav-namecheck" viewBox="0 0 24 24"><g fill="currentColor" stroke="none" fill-rule="evenodd"><path d="M5.5 4.5h13A3.5 3.5 0 0 1 22 8v8a3.5 3.5 0 0 1-3.5 3.5h-13A3.5 3.5 0 0 1 2 16V8a3.5 3.5 0 0 1 3.5-3.5zM9 7.9a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4zM5.3 16.4c.5-1.7 1.9-2.5 3.7-2.5s3.2.8 3.7 2.5zM14.3 8.9h4.2a.8.8 0 0 1 0 1.6h-4.2a.8.8 0 0 1 0-1.6zM14.3 12.9h4.2a.8.8 0 0 1 0 1.6h-4.2a.8.8 0 0 1 0-1.6z"/></g></symbol><symbol id="nav-search" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.9"/><path d="M20 20l-4.2-4.2"/></symbol><symbol id="nav-user" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="12" cy="7.6" r="4.2"/><path d="M4 19.6c0-3.6 3.6-5.6 8-5.6s8 2 8 5.6c0 1.2-.9 2-2.1 2H6.1c-1.2 0-2.1-.8-2.1-2z"/></g></symbol><symbol id="nav-close" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 6.6l10.8 10.8M17.4 6.6 6.6 17.4"/></symbol></defs></svg>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="pcaNavG" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" style="stop-color:var(--pca-lt,#6cc3ff)"/><stop offset=".55" style="stop-color:var(--pca-acc,#2f7bff)"/><stop offset="1" style="stop-color:#8F6BFF"/></linearGradient><symbol id="nav-home" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><path d="M12 2.8 2.6 10.9c-.5.4-.2 1.2.4 1.2h1.4v7.4A2.5 2.5 0 0 0 6.9 22h2.7v-6.2a1 1 0 0 1 1-1h2.8a1 1 0 0 1 1 1V22h2.7a2.5 2.5 0 0 0 2.5-2.5v-7.4H21c.6 0 .9-.8.4-1.2z"/></g></symbol><symbol id="nav-history" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><path fill-rule="evenodd" d="M20.24 21.6 19.74 21.64 18.55 21.39 18.12 21.07 17.55 20.81 17.04 20.1 16.9 19.74 16.9 19.34 16.76 18.84 16.79 15.03 16.61 14.14 16.04 13.49 15.25 13.35 7.49 13.35 7.17 13.24 7.14 3.04 7.24 2.68 7.53 2.43 7.71 2.36 8.14 2.43 8.61 2.72 9.15 2.83 9.68 2.72 10.12 2.43 10.65 2.36 11.12 2.47 11.48 2.72 12.02 2.83 12.84 2.47 13.45 2.4 13.88 2.58 14.24 2.58 14.67 2.97 16.04 2.36 16.58 2.47 17.01 2.72 17.48 2.83 17.83 2.72 18.3 2.47 18.98 2.4 19.34 2.58 19.7 2.58 20.1 2.97 21.24 2.43 21.86 2.4 22.11 2.58 22.25 3.11 22.25 19.63 22.07 20.17 21.78 20.56 21.6 20.96 21.14 21.28ZM18.88 7.85 19.45 7.49 19.52 7.14 19.34 6.78 18.55 6.42 10.9 6.42 10.58 6.49 10.12 6.81 9.97 7.14 10.01 7.35 10.22 7.67 10.65 7.89ZM19.02 11.19 19.45 10.83 19.52 10.4 19.38 10.15 18.84 9.86 13.6 9.86 12.92 10.12 12.74 10.29 12.66 10.55 12.99 11.08 13.53 11.23ZM16.33 21.6 5.99 21.64 5.45 21.53 4.44 21.53 3.01 20.81 2.11 19.7 2 19.02 1.75 18.55 1.75 15.54 2.32 14.89 3.04 14.71 14.5 14.71 15.03 14.82 15.21 14.96 15.46 15.39 15.43 19.2 15.54 19.92 15.93 20.78 16.4 21.32 16.43 21.5Z"/></g></symbol><symbol id="nav-wallet" viewBox="0 0 24 24"><rect x="5.6" y="3.4" width="12.6" height="5.2" rx="2.1" style="fill:var(--wl-flap,#F4651F)" stroke="none"/><rect x="2.4" y="6.2" width="17.2" height="14.6" rx="4.2" style="fill:var(--wl-body,#34373D)" stroke="none"/><path d="M6.6 6.2h9.8a4.2 4.2 0 0 1 4.2 4.2v.3H2.4v-.3a4.2 4.2 0 0 1 4.2-4.2z" fill="#fff" fill-opacity=".07" stroke="none"/><rect x="15.2" y="11.2" width="7.6" height="5.6" rx="2.8" style="fill:var(--wl-clasp,#F4651F);stroke:var(--wl-ring,#fff)" stroke-width="1.3"/><circle cx="18.7" cy="14" r="1.15" style="fill:var(--wl-dot,#fff)" stroke="none"/></symbol><symbol id="nav-namecheck" viewBox="0 0 24 24"><g fill="currentColor" stroke="none" fill-rule="evenodd"><path d="M5.5 4.5h13A3.5 3.5 0 0 1 22 8v8a3.5 3.5 0 0 1-3.5 3.5h-13A3.5 3.5 0 0 1 2 16V8a3.5 3.5 0 0 1 3.5-3.5zM9 7.9a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4zM5.3 16.4c.5-1.7 1.9-2.5 3.7-2.5s3.2.8 3.7 2.5zM14.3 8.9h4.2a.8.8 0 0 1 0 1.6h-4.2a.8.8 0 0 1 0-1.6zM14.3 12.9h4.2a.8.8 0 0 1 0 1.6h-4.2a.8.8 0 0 1 0-1.6z"/></g></symbol><symbol id="nav-search" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.9"/><path d="M20 20l-4.2-4.2"/></symbol><symbol id="nav-user" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="12" cy="7.6" r="4.2"/><path d="M4 19.6c0-3.6 3.6-5.6 8-5.6s8 2 8 5.6c0 1.2-.9 2-2.1 2H6.1c-1.2 0-2.1-.8-2.1-2z"/></g></symbol><symbol id="nav-close" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 6.6l10.8 10.8M17.4 6.6 6.6 17.4"/></symbol></defs></svg>
     <nav class="bottom-nav" id="bottom-nav" aria-label="Main navigation">
         <div class="nav-item active" id="btn-home" onclick="showPage('home')" role="button">
             <div class="nav-icon-wrap"><svg class="ui-icon"><use href="#nav-home"></use></svg></div>
@@ -11171,8 +11163,6 @@ if (sentinel) sentinel.remove();
 const sentinelEl = popularScroll.querySelector('.popular-games-sentinel');
 if (sentinelEl) popularLoadMoreObserver.observe(sentinelEl);
 }
-const PROV_ORDER = ['g2bulk', 'jcplays', 'manual'];
-const PROV_LABEL = { g2bulk: 'P1', jcplays: 'P2', manual: 'Manual' };
 function gameBadgesHtml(g) {
 if (!g) return '';
 const fam = gameProviderFamily(g);
@@ -11185,24 +11175,8 @@ return h ? `<div class="gc-badges">${h}</div>` : '';
 }
 window.gameBadgesHtml = gameBadgesHtml;
 window.__prov = window.__prov || {};
-window.__provCb = window.__provCb || {};
-window.__provPick = function (key, fam) { window.__prov[key] = fam; const cb = window.__provCb[key]; if (cb) cb(); };
-function applyProvTabs(ids, key, tabsId, rerender, skipFilter) {
-const box = document.getElementById(tabsId);
-const cnt = {};
-ids.forEach(id => { const f = gameProviderFamily(GAMES[id]) || 'manual'; cnt[f] = (cnt[f] || 0) + 1; });
-const fams = PROV_ORDER.filter(f => cnt[f]);
-if (!window.__prov[key] || !cnt[window.__prov[key]]) window.__prov[key] = fams[0];
-window.__provCb[key] = rerender;
-if (box) {
-box.style.display = 'none';
-const html = fams.map(f => `<button type="button" class="pkg-type-tab${f === window.__prov[key] ? ' active' : ''}" onclick="__provPick('${key}','${f}')">${PROV_LABEL[f]} <span class="vp-n">(${cnt[f]})</span></button>`).join('');
-if (box.dataset.sig !== html) { box.innerHTML = html; box.dataset.sig = html; }
-try { var _k = JSON.parse(localStorage.getItem('pca_pt_v1') || '{}'); var _v = 0; if (_k[key] !== _v) { _k[key] = _v; localStorage.setItem('pca_pt_v1', JSON.stringify(_k)); } } catch (e) {}
-document.documentElement.classList.remove('cls-pt-' + key);
-}
-return ids;
-}
+const PROV_LABEL = { g2bulk: 'P1', jcplays: 'P2', manual: 'Manual' };
+function applyProvTabs(ids) { return ids; }
 function renderHomeGames() {
 const popularSection = document.getElementById('popular-games-section');
 const popularScroll = document.getElementById('popular-games-scroll');
@@ -11214,7 +11188,7 @@ const ob = typeof gb.order === 'number' ? gb.order : Infinity;
 if (oa !== ob) return oa - ob;
 return (ga.name || '').localeCompare(gb.name || '');
 });
-const ids = applyProvTabs(idsAll, 'home', 'home-prov-tabs', () => { homeGamesVisibleCount = HOME_GAMES_INITIAL_BATCH; lastHomeGamesSignature = ''; renderHomeGames(); }, !!gameSearchQuery);
+const ids = applyProvTabs(idsAll);
 const countEl = document.getElementById('all-games-count');
 const filterKey = gameSearchQuery;
 if (filterKey !== lastHomeGamesFilterKey) {
@@ -11330,7 +11304,7 @@ const popularSection = document.getElementById('popular-vouchers-section');
 const popularScroll = document.getElementById('popular-vouchers-scroll');
 if (!grid) return;
 const vAll = Object.keys(GAMES).filter(id => { const fp = GAMES[id].fulfillProvider; return fp === 'g2bulk_voucher'; });
-const ids = applyProvTabs(vAll, 'voucher', 'voucher-prov-tabs', () => renderVoucherGames(), false)
+const ids = applyProvTabs(vAll)
 .sort((a, b) => {
 const ga = GAMES[a], gb = GAMES[b];
 const oa = typeof ga.order === 'number' ? ga.order : Infinity;
@@ -13938,31 +13912,7 @@ clean();document.addEventListener('DOMContentLoaded',clean);window.addEventListe
 })();
 </script>
 
-<script id="pca-ux-final-5-js">
-(function(){
-function bind(id){
-var box=document.getElementById(id);if(!box)return;
-function edge(){box.classList.toggle('pcaux-more',box.scrollWidth-box.clientWidth>4&&box.scrollLeft<box.scrollWidth-box.clientWidth-4)}
-function center(){
-var a=box.querySelector('.pkg-type-tab.active');
-if(a){var l=box.scrollLeft+(a.getBoundingClientRect().left-box.getBoundingClientRect().left)-(box.clientWidth-a.offsetWidth)/2;box.scrollTo({left:Math.max(0,l),behavior:'smooth'})}
-edge();
-}
-new MutationObserver(function(){if(!box.clientWidth)box.__pend=true;requestAnimationFrame(center)}).observe(box,{childList:true});
-if(window.ResizeObserver)new ResizeObserver(function(){if(box.clientWidth&&box.__pend){box.__pend=false;center()}else edge()}).observe(box);
-box.addEventListener('scroll',edge,{passive:true});
-window.addEventListener('resize',edge,{passive:true});
-box.addEventListener('click',function(e){
-if(!e.target.closest('.pkg-type-tab'))return;
-var g=box.parentNode.querySelector('.games-grid-scroll');if(!g)return;
-g.classList.remove('pcaux-swap');void g.offsetWidth;g.classList.add('pcaux-swap');
-setTimeout(function(){g.classList.remove('pcaux-swap')},700);
-});
-center();
-}
-['home-prov-tabs','voucher-prov-tabs'].forEach(bind);
-})();
-</script>
+
 
 <script id="pca-name-marquee-js">
 (function(){
@@ -14282,8 +14232,7 @@ var d=document;
 function chips(n){var h='<div class="pca-sk2" data-pcask="1"><div class="chips">';for(var i=0;i<n;i++)h+='<i></i>';return h+'</div></div>'}
 function pms(n){var h='<div class="pca-sk2" data-pcask="1">';for(var i=0;i<n;i++)h+='<div class="pm"><i class="a"></i><i class="t"></i></div>';return h+'</div>'}
 function tiles(n){var h='<div class="gsk-grid" data-pcask="1">';for(var i=0;i<n;i++)h+='<div class="gsk-tile"><div class="gsk gsk-img"></div><div class="gsk gsk-line"></div></div>';return h+'</div>'}
-var T=[['voucher-prov-tabs',function(){return chips(4)}],
-['server-select-grid',function(){return tiles(6)}],
+var T=[['server-select-grid',function(){return tiles(6)}],
 ['detail-payment-methods-wrap',function(){return pms(3)}],
 ['wallet-topup-payment-methods',function(){return pms(3)}],
 ['wallet-amount-presets',function(){return chips(4)}]];
@@ -14348,11 +14297,11 @@ function applyTheme(t,x,y){
     var r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
     try{
       var vt=document.startViewTransition(function(){paint(t)});
-      vt.ready.then(function(){D.animate({clipPath:['circle(0px at '+x+'px '+y+'px)','circle('+r+'px at '+x+'px '+y+'px)']},{duration:900,easing:'cubic-bezier(.45,0,.2,1)',pseudoElement:'::view-transition-new(root)'})}).catch(function(){});
+      vt.ready.then(function(){D.animate({clipPath:['circle(0px at '+x+'px '+y+'px)','circle('+r+'px at '+x+'px '+y+'px)']},{duration:1700,easing:'cubic-bezier(.45,0,.2,1)',pseudoElement:'::view-transition-new(root)'})}).catch(function(){});
       return;
     }catch(e){}
   }
-  D.classList.add('pca-tfade');paint(t);setTimeout(function(){D.classList.remove('pca-tfade')},950);
+  D.classList.add('pca-tfade');paint(t);setTimeout(function(){D.classList.remove('pca-tfade')},1700);
 }
 function setMode(m,x,y){
   try{localStorage.setItem(KM,m)}catch(e){}
@@ -14385,7 +14334,7 @@ function build(){
   sync();return true;
 }
 /* ---- Auto mode clock ---- */
-function tick(){if(getMode()!=='auto')return;var t=resolve('auto');if(D.getAttribute('data-theme')!==t){D.classList.add('pca-tfade');paint(t);setTimeout(function(){D.classList.remove('pca-tfade')},950)}}
+function tick(){if(getMode()!=='auto')return;var t=resolve('auto');if(D.getAttribute('data-theme')!==t){D.classList.add('pca-tfade');paint(t);setTimeout(function(){D.classList.remove('pca-tfade')},1700)}}
 setInterval(tick,30000);document.addEventListener('visibilitychange',function(){if(!document.hidden)tick()});
 paint(resolve(getMode()));
 /* old header toggle is retired */
@@ -14556,7 +14505,7 @@ var from=root.scrollTop,tg0=calc(el,mode,off);
 if(Math.abs(tg0-from)<6)return;
 if(reduced){root.scrollTop=tg0;return}
 G.on=true;html.classList.add('pca-gliding');
-var dist=Math.abs(tg0-from),dur=Math.min(640,Math.max(360,240+Math.sqrt(dist)*14)),t0=0,y=from,pe=0,fr=0,tt=tg0;
+var dist=Math.abs(tg0-from),dur=Math.min(1100,Math.max(700,480+Math.sqrt(dist)*22)),t0=0,y=from,pe=0,fr=0,tt=tg0;
 function step(ts){
 if(my!==tok)return;
 if(!t0)t0=ts;
@@ -14575,10 +14524,10 @@ var r=el.getBoundingClientRect(),h=w.innerHeight;
 if(kind==='pkg'&&r.top>=0&&r.top<160)return;
 if(kind==='info'&&r.top>=0&&r.top<120)return;
 if(kind==='pay'&&r.top>=0&&r.top<h*.6)return;
-w.pcaGlideTo(el,{offset:kind==='info'?14:18})},kind==='pay'?90:60)};
+requestAnimationFrame(function(){w.pcaGlideTo(el,{offset:kind==='info'?14:18})})},kind==='pay'?170:90)};
 
 /* ---------- 2. ripple wave on every press ---------- */
-var SEL='button,[role=button],.btn,.confirm-id-btn,.wallet-topup-btn,.pc-topup-btn,.load-more-games-btn,.pv-btn,.dh-btn,.qa,.profile-hero-edit-btn,.tg-hdr,.header-icon,.header-profile,.hdr-bal,.htab,.pkg-type-tab,.pay-type-tab,.history-status-tab,.history-date-chip,.wallet-preset-chip,.wtab,.nav-item,.game-card,.popular-card,.voucher-card,.game-row,.package-card,.list-card,.history-card,.wallet-topup-row,.wtx-row,.notif-item,.payment-option,.prefs-tile,.prefs-row,.social-link-btn,.recent-id-chip,.pcs-t,.pcs-o,.collapsible-header,.favorite-game-btn,.th-dot';
+var SEL='button,[role=button],.btn,.confirm-id-btn,.wallet-topup-btn,.pc-topup-btn,.load-more-games-btn,.pv-btn,.dh-btn,.qa,.profile-hero-edit-btn,.tg-hdr,.header-icon,.header-profile,.hdr-bal,.htab,.pkg-type-tab,.pay-type-tab,.history-status-tab,.history-date-chip,.wallet-preset-chip,.wtab,.nav-item,.game-card,.popular-card,.voucher-card,.game-row,.list-card,.history-card,.wallet-topup-row,.wtx-row,.notif-item,.payment-option,.prefs-tile,.prefs-row,.social-link-btn,.recent-id-chip,.pcs-t,.pcs-o,.collapsible-header,.favorite-game-btn,.th-dot';
 var SKIP='.slide-confirm-wrap,.slide-confirm-thumb,.out-of-stock,[disabled],.is-loading,.pwv-off,input,textarea,select,label';
 var LIGHT='.btn-primary,.confirm-id-btn,.pkg-type-tab.active,.pay-type-tab.active,.pay-type-tab.selected,.history-status-tab.active,.history-date-chip.active,.wallet-preset-chip.active,.pv-btn.main';
 function lum(c){var m=(c||'').match(/[\d.]+/g);return m&&m.length>2?.299*m[0]+.587*m[1]+.114*m[2]:0}
@@ -14626,6 +14575,52 @@ if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',init);else ini
 html body nav#bottom-nav.bottom-nav .nav-item-wallet:not(#w1#w2#w3#w4#w5#w6){overflow:visible!important}
 html body nav#bottom-nav.bottom-nav .nav-item-wallet:not(#w1#w2#w3#w4#w5#w6) .nav-icon-wrap-wallet{position:absolute!important;left:50%!important;top:-19px!important;width:44px!important;height:44px!important;margin:0 0 0 -22px!important;box-sizing:border-box!important;border-radius:50%!important;z-index:3!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important}
 html body nav#bottom-nav.bottom-nav .nav-item-wallet:not(#w1#w2#w3#w4#w5#w6) .wallet-glow,html body nav#bottom-nav.bottom-nav .nav-item-wallet:not(#w1#w2#w3#w4#w5#w6) .wallet-halo,html body nav#bottom-nav.bottom-nav .nav-item-wallet:not(#w1#w2#w3#w4#w5#w6)::before,html body nav#bottom-nav.bottom-nav .nav-item-wallet:not(#w1#w2#w3#w4#w5#w6)::after{display:none!important;content:none!important;animation:none!important}
+}
+</style>
+<style id="pca-fix-dec11">
+@layer pcaZ{
+/* ===== 1. Notch: no dark shadow box behind the cut-out, shadow moves to a plain box-shadow ===== */
+html body nav#bottom-nav.bottom-nav:not(#u1#u2#u3#u4#u5#u6#u7#u8#u9){filter:none!important;-webkit-filter:none!important;box-shadow:0 14px 22px -16px rgba(30,50,110,.42)!important;border-radius:32px!important}
+html[data-theme="dark"] body nav#bottom-nav.bottom-nav:not(#u1#u2#u3#u4#u5#u6#u7#u8#u9){box-shadow:0 14px 24px -16px rgba(2,6,20,.8)!important}
+/* ===== 2. Wallet button: bigger, centred in the notch (notch r=31, centre 3px under nav top) ===== */
+html body nav#bottom-nav.bottom-nav .nav-item-wallet:not(#u1#u2#u3#u4#u5#u6#u7#u8#u9) .nav-icon-wrap-wallet{width:54px!important;height:54px!important;top:-24px!important;margin:0 0 0 -27px!important;border:0!important;background-image:none!important;overflow:hidden!important;
+--wl-body:var(--pca-acc,#2557F5);--wl-flap:#FF8A3D;--wl-clasp:#FF8A3D;--wl-ring:#fff;--wl-dot:#fff;
+background-color:#fff!important;box-shadow:0 0 0 1px rgba(37,87,245,.14)!important}
+html[data-theme="dark"] body nav#bottom-nav.bottom-nav .nav-item-wallet:not(#u1#u2#u3#u4#u5#u6#u7#u8#u9) .nav-icon-wrap-wallet{
+--wl-body:#F4F7FF;--wl-flap:#FFA24A;--wl-clasp:#FFA24A;--wl-ring:#2A4FD6;--wl-dot:#fff;
+background-image:linear-gradient(160deg,#3F6BFF,#2447C9)!important;background-color:#2A4FD6!important;box-shadow:0 0 0 1px rgba(150,180,255,.32)!important}
+html body nav#bottom-nav.bottom-nav .nav-item-wallet:not(#u1#u2#u3#u4#u5#u6#u7#u8#u9) .nav-icon-wrap-wallet .ui-icon{width:33px!important;height:33px!important;color:inherit!important}
+/* ===== 3. HOT badge redesign (home cards .gc-hot + package cards .pc-tag-hot) ===== */
+html body:not(#u1#u2#u3#u4#u5#u6#u7#u8#u9) :is(.gc-b,.pc-tag):is(.gc-hot,.pc-tag-hot){display:inline-flex!important;align-items:center!important;gap:4px!important;height:20px!important;padding:0 8px 0 3px!important;border-radius:999px!important;border:0!important;overflow:hidden!important;
+font-size:9.5px!important;font-weight:800!important;letter-spacing:.9px!important;line-height:1!important;text-transform:uppercase!important;color:#fff!important;
+background:linear-gradient(135deg,#FF8A3D 0%,#FF4D4D 60%,#F0245E 100%)!important;
+box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 3px 8px -2px rgba(240,36,94,.5)!important}
+html body:not(#u1#u2#u3#u4#u5#u6#u7#u8#u9) :is(.gc-b,.pc-tag):is(.gc-hot,.pc-tag-hot)::before,html body:not(#u1#u2#u3#u4#u5#u6#u7#u8#u9) :is(.gc-b,.pc-tag):is(.gc-hot,.pc-tag-hot)::after{display:none!important;content:none!important}
+html body:not(#u1#u2#u3#u4#u5#u6#u7#u8#u9) :is(.gc-b,.pc-tag):is(.gc-hot,.pc-tag-hot) svg{width:14px!important;height:14px!important;flex:none!important;box-sizing:border-box!important;padding:2px!important;border-radius:50%!important;background:#fff!important;stroke:#F0245E!important;fill:#FF7A3D!important;stroke-width:2!important;animation:none!important;filter:none!important}
+/* ===== 4. Store Wallet card: a little bigger, smaller balance ===== */
+html body #wallet .wallet-balance-card.wbc2:not(#u1#u2#u3#u4#u5#u6#u7#u8#u9){padding:17px 16px 16px!important}
+html body #wallet .wbc2 .wbc2-ic:not(#u1#u2#u3#u4#u5#u6#u7#u8#u9){width:36px!important;height:36px!important}
+html body #wallet .wbc2 .wallet-balance-amount:not(#u1#u2#u3#u4#u5#u6#u7#u8#u9){font-size:19px!important;font-weight:700!important;margin:6px 0 14px!important;letter-spacing:-.2px!important}
+html body #wallet .wbc2 .wbc2-actions :is(.btn,.wallet-topup-btn):not(#u1#u2#u3#u4#u5#u6#u7#u8#u9){min-height:42px!important;height:42px!important;font-size:13.5px!important}
+/* ===== 5. Package cards: cheap, compositor-friendly select / press (no shadow tween, no layout work) ===== */
+html body #detail-package-list .package-card:not(#u1#u2#u3#u4#u5#u6#u7#u8#u9){transition:transform .16s cubic-bezier(.2,.8,.2,1),border-color .14s ease,background-color .14s ease!important;contain:layout style;-webkit-tap-highlight-color:transparent}
+html body #detail-package-list .package-card:active:not(#u1#u2#u3#u4#u5#u6#u7#u8#u9){transform:scale(.965)!important;will-change:transform}
+html body #detail-package-list .package-card.selected:not(#u1#u2#u3#u4#u5#u6#u7#u8#u9) .pc-selected-check{transition:opacity .14s ease!important;animation:none!important}
+/* ===== 6. Skeletons back on History / Top Up / Voucher (they were hidden by a later-layer display:none) ===== */
+html body :is(#history-container,#notif-page-list,#all-games-grid,#voucher-games-grid) .pca-sk-wrap{display:block!important}
+html body :is(#history-container,#notif-page-list,#all-games-grid,#voucher-games-grid) .gsk-grid{display:grid!important}
+html body :is(#history-container,#notif-page-list,#all-games-grid,#voucher-games-grid) .gsk-rows{display:flex!important}
+/* ===== 7. Wallet floating button inside the notch (notch kept) ===== */
+html body nav#bottom-nav.bottom-nav .nav-item-wallet:not(#u1#u2#u3#u4#u5#u6#u7#u8#u9) .nav-icon-wrap-wallet{width:54px!important;height:54px!important;top:-26px!important;margin:0 0 0 -27px!important;overflow:visible!important;
+box-shadow:0 0 0 1px rgba(37,87,245,.14),0 6px 12px -7px rgba(37,87,245,.4)!important;transition:transform .18s cubic-bezier(.2,.8,.2,1)!important}
+html[data-theme="dark"] body nav#bottom-nav.bottom-nav .nav-item-wallet:not(#u1#u2#u3#u4#u5#u6#u7#u8#u9) .nav-icon-wrap-wallet{box-shadow:0 0 0 1px rgba(150,180,255,.32),0 6px 12px -7px rgba(2,6,20,.5)!important}
+html body nav#bottom-nav.bottom-nav .nav-item-wallet:not(#u1#u2#u3#u4#u5#u6#u7#u8#u9) .nav-icon-wrap-wallet .ui-icon{width:33px!important;height:33px!important}
+html body nav#bottom-nav.bottom-nav .nav-item-wallet:active:not(#u1#u2#u3#u4#u5#u6#u7#u8#u9) .nav-icon-wrap-wallet{transform:scale(.93)!important}
+/* ===== 8. Smoother package list: lighter shadows, no colour tweens on inner parts ===== */
+html body #detail-package-list .package-card:not(#u1#u2#u3#u4#u5#u6#u7#u8#u9){box-shadow:0 2px 6px -2px rgba(22,52,150,.24)!important}
+html body #detail-package-list .package-card.selected:not(#u1#u2#u3#u4#u5#u6#u7#u8#u9){box-shadow:0 3px 8px -3px rgba(37,87,245,.5)!important}
+html body #detail-package-list .package-card :is(.pc-price-bar,.pc-price,.pc-cur,.pc-label,.pc-selected-check,.pc-img-wrap,.pc-tabbar):not(#u1#u2#u3#u4#u5#u6#u7#u8#u9){transition:none!important;animation:none!important;box-shadow:none!important}
+html body #detail-package-list:not(#u1#u2#u3#u4#u5#u6#u7#u8#u9){contain:layout style}
 }
 </style>
 </body>
